@@ -2,6 +2,19 @@
 <f:layout name="Page" />
 <f:section name="Main">
     <div class="page-inner">
+        <f:if condition="{breadcrumb -> f:count()} > 1">
+            <nav class="breadcrumb wrap reveal" aria-label="{f:translate(key: 'nav.breadcrumb', domain: 'as_freelancer_theme.messages')}">
+                <f:for each="{breadcrumb}" as="crumb" iteration="it">
+                    <f:if condition="{it.isLast}">
+                        <f:then><span aria-current="page">{crumb.title}</span></f:then>
+                        <f:else><a href="{crumb.link}">{crumb.title}</a><span class="bc-sep" aria-hidden="true">/</span></f:else>
+                    </f:if>
+                </f:for>
+            </nav>
+        </f:if>
+        <header class="wrap page-title-head reveal">
+            <h1 class="page-h1">{data.title}</h1>
+        </header>
         <f:render partial="Page/Content" arguments="{_all}" />
     </div>
 </f:section>

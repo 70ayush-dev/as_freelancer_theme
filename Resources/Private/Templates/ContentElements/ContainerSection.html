@@ -3,9 +3,9 @@
 <f:section name="Main">
 <f:render partial="Content/SectionHead" arguments="{data: data}" />
 <div class="asft-section">
-        <div class="asft-col asft-col-1"><f:for each="{columns.1}" as="child"><f:cObject typoscriptObjectPath="tt_content.{child.CType}" data="{child}" table="tt_content" /></f:for></div>
-        
+<div class="asft-col asft-col-1">
+<f:for each="{children_201}" as="record"><f:format.raw>{record.renderedContent}</f:format.raw></f:for>
 </div>
-
+</div>
 </f:section>
 </html>

@@ -57,6 +57,26 @@ return [
         'provider' => SvgIconProvider::class,
         'source' => 'EXT:as_freelancer_theme/Resources/Public/Icons/ce-grid3.svg',
     ],
+    'asft-ce-grid4' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:as_freelancer_theme/Resources/Public/Icons/ce-grid4.svg',
+    ],
+    'asft-ce-grid5' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:as_freelancer_theme/Resources/Public/Icons/ce-grid5.svg',
+    ],
+    'asft-ce-grid6' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:as_freelancer_theme/Resources/Public/Icons/ce-grid6.svg',
+    ],
+    'asft-ce-accordion' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:as_freelancer_theme/Resources/Public/Icons/ce-accordion.svg',
+    ],
+    'asft-ce-tabs' => [
+        'provider' => SvgIconProvider::class,
+        'source' => 'EXT:as_freelancer_theme/Resources/Public/Icons/ce-tabs.svg',
+    ],
     'asft-tx-asft-project' => [
         'provider' => SvgIconProvider::class,
         'source' => 'EXT:as_freelancer_theme/Resources/Public/Icons/tx-asft-project.svg',

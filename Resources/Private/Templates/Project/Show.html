@@ -88,7 +88,9 @@
     </f:if>
 
     <f:if condition="{creativeWorkJsonLd}">
-        <script type="application/ld+json">{creativeWorkJsonLd -> f:format.raw()}</script>
+        <f:page.headerData>
+            <script type="application/ld+json">{creativeWorkJsonLd -> f:format.raw()}</script>
+        </f:page.headerData>
     </f:if>
 </article>
 </html>

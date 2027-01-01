@@ -6,6 +6,9 @@ namespace AS\AsFreelancerTheme\Tests\Unit\DataProcessing;
 
 use AS\AsFreelancerTheme\DataProcessing\ItemsProcessor;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Resource\FileRepository;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
@@ -16,7 +19,11 @@ final class ItemsProcessorTest extends UnitTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->subject = new ItemsProcessor();
+        $this->subject = new ItemsProcessor(
+            $this->createMock(ConnectionPool::class),
+            $this->createMock(Context::class),
+            $this->createMock(FileRepository::class),
+        );
     }
 
     private function createContentObject(array $data): ContentObjectRenderer

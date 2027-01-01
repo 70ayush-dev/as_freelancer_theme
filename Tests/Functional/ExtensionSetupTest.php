@@ -26,6 +26,7 @@ final class ExtensionSetupTest extends FunctionalTestCase
     ];
 
     protected array $testExtensionsToLoad = [
+        'container',
         'as_freelancer_theme',
         'news',
     ];
@@ -41,10 +42,14 @@ final class ExtensionSetupTest extends FunctionalTestCase
         self::assertContains('tx_asft_item', $tables);
         self::assertContains('tx_asft_project', $tables);
 
-        $sets = array_keys(GeneralUtility::makeInstance(SetRegistry::class)->getAllSets());
-        self::assertContains('as/as-freelancer-theme', $sets);
+        $registry = GeneralUtility::makeInstance(SetRegistry::class);
+        $set = $registry->getSet('as/as-freelancer-theme');
+        self::assertNotNull(
+            $set,
+            'Theme site set must be registered. Invalid sets: ' . json_encode($registry->getInvalidSets(), JSON_THROW_ON_ERROR)
+        );
 
-        $packageManager = GeneralUtility::makeInstance(PackageManager::class);
+        $packageManager = $this->get(PackageManager::class);
         foreach (['news', 'seo', 'form', 'impexp', 'as_freelancer_theme'] as $extensionKey) {
             self::assertTrue($packageManager->isPackageActive($extensionKey), 'Extension ' . $extensionKey . ' must be active');
         }

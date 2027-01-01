@@ -11,14 +11,16 @@
                         <span class="faq-plus" aria-hidden="true">+</span>
                     </button>
                     <div class="a">
-                        <div>{item.bodytext -> f:format.nl2br()}</div>
+                        <div class="rte">{item.bodytext -> f:format.html()}</div>
                     </div>
                 </div>
             </f:for>
         </div>
     </f:if>
     <f:if condition="{faqSchemaJson}">
-        <script type="application/ld+json"><f:format.raw>{faqSchemaJson}</f:format.raw></script>
+        <f:page.headerData>
+            <script type="application/ld+json"><f:format.raw>{faqSchemaJson}</f:format.raw></script>
+        </f:page.headerData>
     </f:if>
 </f:section>
 </html>

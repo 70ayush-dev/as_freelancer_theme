@@ -228,16 +228,22 @@ ExtensionManagementUtility::addRecordType(
         'icon' => 'asft-ce-projects',
         'group' => 'freelancer',
     ],
-    '--palette--;;headers, bodytext, tx_asft_show_filters, tx_asft_item_limit, tx_asft_items, --palette--;;asft_link_single, ' . $appearance . ', ' . $access,
+    '--palette--;;headers, bodytext, pages, tx_asft_show_filters, tx_asft_item_limit, tx_asft_items, --palette--;;asft_link_single, ' . $appearance . ', ' . $access,
     [
-        'columnsOverrides' => $childOverride('title, subtitle, category, category_label, image, link', [
+        'columnsOverrides' => array_merge([
+            'pages' => [
+                'label' => 'as_freelancer_theme.backend:tt_content.tx_asft_projects_storage',
+                'description' => 'as_freelancer_theme.backend:tt_content.tx_asft_projects_storage.description',
+                'config' => ['type' => 'group', 'allowed' => 'pages', 'size' => 1, 'maxitems' => 1],
+            ],
+        ], $childOverride('title, subtitle, category, category_label, image, link', [
             'title' => ['label' => 'as_freelancer_theme.backend:item.project.title'],
             'subtitle' => ['label' => 'as_freelancer_theme.backend:item.project.subtitle'],
             'category' => ['label' => 'as_freelancer_theme.backend:item.project.category'],
             'category_label' => ['label' => 'as_freelancer_theme.backend:item.project.categoryLabel'],
             'image' => ['label' => 'as_freelancer_theme.backend:item.project.image'],
             'link' => ['label' => 'as_freelancer_theme.backend:item.project.link'],
-        ]),
+        ])),
     ]
 );
 
@@ -376,36 +382,4 @@ ExtensionManagementUtility::addRecordType(
     ]
 );
 
-// 10-12. Containers (Section, 2-col grid, 3-col grid)
-ExtensionManagementUtility::addRecordType(
-    [
-        'label' => 'as_freelancer_theme.backend:tt_content.CType.asft_section.label',
-        'description' => 'as_freelancer_theme.backend:tt_content.CType.asft_section.description',
-        'value' => 'asft_section',
-        'icon' => 'asft-ce-section',
-        'group' => 'freelancer_container',
-    ],
-    '--palette--;;headers, tx_asft_children_1, ' . $appearance . ', ' . $access
-);
-
-ExtensionManagementUtility::addRecordType(
-    [
-        'label' => 'as_freelancer_theme.backend:tt_content.CType.asft_grid2.label',
-        'description' => 'as_freelancer_theme.backend:tt_content.CType.asft_grid2.description',
-        'value' => 'asft_grid2',
-        'icon' => 'asft-ce-grid2',
-        'group' => 'freelancer_container',
-    ],
-    '--palette--;;headers, tx_asft_children_1, tx_asft_children_2, ' . $appearance . ', ' . $access
-);
-
-ExtensionManagementUtility::addRecordType(
-    [
-        'label' => 'as_freelancer_theme.backend:tt_content.CType.asft_grid3.label',
-        'description' => 'as_freelancer_theme.backend:tt_content.CType.asft_grid3.description',
-        'value' => 'asft_grid3',
-        'icon' => 'asft-ce-grid3',
-        'group' => 'freelancer_container',
-    ],
-    '--palette--;;headers, tx_asft_children_1, tx_asft_children_2, tx_asft_children_3, ' . $appearance . ', ' . $access
-);
+// Containers asft_section / asft_grid2 / asft_grid3: registered via EXT:container in Configuration/TCA/Overrides/containers.php

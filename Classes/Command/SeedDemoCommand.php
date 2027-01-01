@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace AS\AsFreelancerTheme\Command;
 
+use AS\AsFreelancerTheme\Demo\DemoFormProvisioningService;
+use AS\AsFreelancerTheme\Demo\DemoPageCatalog;
+use AS\AsFreelancerTheme\Demo\DemoSeoCatalog;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -30,6 +33,7 @@ final class SeedDemoCommand extends Command
         private readonly StorageRepository $storageRepository,
         private readonly SiteWriter $siteWriter,
         private readonly ConnectionPool $connectionPool,
+        private readonly DemoFormProvisioningService $formProvisioningService,
     ) {
         parent::__construct();
     }
@@ -41,6 +45,14 @@ final class SeedDemoCommand extends Command
             ->addOption('site-base', null, InputOption::VALUE_REQUIRED, 'Site base URL for generated site config', '/')
             ->addOption('site-identifier', null, InputOption::VALUE_REQUIRED, 'Site identifier', 'as-freelancer')
             ->addOption('no-site', null, InputOption::VALUE_NONE, 'Skip writing site configuration');
+    }
+
+    /**
+     * Public entry for tests and listeners (wraps Symfony command execution).
+     */
+    public function runSeed(InputInterface $input, OutputInterface $output): int
+    {
+        return $this->execute($input, $output);
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -80,16 +92,15 @@ final class SeedDemoCommand extends Command
         foreach ($spec['pages'] as $idx => $pageSpec) {
             $isRoot = ($idx === 0);
             $pid = $isRoot ? $parentPid : $rootPageUid;
-            $uid = $this->createPage($pid, [
+            $pageKey = (string)$pageSpec['key'];
+            $seo = DemoSeoCatalog::page($pageKey, 0);
+            $uid = $this->createPage($pid, $this->pageRowFromSeo($seo, [
                 'doktype' => 1,
-                'title' => $pageSpec['title'],
-                'slug' => $pageSpec['slug'],
-                'description' => $pageSpec['description'] ?? '',
                 'backend_layout' => $pageSpec['backend_layout'] ?? 'pagets__freelancer_default',
                 'backend_layout_next_level' => $pageSpec['backend_layout_next_level'] ?? '',
                 'is_siteroot' => $isRoot && $parentPid === 0 ? 1 : 0,
                 'nav_hide' => (int)($pageSpec['nav_hide'] ?? 0),
-            ], ($idx + 1) * 100);
+            ]), ($idx + 1) * 100);
             $pageUids[$pageSpec['key']] = $uid;
             if ($isRoot) {
                 $rootPageUid = $uid;
@@ -97,48 +108,29 @@ final class SeedDemoCommand extends Command
         }
 
         // 2. Create Article detail page (UID 10) + Projects SysFolder (UID 11) + News SysFolder (UID 12)
-        $pageUids['blog_detail'] = $this->createPage($rootPageUid, [
+        $pageUids['blog_detail'] = $this->createPage($rootPageUid, $this->pageRowFromSeo(DemoSeoCatalog::page('blog_detail', 0), [
             'doktype' => 1,
-            'title' => 'Article',
-            'slug' => '/blog/article',
-            'description' => 'Blog article detail view',
             'backend_layout' => 'pagets__freelancer_default',
             'nav_hide' => 1,
-        ], 1000);
+        ]), 1000);
 
-        $pageUids['projects_folder'] = $this->createPage($rootPageUid, [
+        $pageUids['projects_folder'] = $this->createPage($rootPageUid, $this->pageRowFromSeo(DemoSeoCatalog::page('projects_folder', 0), [
             'doktype' => 254,
-            'title' => 'Projects',
-            'slug' => '/projects-folder',
             'backend_layout' => '',
             'backend_layout_next_level' => '',
             'nav_hide' => 1,
-        ], 1100);
+        ]), 1100);
 
-        $pageUids['news_folder'] = $this->createPage($rootPageUid, [
+        $pageUids['news_folder'] = $this->createPage($rootPageUid, $this->pageRowFromSeo(DemoSeoCatalog::page('news_folder', 0), [
             'doktype' => 254,
-            'title' => 'News',
-            'slug' => '/news-folder',
             'backend_layout' => '',
             'backend_layout_next_level' => '',
             'nav_hide' => 1,
-        ], 1200);
+        ]), 1200);
 
-        // 3. Create DE (lang 1) and FR (lang 2) page translations
-        $pageTranslations = [
-            'home' => [1 => ['Startseite', '/'], 2 => ['Accueil', '/']],
-            'about' => [1 => ['Über mich', '/ueber-mich'], 2 => ['À propos', '/a-propos']],
-            'services' => [1 => ['Leistungen', '/leistungen'], 2 => ['Services', '/services']],
-            'portfolio' => [1 => ['Portfolio', '/portfolio'], 2 => ['Portfolio', '/portfolio']],
-            'pricing' => [1 => ['Preise', '/preise'], 2 => ['Tarifs', '/tarifs']],
-            'blog' => [1 => ['Blog', '/blog'], 2 => ['Blog', '/blog']],
-            'contact' => [1 => ['Kontakt', '/kontakt'], 2 => ['Contact', '/contact']],
-            'imprint' => [1 => ['Impressum', '/impressum'], 2 => ['Mentions légales', '/mentions-legales']],
-            'privacy' => [1 => ['Datenschutz', '/datenschutz'], 2 => ['Confidentialité', '/confidentialite']],
-            'blog_detail' => [1 => ['Artikel', '/blog/artikel'], 2 => ['Article', '/blog/article']],
-        ];
-        foreach ($pageTranslations as $key => $langs) {
-            if (!isset($pageUids[$key])) {
+        // 3. Create DE (lang 1) and FR (lang 2) page translations with full SEO metadata
+        foreach (array_keys(DemoPageCatalog::PAGES) as $key) {
+            if (!isset($pageUids[$key]) || $key === 'projects_folder' || $key === 'news_folder') {
                 continue;
             }
             $origUid = $pageUids[$key];
@@ -146,24 +138,48 @@ final class SeedDemoCommand extends Command
             if (!is_array($origRow)) {
                 continue;
             }
-            foreach ($langs as $langId => [$trTitle, $trSlug]) {
-                $pageConn->insert('pages', [
-                    'pid' => (int)$origRow['pid'],
-                    'tstamp' => $now,
-                    'crdate' => $now,
+            foreach (DemoSeoCatalog::translationsFor($key) as $langId => $seo) {
+                $pageConn->insert('pages', array_merge($this->pageRowFromSeo($seo, [
                     'doktype' => (int)$origRow['doktype'],
-                    'hidden' => 0,
-                    'title' => $trTitle,
-                    'slug' => $trSlug,
-                    'description' => (string)($origRow['description'] ?? ''),
                     'backend_layout' => (string)($origRow['backend_layout'] ?? ''),
                     'backend_layout_next_level' => (string)($origRow['backend_layout_next_level'] ?? ''),
                     'nav_hide' => (int)($origRow['nav_hide'] ?? 0),
                     'sorting' => (int)($origRow['sorting'] ?? 0),
+                ]), [
+                    'pid' => (int)$origRow['pid'],
+                    'tstamp' => $now,
+                    'crdate' => $now,
+                    'hidden' => 0,
                     'sys_language_uid' => $langId,
                     'l10n_parent' => $origUid,
                     'l10n_source' => $origUid,
-                ]);
+                ]));
+            }
+        }
+        foreach (['projects_folder', 'news_folder'] as $folderKey) {
+            if (!isset($pageUids[$folderKey])) {
+                continue;
+            }
+            $origUid = $pageUids[$folderKey];
+            $origRow = $pageConn->select(['*'], 'pages', ['uid' => $origUid])->fetchAssociative();
+            if (!is_array($origRow)) {
+                continue;
+            }
+            foreach ([1, 2] as $langId) {
+                $seo = DemoSeoCatalog::page($folderKey, $langId);
+                $pageConn->insert('pages', array_merge($this->pageRowFromSeo($seo, [
+                    'doktype' => (int)$origRow['doktype'],
+                    'nav_hide' => 1,
+                    'sorting' => (int)($origRow['sorting'] ?? 0),
+                ]), [
+                    'pid' => (int)$origRow['pid'],
+                    'tstamp' => $now,
+                    'crdate' => $now,
+                    'hidden' => 0,
+                    'sys_language_uid' => $langId,
+                    'l10n_parent' => $origUid,
+                    'l10n_source' => $origUid,
+                ]));
             }
         }
 
@@ -198,8 +214,8 @@ final class SeedDemoCommand extends Command
                 'link' => $proj['link'],
                 'results' => $proj['results'],
                 'featured' => $proj['featured'] ? 1 : 0,
-                'seo_title' => $proj['title'] . ' — Case Study',
-                'seo_description' => $proj['teaser'],
+                'seo_title' => $proj['seo_title'] ?? ($proj['title'] . ' — Case Study | ' . DemoSeoCatalog::BRAND),
+                'seo_description' => $proj['seo_description'] ?? $proj['teaser'],
                 'main_image' => $mainImgUid ? 1 : 0,
                 'gallery_images' => count($galleryUids),
             ]);
@@ -223,7 +239,7 @@ final class SeedDemoCommand extends Command
                     'l10n_parent' => $pUid,
                     'l10n_source' => $pUid,
                     'title' => $tr['title'],
-                    'slug' => $proj['slug'],
+                    'slug' => DemoSeoCatalog::projectSlug((string)$proj['slug'], $langId),
                     'teaser' => $tr['teaser'],
                     'description' => $tr['description'],
                     'client' => $proj['client'],
@@ -271,6 +287,8 @@ final class SeedDemoCommand extends Command
                 'sys_language_uid' => 0,
                 'title' => $article['title'],
                 'path_segment' => $article['slug'],
+                'alternative_title' => $article['seo_title'] ?? $article['title'],
+                'description' => $article['meta_description'] ?? $article['teaser'],
                 'teaser' => $article['teaser'],
                 'bodytext' => $article['bodytext'],
                 'author' => 'Alex Carter',
@@ -301,7 +319,9 @@ final class SeedDemoCommand extends Command
                     'l10n_parent' => $nUid,
                     'l10n_source' => $nUid,
                     'title' => $tr['title'],
-                    'path_segment' => $article['slug'],
+                    'path_segment' => DemoSeoCatalog::newsSlug((string)$article['slug'], $langId),
+                    'alternative_title' => $tr['seo_title'] ?? $tr['title'],
+                    'description' => $tr['meta_description'] ?? $tr['teaser'],
                     'teaser' => $tr['teaser'],
                     'bodytext' => $tr['bodytext'],
                     'author' => 'Alex Carter',
@@ -313,6 +333,10 @@ final class SeedDemoCommand extends Command
                     $this->attachFile($refConn, $pageUids['news_folder'], $imgUid, $trNUid, 'tx_news_domain_model_news', 'fal_media', 1, $now, $langId, ['showinpreview' => 1]);
                 }
             }
+        }
+
+        if (!empty($pageUids['contact'])) {
+            $this->formProvisioningService->provisionContactForm((int)$pageUids['contact']);
         }
 
         // 6. Seed content elements on each page
@@ -518,7 +542,7 @@ final class SeedDemoCommand extends Command
                         'header' => ['ctaLink' => 't3://page?uid=' . $contactUid],
                         'profile' => ['ctaLink' => 't3://page?uid=' . $contactUid],
                         'footer' => ['ctaLink' => 't3://page?uid=' . $contactUid],
-                        'theme' => ['accentColor' => '#e85d04', 'fontPair' => 'fraunces-inter'],
+                        'theme' => ['accentColor' => '#6c3df4', 'fontPair' => 'fraunces-inter'],
                     ],
                 ],
                 'routeEnhancers' => [
@@ -573,6 +597,28 @@ final class SeedDemoCommand extends Command
         return Command::SUCCESS;
     }
 
+    /**
+     * @param array<string, mixed> $seo from DemoSeoCatalog
+     * @param array<string, mixed> $extra doktype, backend_layout, nav_hide, ...
+     * @return array<string, mixed>
+     */
+    private function pageRowFromSeo(array $seo, array $extra = []): array
+    {
+        $keys = [
+            'title', 'slug', 'nav_title', 'seo_title', 'description',
+            'og_title', 'og_description', 'twitter_title', 'twitter_description', 'twitter_card',
+            'canonical_link', 'no_index', 'no_follow', 'sitemap_changefreq', 'sitemap_priority',
+            'og_image', 'twitter_image',
+        ];
+        $row = [];
+        foreach ($keys as $key) {
+            if (array_key_exists($key, $seo)) {
+                $row[$key] = $seo[$key];
+            }
+        }
+        return array_merge($row, $extra);
+    }
+
     private function createPage(int $pid, array $fields, int $sorting): int
     {
         $key = 'NEW_PG_' . $sorting;
@@ -605,7 +651,7 @@ final class SeedDemoCommand extends Command
     private function localizeCe($conn, int $origUid, int $pid, int $langId, array $overrides, int $now): int
     {
         $orig = $conn->select(['*'], 'tt_content', ['uid' => $origUid])->fetchAssociative();
-        unset($orig['uid']);
+        unset($orig['uid'], $orig['l10n_parent'], $orig['l18n_parent']);
         $conn->insert('tt_content', array_merge($orig, $overrides, [
             'pid' => $pid,
             'tstamp' => $now,

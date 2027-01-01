@@ -3,6 +3,8 @@
 config {
     doctype = html5
     metaCharset = utf-8
+    htmlTag_langKey =
+    htmlTag_langKey.data = siteLanguage:locale:languageCode
     sendCacheHeaders = 1
     no_cache = 0
     compressCss = 1
@@ -29,8 +31,6 @@ page {
         asftGsap.disableCompression = 1
         asftScrollTrigger = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/ScrollTrigger.min.js
         asftScrollTrigger.disableCompression = 1
-        asftLenis = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/lenis.min.js
-        asftLenis.disableCompression = 1
         asftTheme = EXT:as_freelancer_theme/Resources/Public/JavaScript/theme.js
     }
     10 = FLUIDTEMPLATE
@@ -76,11 +76,12 @@ page {
                 languages = auto
                 as = languages
             }
+            37 = AS\AsFreelancerTheme\DataProcessing\PageStructuredDataProcessor
             40 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
             40 {
                 table = tt_content
                 pidInList.field = uid
-                where = colPos = 2 AND tx_asft_container_parent = 0
+                where = colPos = 2 AND tx_container_parent = 0
                 orderBy = sorting
                 as = contentStage
             }
@@ -88,7 +89,7 @@ page {
             50 {
                 table = tt_content
                 pidInList.field = uid
-                where = colPos = 0 AND tx_asft_container_parent = 0
+                where = colPos = 0 AND tx_container_parent = 0
                 orderBy = sorting
                 as = contentMain
             }
@@ -112,7 +113,6 @@ lib.contentElement {
             as = images
         }
         1510 = AS\AsFreelancerTheme\DataProcessing\ItemsProcessor
-        1520 = AS\AsFreelancerTheme\DataProcessing\ContainerProcessor
         1530 = TYPO3\CMS\Frontend\DataProcessing\SiteProcessor
         1530.as = site
     }
@@ -139,10 +139,13 @@ tt_content {
     asft_cta.templateName = Cta
     asft_section =< lib.contentElement
     asft_section.templateName = ContainerSection
+    asft_section.dataProcessing.100 = B13\Container\DataProcessing\ContainerProcessor
     asft_grid2 =< lib.contentElement
     asft_grid2.templateName = ContainerGrid2
+    asft_grid2.dataProcessing.100 = B13\Container\DataProcessing\ContainerProcessor
     asft_grid3 =< lib.contentElement
     asft_grid3.templateName = ContainerGrid3
+    asft_grid3.dataProcessing.100 = B13\Container\DataProcessing\ContainerProcessor
 }
 
 # Extbase Portfolio plugin view paths

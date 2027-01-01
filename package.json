@@ -1,0 +1,14 @@
+{
+  "name": "as-freelancer-theme-e2e",
+  "private": true,
+  "scripts": {
+    "test:e2e": "playwright test -c Tests/E2E/playwright.config.ts",
+    "test:e2e:update-snapshots": "playwright test -c Tests/E2E/playwright.config.ts --update-snapshots",
+    "e2e:prepare": "php Build/Testing/ensure-public-webroot.php && php vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml --filter renderTypo3PagesForVisualRegression"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}

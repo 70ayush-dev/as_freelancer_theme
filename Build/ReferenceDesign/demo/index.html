@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelancer Theme for TYPO3 — Demo</title>
+<meta name="theme-color" content="#16131f"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2316131f%22/><text x=%2250%22 y=%2268%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23c8f169%22 font-family=%22sans-serif%22 font-weight=%22bold%22>A</text></svg>">
+<meta name="description" content="Modern animated freelancer portfolio theme for TYPO3. Home, about, services, portfolio, pricing, blog and contact pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;overflow-x:clip}html,body{max-width:100%}:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.skip{position:fixed;top:-80px;left:16px;z-index:100;background:#16131f;color:#f6f2ea;padding:12px 18px;border-radius:999px;font-weight:800;transition:top .2s}.skip:focus{top:14px}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .4s,color .4s}
+:root{color-scheme:light;--violet-text:#5b2ee5;--grad2:#d64f04;--bg:#f6f2ea;--surface:#fffdf8;--ink:#16131f;--muted:#655f73;--line:#e5ddcf;--violet:#6c3df4;--lime:#c8f169;--orange:#ff7a1a;--card:#fff;--shadow:0 24px 60px rgba(30,20,60,.12);--footer-bg:#16131f;--footer-ink:#f6f2ea;--footer-muted:#b8b0c9;--footer-line:#2b2542}
+[data-theme=dark]{color-scheme:dark;--violet-text:#b79cff;--grad2:#ffb37a;--bg:#100e18;--surface:#171422;--ink:#f4f1ff;--muted:#aaa3c2;--line:#2b2542;--card:#1b172b;--shadow:0 24px 60px rgba(0,0,0,.45);--footer-bg:#0b0912;--footer-ink:#f4f1ff;--footer-muted:#aaa3c2;--footer-line:#2b2542}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;z-index:0}
+.b1{width:480px;height:480px;background:#c9b8ff;top:-160px;right:-100px}.b2{width:380px;height:380px;background:#ffe1b8;bottom:-140px;left:-120px}
+[data-theme=dark] .blob{opacity:.22}
+#cursor{opacity:0;position:fixed;width:18px;height:18px;border:2px solid var(--violet);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+@media(pointer:coarse){#cursor{display:none}}
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 28px));display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.logo{font-weight:800;display:flex;gap:9px;align-items:center;white-space:nowrap}.logo i{width:34px;height:34px;border-radius:11px;background:#16131f;color:var(--lime);display:grid;place-items:center;font-style:normal}
+nav{display:flex;gap:2px;margin-left:auto}nav a{padding:8px 11px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted)}nav a.active,nav a:hover{background:var(--ink);color:var(--bg)}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:50%;flex:none}
+.cta{background:var(--violet);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;white-space:nowrap}
+#burger{display:none}
+main{position:relative;z-index:1}.page{display:none}.page.on{display:block}
+.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.hero{padding:165px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:999px;font-size:13px;font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:#37c978;animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(55,201,120,0)}}
+h1{font-family:Fraunces,serif;font-size:clamp(46px,6.2vw,84px);line-height:.98;letter-spacing:-.02em;margin:24px 0}h1 .char{display:inline-block}
+.grad{background:linear-gradient(90deg,var(--violet-text),var(--grad2),var(--violet-text));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}@keyframes shine{to{background-position:200%}}
+.rot{display:inline-block;color:var(--violet-text);white-space:nowrap}
+.lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:560px}
+.actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}.btn{border-radius:999px;padding:16px 26px;font-weight:800;border:1px solid var(--ink);display:inline-block;transition:transform .2s}.btn.primary{background:var(--ink);color:var(--bg)}.btn.ghost{background:transparent;color:var(--ink)}
+.stats{display:flex;gap:38px;margin-top:44px;flex-wrap:wrap}.stats b{font-size:32px;display:block}.stats b span{font-size:inherit;color:inherit}.stats>div>span{color:var(--muted);font-size:13px}h1 .word{display:inline-block;white-space:nowrap}
+.profile-card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:22px;max-width:440px;width:100%;justify-self:end}
+.profile-photo{aspect-ratio:4/3;border-radius:20px;background:linear-gradient(160deg,#ece7db,#ddd5c4);display:grid;place-items:center;overflow:hidden;position:relative}
+[data-theme=dark] .profile-photo{background:linear-gradient(160deg,#262038,#1d1830)}
+.profile-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar{width:118px;height:118px;border-radius:50%;background:#16131f;color:#f6f2ea;display:grid;place-items:center;font-family:Fraunces,serif;font-size:44px;font-weight:700;letter-spacing:.02em;border:4px solid var(--card);box-shadow:0 14px 34px rgba(22,19,31,.18)}
+.profile-photo .photo-note{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.profile-body{padding:22px 4px 4px}
+.profile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.profile-name{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.profile-role{color:var(--violet-text);font-weight:700;margin-top:4px;font-size:15px}
+.profile-loc{color:var(--muted);font-size:14px;margin-top:6px}
+.avail{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 0;padding:16px 0;text-align:center}
+.profile-stats div+div{border-left:1px solid var(--line)}
+.profile-stats b{display:block;font-size:21px}
+.profile-stats span{color:var(--muted);font-size:12px;font-weight:600}
+.profile-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.socials{display:flex;gap:8px}
+.socials a{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--muted);transition:.2s}
+.socials a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.profile-cta{background:var(--violet);color:#fff;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;white-space:nowrap}
+.marquee{background:#16131f;color:#f6f2ea;overflow:hidden;padding:18px 0;width:104%;margin-left:-2%;transform:rotate(-1.2deg)}
+.mtrack{display:flex;gap:42px;padding-right:42px;width:max-content;animation:mar 22s linear infinite;font-family:Fraunces,serif;font-size:26px;white-space:nowrap}@keyframes mar{to{transform:translateX(-50%)}}
+section{padding:96px 0}.eyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-text);font-size:12px}
+h2{font-family:Fraunces,serif;font-size:clamp(38px,5vw,62px);line-height:1.05;margin:14px 0 16px}.sub{color:var(--muted);line-height:1.65;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(108,61,244,.16),transparent 65%);opacity:0;transition:.3s;pointer-events:none}.card:hover:before{opacity:1}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.card .num{font-family:Fraunces,serif;color:var(--violet-text);font-size:20px}.card h3{font-size:23px;margin:40px 0 12px}.card p{color:var(--muted);line-height:1.65}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}.proj{border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .25s}
+.proj .thumb{aspect-ratio:16/10;overflow:hidden}.proj img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}.proj:hover img{transform:scale(1.06)}
+.proj .meta{padding:24px;display:flex;justify-content:space-between;gap:16px}.proj p{color:var(--muted);margin-top:6px}
+.filters{display:flex;gap:9px;margin-top:34px;flex-wrap:wrap}.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 17px;font-weight:700}.filters button.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.price .amt{font-family:Fraunces,serif;font-size:54px;margin:22px 0 4px}.price ul{list-style:none;padding:0;margin:24px 0;display:grid;gap:12px;color:var(--muted)}.price li:before{content:"✓ ";color:var(--violet-text);font-weight:800}
+.price h3{margin-top:18px}.price.featured{background:#241c3f;box-shadow:var(--shadow);color:#f6f2ea;border-color:#3a3158}.price.featured p,.price.featured ul{color:#cfc8de}.price.featured li:before{color:var(--lime)}
+.testi{background:var(--violet);color:#fff;border-radius:36px;padding:56px;overflow:hidden}
+.testi blockquote{font-family:Fraunces,serif;font-size:clamp(26px,3.6vw,42px);line-height:1.3;max-width:850px;min-height:150px}
+.tnav{display:flex;gap:10px;margin-top:30px}.tnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px}
+.faq{margin-top:40px;border-top:1px solid var(--line)}
+.faq button.q{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:24px 4px;font-size:19px;font-weight:800;display:flex;justify-content:space-between;gap:16px}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .45s;color:var(--muted);line-height:1.7}.faq .a div{padding:0 4px 24px}
+.blogcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}.blogcard h3{margin:20px 0 10px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}input,textarea,select{width:100%;padding:17px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}input:focus,textarea:focus,select:focus{border-color:var(--violet);outline:2px solid color-mix(in srgb,var(--violet) 35%,transparent)}form .btn{justify-self:start}textarea{grid-column:1/-1;min-height:150px}
+footer{background:var(--footer-bg);color:var(--footer-ink);border-top:1px solid var(--footer-line);padding:70px 0 34px;position:relative;z-index:1;transition:background .4s,color .4s}footer .big{font-family:Fraunces,serif;font-size:clamp(42px,7vw,84px);line-height:1}footer a{color:var(--lime)}footer a:hover{text-decoration:underline}
+.foot a{color:var(--footer-muted)}.foot a:hover{color:var(--lime)}.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:46px;padding-top:26px;border-top:1px solid var(--footer-line);color:var(--footer-muted);font-size:14px}
+.toast{visibility:hidden;position:fixed;bottom:24px;left:50%;max-width:calc(100% - 32px);text-align:center;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:15px 22px;border-radius:999px;z-index:80;transition:.4s;font-weight:700}.toast.show{visibility:visible;transform:translate(-50%,0)}
+@media(max-width:1100px) and (min-width:901px){.grid{grid-template-columns:1fr 1fr}.hero{gap:32px}nav a{padding:8px;font-size:13px}.cta{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.mtrack{animation:none}#cursor{display:none}}
+@media(max-width:900px){nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:14px;flex-direction:column}nav.open{display:flex}#burger{display:block;margin-left:auto}.cta{display:none}
+.hero{grid-template-columns:1fr;padding-top:135px;gap:36px}.testi blockquote{min-height:200px}.stats{gap:24px}.grid,.work{grid-template-columns:1fr}.testi{padding:34px 26px}form{grid-template-columns:1fr}.profile-card{justify-self:stretch;max-width:none}section{padding:68px 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="blob b1"></div><div class="blob b2"></div><div id="cursor"></div>
+<header>
+ <a class="logo" href="#home"><i>A</i>Alex Carter</a>
+ <button id="burger" class="iconbtn" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+ <nav id="nav" aria-label="Main">
+  <a href="#home" data-p="home">Home</a><a href="#about" data-p="about">About</a><a href="#services" data-p="services">Services</a>
+  <a href="#portfolio" data-p="portfolio">Portfolio</a><a href="#pricing" data-p="pricing">Pricing</a><a href="#blog" data-p="blog">Blog</a><a href="#contact" data-p="contact">Contact</a>
+ </nav>
+ <button id="theme" class="iconbtn" aria-label="Toggle dark mode" aria-pressed="false">☾</button>
+ <a class="cta magnetic" href="#contact">Hire me</a>
+</header>
+<main id="main">
+<div class="page" id="page-home">
+ <div class="wrap hero">
+  <div>
+   <span class="badge"><span class="dot"></span>Available for new projects</span>
+   <h1><span class="split">I build</span> <span class="grad rot" id="rot">websites</span><br><span class="split">people remember.</span></h1>
+   <p class="lead">I'm Alex Carter — a freelance designer &amp; developer helping brands launch fast, beautiful, conversion-focused websites. Demo content: any freelancer replaces name, photo and text in the TYPO3 backend.</p>
+   <div class="actions"><a class="btn primary magnetic" href="#portfolio">See my work →</a><a class="btn ghost magnetic" href="#pricing">View pricing</a></div>
+   <div class="stats">
+    <div><b><span class="count" data-to="120">0</span>+</b><span>Projects delivered</span></div>
+    <div><b><span class="count" data-to="8">0</span> yrs</b><span>Experience</span></div>
+    <div><b><span class="count" data-to="98">0</span>%</b><span>Happy clients</span></div>
+   </div>
+  </div>
+  <aside class="profile-card" aria-label="Freelancer profile card">
+   <div class="profile-photo"><div class="avatar" aria-hidden="true">AC</div><span class="photo-note">Your photo here</span></div>
+   <div class="profile-body">
+    <div class="profile-top">
+     <div>
+      <p class="profile-name">Alex Carter</p>
+      <p class="profile-role">Freelance Designer &amp; Developer</p>
+      <p class="profile-loc">Remote · Working worldwide</p>
+     </div>
+     <span class="avail"><span class="dot"></span>Available</span>
+    </div>
+    <div class="profile-stats">
+     <div><b>120+</b><span>Projects</span></div>
+     <div><b>8 yrs</b><span>Experience</span></div>
+     <div><b>★ 5.0</b><span>80+ reviews</span></div>
+    </div>
+    <div class="profile-foot">
+     <div class="socials">
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a href="https://dribbble.com/" target="_blank" rel="noopener" aria-label="Dribbble">Dr</a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+     </div>
+     <a class="profile-cta magnetic" href="#contact">Hire me →</a>
+    </div>
+   </div>
+  </aside>
+ </div>
+ <div class="marquee"><div class="mtrack" id="mtrack"></div></div>
+ <section><div class="wrap">
+  <p class="eyebrow reveal">What I do</p><h2 class="reveal">Services that move<br>your business forward</h2>
+  <div class="grid" id="svcGrid"></div>
+ </div></section>
+ <section style="padding-top:0"><div class="wrap">
+  <p class="eyebrow reveal">Selected work</p><h2 class="reveal">Recent projects</h2>
+  <div class="work" id="workGrid"></div>
+ </div></section>
+ <section style="padding-top:0"><div class="wrap"><div class="testi reveal">
+  <p class="eyebrow" style="color:#dcff9e">Client love</p>
+  <blockquote id="quote"></blockquote><p id="qauthor" style="margin-top:18px;font-weight:800"></p>
+  <div class="tnav"><button type="button" id="qprev" aria-label="Previous testimonial">←</button><button type="button" id="qnext" aria-label="Next testimonial">→</button></div>
+ </div></div></section>
+</div>
+
+<div class="page" id="page-about"><section style="padding-top:165px"><div class="wrap">
+ <p class="eyebrow">About me</p><h2>Designer by eye,<br>developer by craft.</h2>
+ <p class="sub">Eight years helping startups, agencies and creators turn ideas into websites that load fast, rank well and convert visitors into customers. Every block on this page is editable theme content.</p>
+ <div class="grid">
+  <article class="card reveal spot"><div class="num">01</div><h3>Design</h3><p>Brand identity, UI/UX, design systems and prototypes that feel effortless.</p><div class="tags"><span>Figma</span><span>Branding</span><span>UX</span></div></article>
+  <article class="card reveal spot"><div class="num">02</div><h3>Development</h3><p>TYPO3, PHP and modern front-end builds with clean, maintainable code.</p><div class="tags"><span>TYPO3</span><span>PHP</span><span>JavaScript</span></div></article>
+  <article class="card reveal spot"><div class="num">03</div><h3>Growth</h3><p>SEO, performance and accessibility baked in from day one — not bolted on.</p><div class="tags"><span>SEO</span><span>Speed</span><span>A11y</span></div></article>
+ </div>
+ <div class="stats" style="margin-top:60px">
+  <div><b><span class="count" data-to="120">0</span>+</b><span>Projects</span></div>
+  <div><b><span class="count" data-to="40">0</span>+</b><span>Clients</span></div>
+  <div><b><span class="count" data-to="12">0</span></b><span>Countries</span></div>
+  <div><b><span class="count" data-to="15">0</span></b><span>Awards</span></div>
+ </div>
+</div></section></div>
+
+<div class="page" id="page-services"><section style="padding-top:165px"><div class="wrap">
+ <p class="eyebrow">Services</p><h2>Everything your website<br>needs to grow</h2>
+ <div class="grid" id="svcGrid2"></div>
+ <h2 style="margin-top:90px">Questions, answered</h2>
+ <div class="faq" id="faq"></div>
+</div></section></div>
+
+<div class="page" id="page-portfolio"><section style="padding-top:165px"><div class="wrap">
+ <p class="eyebrow">Portfolio</p><h2>Work I'm proud of</h2>
+ <div class="filters" id="filters">
+  <button type="button" class="on" data-f="all" aria-pressed="true">All</button><button type="button" data-f="web" aria-pressed="false">Websites</button><button type="button" data-f="brand" aria-pressed="false">Branding</button><button type="button" data-f="shop" aria-pressed="false">E-commerce</button>
+ </div>
+ <div class="work" id="workGrid2"></div>
+</div></section></div>
+
+<div class="page" id="page-pricing"><section style="padding-top:165px"><div class="wrap">
+ <p class="eyebrow">Pricing</p><h2>Simple, honest packages</h2><p class="sub">Placeholder prices — the freelancer edits these in the backend. No hidden costs, ever.</p>
+ <div class="grid">
+  <article class="card price reveal spot"><h3 style="margin-top:0">Starter</h3><p>For landing pages &amp; small sites</p><div class="amt">€490</div><p>one-time</p>
+   <ul><li>5-page website</li><li>Mobile-first design</li><li>Contact form</li><li>Basic SEO setup</li><li>2 revision rounds</li></ul>
+   <a class="btn ghost magnetic" href="#contact">Start Starter</a></article>
+  <article class="card price featured reveal"><span class="badge" style="background:var(--lime);color:#16131f;border:0">Most popular</span><h3>Business</h3><p>For growing companies</p><div class="amt">€1,490</div><p>one-time</p>
+   <ul><li>Up to 15 pages</li><li>Custom design system</li><li>CMS training session</li><li>SEO + speed optimisation</li><li>Blog &amp; newsletter</li><li>30 days support</li></ul>
+   <a class="btn primary magnetic" style="background:var(--lime);color:#16131f;border-color:var(--lime)" href="#contact">Start Business</a></article>
+  <article class="card price reveal spot"><h3 style="margin-top:0">Premium</h3><p>Shops &amp; custom builds</p><div class="amt">€2,990</div><p>from</p>
+   <ul><li>E-commerce or custom app</li><li>Payments &amp; integrations</li><li>Multilingual setup</li><li>Analytics dashboard</li><li>90 days priority support</li></ul>
+   <a class="btn ghost magnetic" href="#contact">Start Premium</a></article>
+ </div>
+</div></section></div>
+
+<div class="page" id="page-blog"><section style="padding-top:165px"><div class="wrap">
+ <p class="eyebrow">Blog</p><h2>Notes on design,<br>code &amp; growth</h2>
+ <div class="grid" id="blogGrid"></div>
+</div></section></div>
+
+<div class="page" id="page-contact"><section style="padding-top:165px"><div class="wrap">
+ <p class="eyebrow">Contact</p><h2>Let's build something<br>great together</h2>
+ <p class="sub">Tell me about your project — I reply within one business day. Demo form: connect to TYPO3 Form Framework in the real theme.</p>
+ <form id="cform">
+  <label class="sr-only" for="fname">Your name</label><input id="fname" name="name" autocomplete="name" required placeholder="Your name"><label class="sr-only" for="femail">Email address</label><input id="femail" name="email" autocomplete="email" required type="email" placeholder="Email address">
+  <label class="sr-only" for="ftype">Project type</label><select id="ftype" name="type"><option>New website</option><option>Redesign</option><option>E-commerce</option><option>Branding</option><option>Other</option></select>
+  <label class="sr-only" for="fbudget">Budget</label><select id="fbudget" name="budget"><option>Budget: €500–1k</option><option>€1k–3k</option><option>€3k–10k</option><option>€10k+</option></select>
+  <label class="sr-only" for="fmsg">Message</label><textarea id="fmsg" name="message" required placeholder="Tell me about your project…"></textarea>
+  <button class="btn primary magnetic" type="submit" style="border:0">Send message →</button>
+ </form>
+</div></section></div>
+</main>
+
+<footer><div class="wrap">
+ <p class="big">Have an idea?<br><a href="#contact" style="color:var(--lime)">Let's talk →</a></p>
+ <div class="foot"><span>© 2027 Alex Carter — demo content, replace in TYPO3 backend.</span>
+ <span><a href="#home">Home</a> · <a href="#about">About</a> · <a href="#services">Services</a> · <a href="#portfolio">Portfolio</a> · <a href="#pricing">Pricing</a> · <a href="#blog">Blog</a> · <a href="#contact">Contact</a></span>
+ <span>Freelancer Theme for TYPO3</span></div>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite">Message sent ✓ (demo)</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const services=[
+ ["Web Design","Modern, conversion-focused websites designed around your brand and your customers.",["UI/UX","Figma","Responsive"]],
+ ["TYPO3 Development","Fast, secure TYPO3 builds — custom extensions, content blocks and clean Fluid templates.",["TYPO3 v12–v14","PHP","Extbase"]],
+ ["E-commerce","Shops that sell: product pages, checkout and payments tuned for conversion.",["Shop","Payments","CRO"]],
+ ["Branding","Logos and visual identities that make small businesses look established.",["Logo","Identity","Guidelines"]],
+ ["SEO & Speed","Technical SEO, Core Web Vitals and accessibility so Google — and people — love your site.",["SEO","CWV","A11y"]],
+ ["Care & Support","Updates, backups, monitoring and small improvements, handled for you monthly.",["Maintenance","Security","Support"]]];
+const svcHTML=services.map((s,i)=>`<article class="card reveal spot"><div class="num">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p><div class="tags">${s[2].map(t=>`<span>${t}</span>`).join("")}</div></article>`).join("");
+$("#svcGrid").innerHTML=svcHTML;$("#svcGrid2").innerHTML=svcHTML;
+const works=[
+ ["Lumen Studio","Brand site for a photography studio","web","proj1"],
+ ["Northwind Coffee","E-commerce shop, +64% online sales","shop","proj2"],
+ ["Atlas Legal","Corporate site with client portal","web","proj3"],
+ ["Bloom Cosmetics","Identity & packaging refresh","brand","proj4"],
+ ["FitTrack App","Landing page, 40k signups","web","proj5"],
+ ["Maison Hotel","Booking site, multilingual","shop","proj6"]];
+const projHTML=(w,eager)=>`<article class="proj reveal tilt" data-cat="${w[2]}"><div class="thumb"><img loading="${eager?"eager":"lazy"}" src="assets/${w[3]}.jpg" alt="${w[0]}"></div><div class="meta"><div><h3>${w[0]}</h3><p>${w[1]}</p></div><a href="#contact" aria-label="Ask about ${w[0]}" style="font-weight:800">↗</a></div></article>`;
+$("#workGrid").innerHTML=works.slice(0,4).map(w=>projHTML(w,true)).join("");
+$("#workGrid2").innerHTML=works.map(w=>projHTML(w)).join("");
+const posts=[
+ ["10 website mistakes costing you clients","Design","blog1"],
+ ["TYPO3 vs WordPress in 2027: honest comparison","Development","blog2"],
+ ["How I cut a client's load time by 71%","Performance","blog3"]];
+$("#blogGrid").innerHTML=posts.map(p=>`<article class="card blogcard reveal spot"><img loading="lazy" src="assets/${p[2]}.jpg" alt="${p[0]}"><p class="eyebrow" style="margin-top:18px">${p[1]}</p><h3>${p[0]}</h3><p>Placeholder article — real posts come from the TYPO3 blog extension.</p><p style="margin-top:16px;font-weight:800"><a href="#blog" aria-label="Read: ${p[0]}">Read more →</a></p></article>`).join("");
+const faqs=[["How long does a website take?","Most business sites launch in 2–4 weeks. Shops and custom builds take 4–8 weeks depending on scope."],
+["Do you work remotely?","Yes — clients across Europe and beyond, with video calls in English or German."],
+["Can I edit the site myself?","Absolutely. You get a CMS training session and simple editing blocks for every section."],
+["What do you need to start?","A short call, your logo/content if you have it, and 50% deposit. I handle the rest."]];
+$("#faq").innerHTML=faqs.map(f=>`<div><button type="button" class="q" aria-expanded="false">${f[0]}<span aria-hidden="true">+</span></button><div class="a"><div>${f[1]}</div></div></div>`).join("");
+$$(".faq .q").forEach(b=>b.onclick=()=>{const a=b.nextElementSibling,open=a.style.maxHeight&&a.style.maxHeight!=="0px";
+ $$(".faq .a").forEach(x=>x.style.maxHeight="0px");$$(".faq .q").forEach(x=>{x.setAttribute("aria-expanded","false");x.querySelector("span").textContent="+"});
+ if(!open){a.style.maxHeight=a.scrollHeight+"px";b.setAttribute("aria-expanded","true");b.querySelector("span").textContent="−"}});
+const words=["Web Design ✦","TYPO3 Development ✦","Branding ✦","E-commerce ✦","SEO ✦","UI / UX ✦"];
+$("#mtrack").innerHTML=words.concat(words,words,words).map(w=>`<span>${w}</span>`).join("");
+const quotes=[["Alex rebuilt our site and enquiries doubled in the first month. Fast, honest, brilliant.","Sarah Miller — Lumen Studio"],
+["The rare freelancer who designs beautifully and ships clean code. Our shop finally converts.","Jonas Weber — Northwind Coffee"],
+["Clear communication, on time, and the site is lightning fast. Highly recommended.","Emma Laurent — Maison Hotel"]];
+let qi=0;
+function setQ(){$("#quote").textContent="“"+quotes[qi][0]+"”";$("#qauthor").textContent=quotes[qi][1]}
+function showQ(n){qi=(n+quotes.length)%quotes.length;
+ if(window.gsap){gsap.to(["#quote","#qauthor"],{opacity:0,y:-14,duration:.3,onComplete:()=>{setQ();gsap.fromTo(["#quote","#qauthor"],{opacity:0,y:18},{opacity:1,y:0,duration:.55,stagger:.08})}})}else setQ()}
+setQ();$("#qnext").onclick=()=>showQ(qi+1);$("#qprev").onclick=()=>showQ(qi-1);setInterval(()=>{if(!document.hidden&&$("#page-home").classList.contains("on"))showQ(qi+1)},6000);
+function route(){const p=(location.hash||"#home").slice(1);const page=$("#page-"+p)?p:"home";
+ $$(".page").forEach(x=>x.classList.toggle("on",x.id==="page-"+page));
+ $$("nav a").forEach(a=>a.classList.toggle("active",a.dataset.p===page));
+ $("#nav").classList.remove("open");$("#burger").setAttribute("aria-expanded","false");if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true});window.scrollTo(0,0);animateIn();countUp()}
+addEventListener("hashchange",route);
+$("#burger").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};addEventListener("keydown",e=>{if(e.key==="Escape"){$("#nav").classList.remove("open");$("#burger").setAttribute("aria-expanded","false")}});
+function setTheme(t){document.documentElement.dataset.theme=t;$("#theme").textContent=t==="dark"?"☀":"☾";$("#theme").setAttribute("aria-pressed",t==="dark");try{localStorage.setItem("theme",t)}catch(e){}}
+$("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+try{if(location.search.includes("dark"))setTheme("dark");else if(localStorage.getItem("theme"))setTheme(localStorage.getItem("theme"))}catch(e){if(location.search.includes("dark"))setTheme("dark")}
+$$("#filters button").forEach(b=>b.onclick=()=>{$$("#filters button").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")});b.classList.add("on");b.setAttribute("aria-pressed","true");
+ $$("#workGrid2 .proj").forEach(c=>c.style.display=(b.dataset.f==="all"||c.dataset.cat===b.dataset.f)?"":"none")});
+$("#cform").onsubmit=e=>{e.preventDefault();$("#toast").classList.add("show");setTimeout(()=>$("#toast").classList.remove("show"),3200);e.target.reset()};
+$$(".magnetic").forEach(el=>{el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();
+ el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+ el.addEventListener("mouseleave",()=>el.style.transform="")});
+function bindTilt(){$$(".tilt").forEach(el=>{if(el.dataset.bound)return;el.dataset.bound=1;
+ el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
+ el.addEventListener("mouseleave",()=>el.style.transform="")})}
+bindTilt();
+document.addEventListener("mousemove",e=>{const c=$("#cursor");c.style.opacity="1";c.style.left=e.clientX+"px";c.style.top=e.clientY+"px";
+ const card=e.target.closest(".spot");if(card){const r=card.getBoundingClientRect();
+ card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%")}});
+const counted=new WeakSet();
+function countUp(){$$(".page.on .count").forEach(el=>{if(counted.has(el))return;counted.add(el);
+ const to=+el.dataset.to;if(window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const o={v:0};gsap.to(o,{v:to,duration:1.6,ease:"power2.out",onUpdate:()=>el.textContent=Math.round(o.v)})}else el.textContent=to})}
+document.addEventListener("mouseleave",()=>{$("#cursor").style.opacity="0"});
+const rotWords=["websites","brands","online shops","experiences"];let ri=0;
+setInterval(()=>{if(document.hidden||!$("#page-home").classList.contains("on"))return;ri=(ri+1)%rotWords.length;const el=$("#rot");if(!el)return;
+ if(window.gsap){gsap.to(el,{y:-16,opacity:0,duration:.3,onComplete:()=>{el.textContent=rotWords[ri];gsap.fromTo(el,{y:18,opacity:0},{y:0,opacity:1,duration:.45})}})}
+ else el.textContent=rotWords[ri]},2600);
+$$(".split").forEach(el=>{el.innerHTML=el.textContent.split(" ").map(w=>`<span class="word">${[...w].map(c=>`<span class="char">${c}</span>`).join("")}</span>`).join(" ")});
+function animateIn(){if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ gsap.fromTo(".page.on .reveal",{y:44,opacity:0},{y:0,opacity:1,duration:.9,stagger:.06,ease:"power3.out",overwrite:true,clearProps:"transform"})}
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(window.gsap&&!reduced){try{if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+ gsap.from("h1 .char",{y:70,opacity:0,rotate:6,duration:.9,stagger:.028,ease:"back.out(1.6)"});
+ gsap.from(".profile-card",{y:44,opacity:0,duration:1,delay:.25,ease:"power3.out"});
+ if(window.Lenis){const lenis=new Lenis({duration:1.15,smoothWheel:true});
+  lenis.on("scroll",ScrollTrigger.update);
+  window.__lenis=lenis;gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}}catch(e){}}
+route();
+</script>
+</body></html>

@@ -1,19 +1,5 @@
-# TER / Composer dist: omit dev-only paths from git archive
-.gitignore export-ignore
-.gitattributes export-ignore
-.editorconfig export-ignore
-.github/ export-ignore
-.github/** export-ignore
-Build/ export-ignore
-Build/** export-ignore
-Tools/ export-ignore
-Tools/** export-ignore
-Tests/ export-ignore
-Tests/** export-ignore
-node_modules/ export-ignore
-node_modules/** export-ignore
-.php-cs-fixer.dist.php export-ignore
-phpstan.neon export-ignore
-phpstan.neon.dist export-ignore
-phpunit.xml.dist export-ignore
-Makefile export-ignore
+Tests/E2E/snapshots/** export-ignore
+Tests/E2E/artifacts/** export-ignore
+Build/E2E/typo3-html/** export-ignore
+Build/E2E/artifacts/** export-ignore
+Build/E2E/report/** export-ignore

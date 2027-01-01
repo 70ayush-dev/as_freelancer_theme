@@ -22,6 +22,7 @@ final class ContainerProcessorTest extends FunctionalTestCase
     ];
 
     protected array $testExtensionsToLoad = [
+        'container',
         'as_freelancer_theme',
         'news',
     ];

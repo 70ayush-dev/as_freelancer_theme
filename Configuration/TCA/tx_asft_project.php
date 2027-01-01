@@ -19,8 +19,9 @@ return [
         'enablecolumns' => [
             'disabled' => 'hidden',
         ],
-        'searchFields' => 'title,slug,teaser,description,client,services,category',
-        'iconfile' => 'EXT:as_freelancer_theme/Resources/Public/Icons/tx-asft-project.svg',
+        'typeicon_classes' => [
+            'default' => 'asft-tx-asft-project',
+        ],
         'security' => [
             'ignorePageTypeRestriction' => true,
         ],
@@ -74,7 +75,7 @@ return [
         ],
         'title' => [
             'label' => 'LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:project.title',
-            'config' => ['type' => 'input', 'size' => 50, 'max' => 255, 'required' => true, 'eval' => 'trim'],
+            'config' => ['type' => 'input', 'size' => 50, 'max' => 255, 'required' => true],
         ],
         'slug' => [
             'label' => 'LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:project.slug',

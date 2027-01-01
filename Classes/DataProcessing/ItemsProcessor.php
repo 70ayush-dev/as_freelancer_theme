@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace AS\AsFreelancerTheme\DataProcessing;
 
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Database\Query\Restriction\FrontendRestrictionContainer;
 use TYPO3\CMS\Core\Resource\FileRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
@@ -21,6 +23,12 @@ use TYPO3\CMS\Frontend\ContentObject\DataProcessorInterface;
  */
 final class ItemsProcessor implements DataProcessorInterface
 {
+    public function __construct(
+        private readonly ConnectionPool $connectionPool,
+        private readonly Context $context,
+        private readonly FileRepository $fileRepository,
+    ) {}
+
     public function process(
         ContentObjectRenderer $cObj,
         array $contentObjectConfiguration,
@@ -28,10 +36,16 @@ final class ItemsProcessor implements DataProcessorInterface
         array $processedData
     ): array {
         $record = $processedData['data'] ?? [];
-        $uid = (int)($record['uid'] ?? 0);
+        $uid = (int)($record['_LOCALIZED_UID'] ?? $record['uid'] ?? 0);
         $cType = (string)($record['CType'] ?? '');
+        $languageId = (int)$this->context->getPropertyFromAspect('language', 'id', 0);
 
-        $items = $uid > 0 ? $this->fetchInlineItems($uid) : [];
+        $storagePids = GeneralUtility::intExplode(',', (string)($record['pages'] ?? ''), true);
+        if ($cType === 'asft_projects' && $storagePids !== []) {
+            $items = $this->fetchProjectRecords($storagePids, $languageId, (int)($record['tx_asft_item_limit'] ?? 0));
+        } else {
+            $items = $uid > 0 ? $this->fetchInlineItems($uid, $languageId) : [];
+        }
 
         // Cheap legacy fallback for v0.2.0 FlexForm pipe-separated items
         if ($items === []) {
@@ -110,31 +124,103 @@ final class ItemsProcessor implements DataProcessorInterface
     /**
      * @return list<array<string, mixed>>
      */
-    private function fetchInlineItems(int $parentUid): array
+    /**
+     * @param list<int> $storagePids
+     * @return list<array<string, mixed>>
+     */
+    private function fetchProjectRecords(array $storagePids, int $languageId, int $limit): array
     {
-        $qb = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('tx_asft_item');
+        $qb = $this->connectionPool->getQueryBuilderForTable('tx_asft_project');
+        $qb->setRestrictions(GeneralUtility::makeInstance(FrontendRestrictionContainer::class));
+        $qb->select('*')
+            ->from('tx_asft_project')
+            ->where(
+                $qb->expr()->in('pid', $qb->createNamedParameter($storagePids, Connection::PARAM_INT_ARRAY)),
+                $qb->expr()->in(
+                    'sys_language_uid',
+                    $qb->createNamedParameter([0, $languageId], Connection::PARAM_INT_ARRAY)
+                )
+            )
+            ->orderBy('sorting', 'ASC')
+            ->addOrderBy('uid', 'DESC');
+        if ($limit > 0) {
+            $qb->setMaxResults($limit);
+        }
+        $rows = $qb->executeQuery()->fetchAllAssociative();
+        if ($languageId > 0 && $rows === []) {
+            return $this->fetchProjectRecords($storagePids, 0, $limit);
+        }
+
+        $items = [];
+        foreach ($rows as $idx => $row) {
+            if ($languageId > 0 && (int)$row['sys_language_uid'] !== $languageId) {
+                continue;
+            }
+            $projUid = (int)$row['uid'];
+            $files = (int)($row['main_image'] ?? 0) > 0
+                ? $this->fileRepository->findByRelation('tx_asft_project', 'main_image', $projUid)
+                : [];
+            $slug = trim((string)($row['slug'] ?? ''));
+            $items[] = [
+                'uid' => $projUid,
+                'index' => $idx + 1,
+                'indexPadded' => str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT),
+                'title' => trim((string)($row['title'] ?? '')),
+                'subtitle' => trim((string)($row['teaser'] ?? '')),
+                'bodytext' => trim((string)($row['teaser'] ?? '')),
+                'lines' => [],
+                'tags' => [],
+                'category' => trim((string)($row['category'] ?? '')),
+                'categoryLabel' => trim((string)($row['category'] ?? '')),
+                'featured' => (bool)($row['featured'] ?? false),
+                'link' => $slug !== '' ? '/portfolio/' . ltrim($slug, '/') : '',
+                'linkLabel' => '',
+                'image' => $files[0] ?? null,
+                'countNumber' => null,
+                'countSuffix' => '',
+            ];
+        }
+        return $items;
+    }
+
+    private function fetchInlineItems(int $parentUid, int $languageId): array
+    {
+        $qb = $this->connectionPool->getQueryBuilderForTable('tx_asft_item');
+        $qb->setRestrictions(GeneralUtility::makeInstance(FrontendRestrictionContainer::class));
         $rows = $qb
             ->select('*')
             ->from('tx_asft_item')
             ->where(
                 $qb->expr()->eq('uid_foreign', $qb->createNamedParameter($parentUid, Connection::PARAM_INT)),
                 $qb->expr()->eq('tablename', $qb->createNamedParameter('tt_content')),
-                $qb->expr()->eq('fieldname', $qb->createNamedParameter('tx_asft_items'))
+                $qb->expr()->eq('fieldname', $qb->createNamedParameter('tx_asft_items')),
+                $qb->expr()->in(
+                    'sys_language_uid',
+                    $qb->createNamedParameter([0, $languageId], Connection::PARAM_INT_ARRAY)
+                )
             )
             ->orderBy('sorting', 'ASC')
             ->executeQuery()
             ->fetchAllAssociative();
+        if ($languageId > 0) {
+            $rows = array_values(array_filter(
+                $rows,
+                static fn(array $row): bool => (int)($row['sys_language_uid'] ?? 0) === $languageId
+            ));
+        }
+        if ($rows === [] && $languageId > 0) {
+            return $this->fetchInlineItems($parentUid, 0);
+        }
 
         if ($rows === []) {
             return [];
         }
 
-        $fileRepository = GeneralUtility::makeInstance(FileRepository::class);
         $items = [];
         foreach ($rows as $idx => $row) {
             $itemUid = (int)$row['uid'];
             $files = (int)($row['image'] ?? 0) > 0
-                ? $fileRepository->findByRelation('tx_asft_item', 'image', $itemUid)
+                ? $this->fileRepository->findByRelation('tx_asft_item', 'image', $itemUid)
                 : [];
             $tags = array_values(array_filter(array_map('trim', explode(',', (string)($row['tags'] ?? '')))));
             $lines = array_values(array_filter(array_map('trim', preg_split('/\r?\n/', (string)($row['bodytext'] ?? '')) ?: [])));

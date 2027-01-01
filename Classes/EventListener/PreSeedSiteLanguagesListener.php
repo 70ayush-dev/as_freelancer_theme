@@ -43,7 +43,7 @@ final readonly class PreSeedSiteLanguagesListener
             return;
         }
 
-        $exitCode = $this->seedDemoCommand->run(new ArrayInput([]), new NullOutput());
+        $exitCode = $this->seedDemoCommand->runSeed(new ArrayInput([]), new NullOutput());
         if ($exitCode === 0) {
             $this->registry->set('extensionDataImport', $registryKey, 1);
             $event->addStorageEntry(__CLASS__, ['seeded' => true]);

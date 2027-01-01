@@ -14,5 +14,7 @@ TYPO3:
       persistenceManager:
         allowedExtensionPaths:
           140: 'EXT:as_freelancer_theme/Configuration/Form/'
+        allowedFileMounts:
+          140: '1:/form_definitions/'
         allowSaveToExtensionPaths: false
         allowDeleteFromExtensionPaths: false

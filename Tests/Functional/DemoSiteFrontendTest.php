@@ -9,6 +9,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
+use Symfony\Component\Console\Tester\CommandTester;
 use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Site\SiteFinder;
@@ -28,6 +29,7 @@ final class DemoSiteFrontendTest extends FunctionalTestCase
     ];
 
     protected array $testExtensionsToLoad = [
+        'container',
         'as_freelancer_theme',
         'news',
     ];
@@ -35,8 +37,9 @@ final class DemoSiteFrontendTest extends FunctionalTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $exitCode = GeneralUtility::makeInstance(SeedDemoCommand::class)->run(new ArrayInput([]), new NullOutput());
-        self::assertSame(0, $exitCode, 'Demo seed command must succeed');
+        $tester = new CommandTester(GeneralUtility::makeInstance(SeedDemoCommand::class));
+        $exitCode = $tester->execute([]);
+        self::assertSame(0, $exitCode, 'Demo seed command must succeed: ' . $tester->getDisplay());
 
         $siteConfigFile = Environment::getConfigPath() . '/sites/as-freelancer/config.yaml';
         self::assertFileExists($siteConfigFile, 'Seed command must write site configuration');

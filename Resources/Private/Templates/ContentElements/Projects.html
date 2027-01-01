@@ -28,7 +28,10 @@
                             <f:variable name="askAria">{f:translate(key: 'projects.askAbout', domain: 'as_freelancer_theme.messages', arguments: {0: item.title})}</f:variable>
                             <f:if condition="{item.link}">
                                 <f:then>
-                                    <f:link.typolink parameter="{item.link}" class="proj-arrow" additionalAttributes="{'aria-label': askAria}">&#8599;</f:link.typolink>
+                                    <f:if condition="{f:uri.typolink(parameter: item.link)}">
+                                        <f:then><f:link.typolink parameter="{item.link}" class="proj-arrow" additionalAttributes="{'aria-label': askAria}">&#8599;</f:link.typolink></f:then>
+                                        <f:else><a class="proj-arrow" href="{item.link}" aria-label="{askAria}">&#8599;</a></f:else>
+                                    </f:if>
                                 </f:then>
                                 <f:else>
                                     <a class="proj-arrow" href="{f:uri.page(pageUid: site.rootPageId)}contact/" aria-label="{askAria}">&#8599;</a>

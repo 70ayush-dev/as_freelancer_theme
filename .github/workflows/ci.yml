@@ -79,6 +79,34 @@ jobs:
       - name: PHPUnit functional tests (SQLite)
         run: php Build/Testing/ensure-public-webroot.php && composer test:functional
 
+      - name: Extension scanner (extension PHP)
+        if: matrix.php == '8.3'
+        run: php Build/bin/extension-scanner-report.php > /tmp/scanner.json && cat /tmp/scanner.json
+
+      - name: Setup Node for E2E visual regression
+        if: matrix.php == '8.3'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Playwright visual regression
+        if: matrix.php == '8.3'
+        run: |
+          npm ci
+          npm run e2e:prepare
+          npx playwright install chromium --with-deps
+          npm run test:e2e || (cat Build/E2E/artifacts/diff-report.txt 2>/dev/null; true; exit 1)
+
+      - name: Upload visual diff artifacts
+        if: matrix.php == '8.3' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-visual-${{ matrix.php }}
+          path: |
+            Build/E2E/artifacts/
+            Build/E2E/report/
+          if-no-files-found: ignore
+
       - name: Resolve in minimal TYPO3 v14 project
         run: |
           smoke="${RUNNER_TEMP}/asft-composer-smoke"

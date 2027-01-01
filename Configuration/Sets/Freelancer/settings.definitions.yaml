@@ -128,7 +128,7 @@ settings:
   freelancer.theme.accentColor:
     type: color
     category: freelancerTheme
-    default: '#e85d04'
+    default: '#6c3df4'
   freelancer.theme.fontPair:
     type: string
     category: freelancerTheme

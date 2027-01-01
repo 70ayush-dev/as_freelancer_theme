@@ -35,7 +35,8 @@
     "typo3/cms-form": "^14.0",
     "typo3/cms-impexp": "^14.0",
     "typo3/cms-seo": "^14.0",
-    "georgringer/news": "^14.0"
+    "georgringer/news": "^14.0",
+    "b13/container": "^3.2.4"
   },
   "autoload": {
     "psr-4": {
@@ -64,7 +65,8 @@
       "@test:functional"
     ],
     "test:unit": "php vendor/bin/phpunit -c Build/phpunit/UnitTests.xml",
-    "test:functional": "php vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml"
+    "test:functional": "php vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml",
+    "test:e2e": "npm run e2e:prepare && npm run test:e2e"
   },
   "require-dev": {
     "typo3/cms-backend": "^14.0",

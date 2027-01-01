@@ -13,3 +13,6 @@ services:
 
   AS\AsFreelancerTheme\DataProcessing\ContainerProcessor:
     public: true
+
+  AS\AsFreelancerTheme\DataProcessing\PageStructuredDataProcessor:
+    public: true

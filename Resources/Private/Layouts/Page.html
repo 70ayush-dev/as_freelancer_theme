@@ -1,17 +1,14 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:render partial="Seo/Head" arguments="{_all}" />
-<f:if condition="!{site.settings.freelancer.theme.animations}">
-    <f:page.meta property="asft-animations">off</f:page.meta>
-</f:if>
+<f:spaceless>
 <a class="skip" href="#main">{f:translate(key: 'skip.toContent', domain: 'as_freelancer_theme.messages')}</a>
 <div class="blob b1" aria-hidden="true"></div>
 <div class="blob b2" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true"></div>
 <div class="asft-app" data-default-theme="{f:if(condition: site.settings.freelancer.theme.darkModeDefault, then: 'dark', else: 'light')}">
-    <f:render partial="Header" arguments="{_all}" />
-    <main id="main">
-        <f:render section="Main" />
-    </main>
-    <f:render partial="Footer" arguments="{_all}" />
+<f:render partial="Header" arguments="{_all}" />
+<main id="main"><f:render section="Main" /></main>
+<f:render partial="Footer" arguments="{_all}" />
 </div>
+</f:spaceless>
 </html>
