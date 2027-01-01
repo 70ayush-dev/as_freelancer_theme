@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default"/>
+<f:section name="Main">
+<p>Email: <a href="mailto:{site.settings.freelancer.email}">{site.settings.freelancer.email}</a></p><f:comment>Add an EXT:form content element below for a GDPR-friendly contact form with consent checkbox.</f:comment>
+<div class="container"><h1 class="sr-only">{data.title}</h1>
+<f:for each="{contentMain}" as="element"><f:cObject typoscriptObjectPath="tt_content.{element.data.CType}" data="{element.data}" table="tt_content"/></f:for>
+</div>
+</f:section></html>

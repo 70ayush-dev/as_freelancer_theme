@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<footer class="site-footer">
+ <div class="container">
+  <p class="footer-cta">Have a project in mind? <a href="mailto:{site.settings.freelancer.email}">Let us talk</a></p>
+  <nav aria-label="Footer navigation"><ul><f:for each="{mainMenu}" as="item"><li><a href="{item.link}">{item.title}</a></li></f:for></ul></nav>
+  <p>&copy; {f:format.date(date:'now',format:'Y')} {site.settings.freelancer.name} &middot; {site.settings.freelancer.location}</p>
+  <ul class="socials">
+   <f:if condition="{site.settings.freelancer.social.linkedin}"><li><a href="{site.settings.freelancer.social.linkedin}" rel="me noopener" target="_blank">LinkedIn</a></li></f:if>
+   <f:if condition="{site.settings.freelancer.social.github}"><li><a href="{site.settings.freelancer.social.github}" rel="me noopener" target="_blank">GitHub</a></li></f:if>
+   <f:if condition="{site.settings.freelancer.social.instagram}"><li><a href="{site.settings.freelancer.social.instagram}" rel="me noopener" target="_blank">Instagram</a></li></f:if>
+  </ul>
+ </div>
+</footer></html>

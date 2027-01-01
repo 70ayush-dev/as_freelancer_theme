@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<header class="site-header">
+ <div class="container nav-wrap">
+  <a class="logo" href="{f:uri.page(pageUid:site.rootPageId)}" aria-label="{site.settings.freelancer.name} - home"><span aria-hidden="true">A</span> {site.settings.freelancer.name}</a>
+  <button type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">Menu</button>
+  <nav id="main-nav" data-main-nav aria-label="Main navigation">
+   <ul><f:for each="{mainMenu}" as="item"><li><a href="{item.link}"{f:if(condition:item.active,then:' aria-current="page"')}>{item.title}</a></li></f:for></ul>
+  </nav>
+  <button type="button" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode">&#9790;</button>
+  <f:if condition="{site.settings.freelancer.available}"><span class="badge">Available for projects</span></f:if>
+ </div>
+</header></html>

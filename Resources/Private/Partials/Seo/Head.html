@@ -1,0 +1,15 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>SEO/AEO/GEO: meta, Open Graph, Twitter, JSON-LD Person + ProfessionalService + Breadcrumb.
+hreflang and sitemap are provided by EXT:seo / site languages; llms.txt via typeNum 2026.</f:comment>
+<f:asset.meta property="og:type" content="website"/>
+<f:asset.meta property="og:title" content="{data.title} | {site.settings.freelancer.name}"/>
+<f:asset.meta property="og:description" content="{f:if(condition:data.description,then:data.description,else:site.settings.freelancer.seo.description)}"/>
+<f:asset.meta name="twitter:card" content="summary_large_image"/>
+<f:if condition="{site.settings.freelancer.seo.ogImage}"><f:asset.meta property="og:image" content="{site.settings.freelancer.seo.ogImage}"/></f:if>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","name":"{site.settings.freelancer.name}","jobTitle":"{site.settings.freelancer.role}","email":"mailto:{site.settings.freelancer.email}","address":{"@type":"PostalAddress","addressLocality":"{site.settings.freelancer.location}"},"sameAs":[{f:if(condition:site.settings.freelancer.social.linkedin,then:'"{site.settings.freelancer.social.linkedin}"')}]},
+{"@type":"ProfessionalService","name":"{site.settings.freelancer.name}","description":"{site.settings.freelancer.seo.description}","areaServed":"Worldwide","provider":{"@type":"Person","name":"{site.settings.freelancer.name}"}},
+{"@type":"BreadcrumbList","itemListElement":[<f:for each="{breadcrumb}" as="crumb" iteration="i">{"@type":"ListItem","position":{i.cycle},"name":"{crumb.title}","item":"{crumb.link}"}<f:if condition="!{i.isLast}">,</f:if></f:for>]}
+]}
+</script></html>
