@@ -2,6 +2,7 @@
 
 ## 1.0.0 — 2027-01-01
 
+- **Required core extensions**: `EXT:seo` (XML sitemap at `/sitemap.xml`), `EXT:form` (GDPR contact form finisher), and `EXT:impexp` (one-click demo import) are hard dependencies in Composer and `ext_emconf.php`.
 - **Portfolio records (`tx_asft_project`)**: New table, Extbase `asfreelancertheme_projectlist` plugin with category filter, limit, storage folder, case study detail view, speaking URLs (`/portfolio/<slug>`), and `CreativeWork` JSON-LD.
 - **EXT:news blog integration**: Hard dependency on `georgringer/news: ^14.0` with styled list/detail Fluid templates, 3 multilingual demo articles, and speaking URLs.
 - **Containers in demo**: About page built with `asft_section`, `asft_grid2`, and `asft_grid3`.

@@ -5,7 +5,7 @@
 Modern animated freelancer portfolio theme for TYPO3 v14 — Site Set, classic content elements, portfolio records, and multilingual demo import.
 
 [![TYPO3 v14](https://img.shields.io/badge/TYPO3-v14-FF8700?logo=typo3&logoColor=white)](https://get.typo3.org/)
-[![PHP](https://img.shields.io/badge/PHP-%5E8.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP](https://img.shields.io/badge/PHP-8.2--8.5-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![License](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-informational)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20DE%20%7C%20FR-lightgrey)](#features)
@@ -35,12 +35,12 @@ Production-ready portfolio theme for independent designers, developers, and cons
 | Component | Version |
 |-----------|---------|
 | TYPO3 CMS | 14.0 – 14.99 |
-| PHP | 8.2 – 8.4 |
+| PHP | 8.2 – 8.5 |
 | `fluid_styled_content` | 14.x (core) |
 | [`EXT:news`](https://extensions.typo3.org/extension/news) (`georgringer/news`) | ^14.0 (required) |
-| `EXT:seo` | 14.x (core, required) |
-| `EXT:form` | 14.x (recommended — contact form) |
-| `EXT:impexp` | 14.x (recommended — automatic demo import) |
+| `EXT:seo` | 14.x (core, required — XML sitemap) |
+| `EXT:form` | 14.x (core, required — contact form) |
+| `EXT:impexp` | 14.x (core, required — demo import) |
 
 ## Installation
 
@@ -51,17 +51,16 @@ composer require as/as-freelancer-theme
 vendor/bin/typo3 extension:setup
 ```
 
-Composer installs `georgringer/news` and `typo3/cms-seo` automatically.
+Composer installs `georgringer/news`, `typo3/cms-seo`, `typo3/cms-form`, and `typo3/cms-impexp` automatically.
 
 ### Classic / TER
 
-1. Install and activate **`news`** and **`seo`** in the Extension Manager first.
+1. Install and activate **`news`**, **`seo`**, **`form`**, and **`impexp`** in the Extension Manager first.
 2. Upload and activate **`as_freelancer_theme`** (for example `as_freelancer_theme_1.0.0.zip` from the [TYPO3 Extension Repository](https://extensions.typo3.org/extension/as_freelancer_theme)).
-3. Enable **`form`** and **`impexp`** if you want the themed contact form and one-click demo import.
 
 ### Site set and demo content
 
-On first activation (with `EXT:impexp` available), TYPO3 imports the multilingual demo site from `Initialisation/data.xml`. Verify **Sites → Setup**: site identifier `as-freelancer`, site set **`as/as-freelancer-theme`**, and EN/DE/FR languages.
+On first activation, TYPO3 imports the multilingual demo site from `Initialisation/data.xml`. Verify **Sites → Setup**: site identifier `as-freelancer`, site set **`as/as-freelancer-theme`**, and EN/DE/FR languages.
 
 Step-by-step screenshots and troubleshooting: **[Documentation/Installation](Documentation/Installation/Index.rst)**.
 

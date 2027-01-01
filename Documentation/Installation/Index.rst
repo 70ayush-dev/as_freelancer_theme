@@ -10,11 +10,12 @@ Requirements
 ============
 
 * TYPO3 CMS **14.0 – 14.99**
-* PHP **8.2 – 8.4**
+* PHP **8.2 – 8.5**
 * `EXT:fluid_styled_content` (core)
 * `EXT:news` (`georgringer/news` **^14.0**) — required dependency for the Blog
 * `EXT:seo` (core) — required for XML sitemaps (`/sitemap.xml`, per language on multilingual sites)
-* Recommended core extensions: `EXT:form`, `EXT:impexp`
+* `EXT:form` (core) — required for the GDPR contact form
+* `EXT:impexp` (core) — required for automatic demo import from `Initialisation/data.xml`
 
 Composer installation (recommended)
 ===================================
@@ -24,9 +25,9 @@ Composer installation (recommended)
    composer require as/as-freelancer-theme:^1.0
    vendor/bin/typo3 extension:setup
 
-Composer installs `georgringer/news` and `EXT:seo` automatically. On first activation with
-`EXT:impexp` enabled, TYPO3 imports the full EN/DE/FR demo site, 6 portfolio
-case studies, 3 news articles, and site configuration from
+Composer installs `georgringer/news`, `EXT:seo`, `EXT:form`, and `EXT:impexp`
+automatically. On first activation, TYPO3 imports the full EN/DE/FR demo site, 6
+portfolio case studies, 3 news articles, and site configuration from
 `Initialisation/data.xml`.
 
 Classic mode (TER / ZIP upload)
@@ -34,8 +35,8 @@ Classic mode (TER / ZIP upload)
 
 .. important::
    In classic (non-Composer) installations, install and activate **`news`**
-   (`georgringer/news` ^14.0) and **`seo`** (core) first before activating
-   `as_freelancer_theme`.
+   (`georgringer/news` ^14.0), **`seo`**, **`form`**, and **`impexp`** (core)
+   first before activating `as_freelancer_theme`.
 
 1. Open **Admin Tools → Extensions** and confirm Sudo Mode if prompted.
 2. Click **Upload Extension**, select `as_freelancer_theme_1.0.0.zip`, and upload.
