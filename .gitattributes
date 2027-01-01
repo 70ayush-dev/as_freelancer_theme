@@ -1,5 +1,11 @@
 .gitignore export-ignore
 .gitattributes export-ignore
-Tools/ export-ignore
-Tests/ export-ignore
+.editorconfig export-ignore
 .github/ export-ignore
+.github/** export-ignore
+Tools/ export-ignore
+Tools/** export-ignore
+Tests/ export-ignore
+Tests/** export-ignore
+node_modules/ export-ignore
+node_modules/** export-ignore
