@@ -116,11 +116,9 @@ final class SiteEmailFinisherTest extends UnitTestCase
         $finisher->setOptions($options);
 
         $contextProperty = new \ReflectionProperty(SiteEmailFinisher::class, 'finisherContext');
-        $contextProperty->setAccessible(true);
         $contextProperty->setValue($finisher, $context);
 
         $method = new \ReflectionMethod(SiteEmailFinisher::class, 'executeInternal');
-        $method->setAccessible(true);
         $method->invoke($finisher);
     }
 
