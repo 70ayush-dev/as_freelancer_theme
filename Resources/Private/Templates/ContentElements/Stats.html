@@ -1,9 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:layout name="ContentElement"/>
+<f:layout name="ContentElement" />
 <f:section name="Main">
-<div class="container">
-<f:if condition="{data.header}"><p class="eyebrow">{data.subheader}</p><h2 id="c{data.uid}-h" class="reveal">{data.header}</h2></f:if>
-<f:if condition="{data.bodytext}"><div class="rte"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
-<div class="grid grid-3" data-items="{flex.settings.items}"></div>
-<f:if condition="{flex.settings.buttonText}"><p><a class="btn" href="{flex.settings.buttonLink}">{flex.settings.buttonText}</a></p></f:if>
-</div></f:section></html>
+<f:render partial="Content/SectionHead" arguments="{data: data}" />
+<div class="stats">
+    <f:for each="{items}" as="item">
+        <div class="stat reveal"><b><span data-count="{item.title}">{item.title}</span></b><span>{item.text}</span><f:if condition="{item.extra}"><small>{item.extra}</small></f:if></div>
+    </f:for>
+</div>
+<f:if condition="{flex.settings.buttonText}"><p class="actions"><f:render partial="Content/Button" arguments="{text: flex.settings.buttonText, link: flex.settings.buttonLink, class: 'primary'}" /></p></f:if>
+</f:section>
+</html>

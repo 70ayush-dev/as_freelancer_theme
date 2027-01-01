@@ -1,9 +1,54 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:layout name="ContentElement"/>
+<f:layout name="ContentElement" />
 <f:section name="Main">
-<div class="container">
-<f:if condition="{data.header}"><p class="eyebrow">{data.subheader}</p><h2 id="c{data.uid}-h" class="reveal">{data.header}</h2></f:if>
-<f:if condition="{data.bodytext}"><div class="rte"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
-<div class="profile-card reveal"><p class="badge">Available</p><h3>{site.settings.freelancer.name}</h3><p>{site.settings.freelancer.role}</p><p>{site.settings.freelancer.location}</p></div>
-<f:if condition="{flex.settings.buttonText}"><p><a class="btn" href="{flex.settings.buttonLink}">{flex.settings.buttonText}</a></p></f:if>
-</div></f:section></html>
+
+<div class="hero">
+    <div class="hero-copy">
+        <f:if condition="{site.settings.freelancer.available}"><p class="badge"><span class="dot" aria-hidden="true"></span>{f:translate(key: 'header.available', domain: 'as_freelancer_theme.messages')}</p></f:if>
+        <f:if condition="{data.subheader}"><p class="eyebrow">{data.subheader}</p></f:if>
+        <f:if condition="{data.header}"><h1 id="c{data.uid}-h" class="reveal">{data.header}</h1></f:if>
+        <f:if condition="{data.bodytext}"><div class="lead rte"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+        <div class="actions">
+            <f:render partial="Content/Button" arguments="{text: flex.settings.buttonText, link: flex.settings.buttonLink, class: 'primary'}" />
+            <f:render partial="Content/Button" arguments="{text: flex.settings.secondaryButtonText, link: flex.settings.secondaryButtonLink, class: 'ghost'}" />
+        </div>
+    </div>
+    <div class="profile-card reveal">
+        <div class="profile-photo">
+            <f:if condition="{site.settings.freelancer.portrait}">
+                <f:then><img src="{site.settings.freelancer.portrait}" alt="{f:translate(key: 'hero.profilePhotoAlt', domain: 'as_freelancer_theme.messages', arguments: {0: site.settings.freelancer.name})}" width="600" height="450" /></f:then>
+                <f:else><span class="avatar" aria-hidden="true">{site.settings.freelancer.name -> f:format.crop(maxCharacters: 1, append: '')}</span></f:else>
+            </f:if>
+        </div>
+        <div class="profile-body">
+            <div class="profile-top">
+                <div>
+                    <p class="profile-name">{site.settings.freelancer.name}</p>
+                    <p class="profile-role">{site.settings.freelancer.role}</p>
+                    <p class="profile-loc">{site.settings.freelancer.location}</p>
+                </div>
+                <f:if condition="{site.settings.freelancer.available}"><span class="avail"><span class="dot" aria-hidden="true"></span>{f:translate(key: 'hero.available', domain: 'as_freelancer_theme.messages')}</span></f:if>
+            </div>
+            <f:if condition="{items}">
+                <div class="profile-stats">
+                    <f:for each="{items}" as="item"><div><b>{item.title}</b><span>{item.text}</span></div></f:for>
+                </div>
+            </f:if>
+            <div class="profile-foot">
+                <ul class="socials">
+                    <f:if condition="{site.settings.freelancer.social.linkedin}"><li><a href="{site.settings.freelancer.social.linkedin}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.linkedin', domain: 'as_freelancer_theme.messages')}">in</a></li></f:if>
+                <f:if condition="{site.settings.freelancer.social.github}"><li><a href="{site.settings.freelancer.social.github}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.github', domain: 'as_freelancer_theme.messages')}">gh</a></li></f:if>
+                <f:if condition="{site.settings.freelancer.social.instagram}"><li><a href="{site.settings.freelancer.social.instagram}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.instagram', domain: 'as_freelancer_theme.messages')}">ig</a></li></f:if>
+                
+                </ul>
+                <a class="profile-cta" href="mailto:{site.settings.freelancer.email}">{site.settings.freelancer.email}</a>
+            </div>
+        </div>
+    </div>
+</div>
+<f:if condition="{marqueeItems}">
+    <div class="marquee" aria-hidden="true"><div class="mtrack"><f:for each="{marqueeItems}" as="word"><span>{word}</span></f:for><f:for each="{marqueeItems}" as="word"><span>{word}</span></f:for></div></div>
+</f:if>
+
+</f:section>
+</html>

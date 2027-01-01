@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  AS\AsFreelancerTheme\:
+    resource: '../Classes/*'
+
+  # Data processors are resolved from the container by TypoScript class name.
+  AS\AsFreelancerTheme\DataProcessing\ItemsProcessor:
+    public: true
+
+  AS\AsFreelancerTheme\DataProcessing\ContainerProcessor:
+    public: true

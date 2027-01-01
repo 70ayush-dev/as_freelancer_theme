@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:as_freelancer_theme/Resources/Private/Language/locallang.xlf" product-name="as_freelancer_theme" target-language="de">
+    <header />
+    <body>
+      <trans-unit id="nav.skipToContent">
+        <source>Skip to main content</source>
+        <target>Zum Hauptinhalt springen</target>
+      </trans-unit>
+      <trans-unit id="nav.home">
+        <source>Home</source>
+        <target>Start</target>
+      </trans-unit>
+      <trans-unit id="nav.main">
+        <source>Main navigation</source>
+        <target>Hauptnavigation</target>
+      </trans-unit>
+      <trans-unit id="nav.footer">
+        <source>Footer navigation</source>
+        <target>Fußzeilen-Navigation</target>
+      </trans-unit>
+      <trans-unit id="nav.toggle">
+        <source>Toggle navigation</source>
+        <target>Navigation umschalten</target>
+      </trans-unit>
+      <trans-unit id="nav.menu">
+        <source>Menu</source>
+        <target>Menü</target>
+      </trans-unit>
+      <trans-unit id="nav.breadcrumb">
+        <source>Breadcrumb</source>
+        <target>Brotkrumen-Navigation</target>
+      </trans-unit>
+      <trans-unit id="theme.toggleDarkMode">
+        <source>Toggle dark mode</source>
+        <target>Dunkelmodus umschalten</target>
+      </trans-unit>
+      <trans-unit id="header.available">
+        <source>Available for projects</source>
+        <target>Verfügbar für Projekte</target>
+      </trans-unit>
+      <trans-unit id="header.homeAria">
+        <source>%s — home</source>
+        <target>%s — Startseite</target>
+      </trans-unit>
+      <trans-unit id="footer.ctaQuestion">
+        <source>Have a project in mind?</source>
+        <target>Projekt im Kopf?</target>
+      </trans-unit>
+      <trans-unit id="footer.ctaLink">
+        <source>Let's talk</source>
+        <target>Sprechen wir darüber</target>
+      </trans-unit>
+      <trans-unit id="footer.rights">
+        <source>All rights reserved.</source>
+        <target>Alle Rechte vorbehalten.</target>
+      </trans-unit>
+      <trans-unit id="hero.available">
+        <source>Available</source>
+        <target>Verfügbar</target>
+      </trans-unit>
+      <trans-unit id="hero.profilePhotoAlt">
+        <source>Portrait of %s</source>
+        <target>Porträt von %s</target>
+      </trans-unit>
+      <trans-unit id="projects.filter">
+        <source>Filter projects</source>
+        <target>Projekte filtern</target>
+      </trans-unit>
+      <trans-unit id="projects.filterAll">
+        <source>All</source>
+        <target>Alle</target>
+      </trans-unit>
+      <trans-unit id="testimonials.previous">
+        <source>Previous testimonial</source>
+        <target>Vorherige Kundenstimme</target>
+      </trans-unit>
+      <trans-unit id="testimonials.next">
+        <source>Next testimonial</source>
+        <target>Nächste Kundenstimme</target>
+      </trans-unit>
+      <trans-unit id="testimonials.label">
+        <source>Testimonials</source>
+        <target>Kundenstimmen</target>
+      </trans-unit>
+      <trans-unit id="pricing.featured">
+        <source>Most popular</source>
+        <target>Am beliebtesten</target>
+      </trans-unit>
+      <trans-unit id="contact.emailLabel">
+        <source>Email</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="social.linkedin">
+        <source>LinkedIn</source>
+        <target>LinkedIn</target>
+      </trans-unit>
+      <trans-unit id="social.github">
+        <source>GitHub</source>
+        <target>GitHub</target>
+      </trans-unit>
+      <trans-unit id="social.instagram">
+        <source>Instagram</source>
+        <target>Instagram</target>
+      </trans-unit>
+      <trans-unit id="social.profileOf">
+        <source>%1$s on %2$s</source>
+        <target>%1$s auf %2$s</target>
+      </trans-unit>
+      <trans-unit id="llms.location">
+        <source>Location</source>
+        <target>Standort</target>
+      </trans-unit>
+      <trans-unit id="llms.contact">
+        <source>Contact</source>
+        <target>Kontakt</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,17 @@
+# Hide theme content types globally; they are enabled by the site set's
+# page.tsconfig (Configuration/Sets/Freelancer/page.tsconfig), following the
+# TYPO3 v14 theme convention. Add the set "as/as-freelancer-theme" to a site
+# to use these elements there.
+TCEFORM.tt_content {
+  CType.removeItems := addToList(asft_hero)
+  CType.removeItems := addToList(asft_services)
+  CType.removeItems := addToList(asft_projects)
+  CType.removeItems := addToList(asft_stats)
+  CType.removeItems := addToList(asft_testimonials)
+  CType.removeItems := addToList(asft_pricing)
+  CType.removeItems := addToList(asft_faq)
+  CType.removeItems := addToList(asft_cta)
+  CType.removeItems := addToList(asft_section)
+  CType.removeItems := addToList(asft_grid2)
+  CType.removeItems := addToList(asft_grid3)
+}

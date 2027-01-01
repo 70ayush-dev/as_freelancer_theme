@@ -1,15 +1,24 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>SEO/AEO/GEO: meta, Open Graph, Twitter, JSON-LD Person + ProfessionalService + Breadcrumb.
-hreflang and sitemap are provided by EXT:seo / site languages; llms.txt via typeNum 2026.</f:comment>
-<f:asset.meta property="og:type" content="website"/>
-<f:asset.meta property="og:title" content="{data.title} | {site.settings.freelancer.name}"/>
-<f:asset.meta property="og:description" content="{f:if(condition:data.description,then:data.description,else:site.settings.freelancer.seo.description)}"/>
-<f:asset.meta name="twitter:card" content="summary_large_image"/>
-<f:if condition="{site.settings.freelancer.seo.ogImage}"><f:asset.meta property="og:image" content="{site.settings.freelancer.seo.ogImage}"/></f:if>
+<f:comment>SEO/AEO/GEO head data. Title/meta description/sitemap/hreflang come
+from TYPO3 core + EXT:seo; this partial adds Open Graph/Twitter, theme
+preferences for theme.js and Person + ProfessionalService + BreadcrumbList
+JSON-LD from Site Settings (editor-controlled values).</f:comment>
+<f:page.meta property="og:type">website</f:page.meta>
+<f:page.meta property="og:title">{data.title} | {site.settings.freelancer.name}</f:page.meta>
+<f:page.meta property="og:description">{f:if(condition: data.description, then: data.description, else: site.settings.freelancer.seo.description)}</f:page.meta>
+<f:page.meta property="twitter:card">summary_large_image</f:page.meta>
+<f:if condition="{site.settings.freelancer.seo.ogImage}"><f:page.meta property="og:image">{site.settings.freelancer.seo.ogImage}</f:page.meta></f:if>
+<f:if condition="{site.settings.freelancer.theme.darkModeDefault}"><f:page.meta property="asft-theme-default">dark</f:page.meta></f:if>
+<f:if condition="!{site.settings.freelancer.theme.animations}"><f:page.meta property="asft-animations">off</f:page.meta></f:if>
+<f:variable name="sameAs" value="" />
+<f:if condition="{site.settings.freelancer.social.linkedin}"><f:variable name="sameAs" value='"{site.settings.freelancer.social.linkedin}"' /></f:if>
+<f:if condition="{site.settings.freelancer.social.github}"><f:variable name="sameAs" value='{f:if(condition: sameAs, then: "{sameAs},")}"{site.settings.freelancer.social.github}"' /></f:if>
+<f:if condition="{site.settings.freelancer.social.instagram}"><f:variable name="sameAs" value='{f:if(condition: sameAs, then: "{sameAs},")}"{site.settings.freelancer.social.instagram}"' /></f:if>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","name":"{site.settings.freelancer.name}","jobTitle":"{site.settings.freelancer.role}","email":"mailto:{site.settings.freelancer.email}","address":{"@type":"PostalAddress","addressLocality":"{site.settings.freelancer.location}"},"sameAs":[{f:if(condition:site.settings.freelancer.social.linkedin,then:'"{site.settings.freelancer.social.linkedin}"')}]},
+{"@type":"Person","name":"{site.settings.freelancer.name}","jobTitle":"{site.settings.freelancer.role}","description":"{site.settings.freelancer.tagline}","email":"mailto:{site.settings.freelancer.email}","address":{"@type":"PostalAddress","addressLocality":"{site.settings.freelancer.location}"},"sameAs":[{sameAs -> f:format.raw()}]},
 {"@type":"ProfessionalService","name":"{site.settings.freelancer.name}","description":"{site.settings.freelancer.seo.description}","areaServed":"Worldwide","provider":{"@type":"Person","name":"{site.settings.freelancer.name}"}},
 {"@type":"BreadcrumbList","itemListElement":[<f:for each="{breadcrumb}" as="crumb" iteration="i">{"@type":"ListItem","position":{i.cycle},"name":"{crumb.title}","item":"{crumb.link}"}<f:if condition="!{i.isLast}">,</f:if></f:for>]}
 ]}
-</script></html>
+</script>
+</html>

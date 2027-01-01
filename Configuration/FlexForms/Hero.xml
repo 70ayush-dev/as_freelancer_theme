@@ -1,6 +1,36 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<T3DataStructure><sheets><sDEF><ROOT><type>array</type><el>
-<settings.items><label>Items (one per line: Title | Text | Extra)</label><config><type>text</type><rows>8</rows><cols>60</cols></config></settings.items>
-<settings.buttonText><label>Button text</label><config><type>input</type></config></settings.buttonText>
-<settings.buttonLink><label>Button link (page uid or URL)</label><config><type>link</type></config></settings.buttonLink>
-</el></ROOT></sDEF></sheets></T3DataStructure>
+<T3DataStructure>
+  <sheets>
+    <sDEF>
+      <ROOT>
+        <type>array</type>
+        <el>
+      <settings.items>
+        <label>LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:flexform.items</label><description>LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:flexform.items.description</description>
+        <config><type>text</type><rows>10</rows><cols>60</cols><wrap>off</wrap></config>
+      </settings.items>
+      <settings.buttonText>
+        <label>LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:flexform.buttonText</label>
+        <config><type>input</type><size>30</size></config>
+      </settings.buttonText>
+      <settings.buttonLink>
+        <label>LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:flexform.buttonLink</label>
+        <config><type>link</type><size>30</size></config>
+      </settings.buttonLink>
+      <settings.secondaryButtonText>
+        <label>LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:flexform.secondaryButtonText</label>
+        <config><type>input</type><size>30</size></config>
+      </settings.secondaryButtonText>
+      <settings.secondaryButtonLink>
+        <label>LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:flexform.secondaryButtonLink</label>
+        <config><type>link</type><size>30</size></config>
+      </settings.secondaryButtonLink>
+      <settings.marquee>
+        <label>LLL:EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf:flexform.marquee</label>
+        <config><type>input</type><size>60</size></config>
+      </settings.marquee>
+        </el>
+      </ROOT>
+    </sDEF>
+  </sheets>
+</T3DataStructure>

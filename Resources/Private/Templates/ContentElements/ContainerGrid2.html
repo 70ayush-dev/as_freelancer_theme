@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="ContentElement" />
+<f:section name="Main">
+<f:render partial="Content/SectionHead" arguments="{data: data}" />
+<div class="asft-grid asft-grid-2">
+        <div class="asft-col asft-col-1"><f:for each="{columns.1}" as="child"><f:cObject typoscriptObjectPath="tt_content.{child.CType}" data="{child}" table="tt_content" /></f:for></div>
+        <div class="asft-col asft-col-2"><f:for each="{columns.2}" as="child"><f:cObject typoscriptObjectPath="tt_content.{child.CType}" data="{child}" table="tt_content" /></f:for></div>
+        
+</div>
+
+</f:section>
+</html>

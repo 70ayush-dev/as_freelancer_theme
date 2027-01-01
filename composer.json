@@ -1,7 +1,7 @@
 {
   "name": "as/as-freelancer-theme",
   "type": "typo3-cms-extension",
-  "description": "Modern accessible freelancer portfolio theme for TYPO3 v14: site set, content elements, dark mode, GSAP animation, SEO/AEO/GEO schema, WCAG 2.2 AA.",
+  "description": "Modern accessible freelancer portfolio theme for TYPO3 v14: site set with demo content import, container + content elements, dark mode, local GSAP animation, SEO/AEO/GEO schema, WCAG 2.2 AA, EN/DE labels.",
   "license": "GPL-2.0-or-later",
   "authors": [
     {
@@ -13,12 +13,14 @@
     "php": "^8.2",
     "typo3/cms-core": "^14.0",
     "typo3/cms-fluid": "^14.0",
-    "typo3/cms-frontend": "^14.0"
+    "typo3/cms-frontend": "^14.0",
+    "typo3/cms-fluid-styled-content": "^14.0"
   },
   "suggest": {
     "typo3/cms-seo": "Sitemap, hreflang and meta handling",
-    "typo3/cms-form": "Contact form",
-    "friendsoftypo3/content-blocks": "Optional content blocks"
+    "typo3/cms-form": "Contact form element (styled by the theme)",
+    "typo3/cms-impexp": "Automatic demo-content import from Initialisation/data.xml on first activation",
+    "b13/container": "Optional: richer backend drag-and-drop for container elements (not required - theme containers work with plain core)"
   },
   "autoload": {
     "psr-4": {
@@ -29,5 +31,10 @@
     "typo3/cms": {
       "extension-key": "as_freelancer_theme"
     }
+  },
+  "scripts": {
+    "build-css": "python3 Tools/build-css.py",
+    "generate-data-xml": "python3 Tools/generate-data-xml.py",
+    "validate": "python3 Tools/validate.py"
   }
 }

@@ -1,53 +1,140 @@
 <?php
+
+declare(strict_types=1);
+
 defined('TYPO3') or die();
+
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
-ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', ['label' => 'Freelancer: Hero', 'value' => 'asft_hero', 'group' => 'freelancer', 'icon' => 'content-text']);
-$GLOBALS['TCA']['tt_content']['types']['asft_hero'] = [
-    'showitem' => '--div--;General, CType, header, subheader, bodytext, pi_flexform, --div--;Appearance, layout, space_before_class, space_after_class, --div--;Access, hidden, starttime, endtime',
-];
-ExtensionManagementUtility::addPiFlexFormValue('*', 'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/Hero.xml', 'asft_hero');
+/*
+ * AS Freelancer Theme content elements + containers.
+ * All labels come from Resources/Private/Language/backend.xlf
+ * (shorthand: as_freelancer_theme.backend:<key>), German in de.backend.xlf.
+ */
 
-ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', ['label' => 'Freelancer: Services', 'value' => 'asft_services', 'group' => 'freelancer', 'icon' => 'content-text']);
-$GLOBALS['TCA']['tt_content']['types']['asft_services'] = [
-    'showitem' => '--div--;General, CType, header, subheader, bodytext, pi_flexform, --div--;Appearance, layout, space_before_class, space_after_class, --div--;Access, hidden, starttime, endtime',
-];
-ExtensionManagementUtility::addPiFlexFormValue('*', 'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/Services.xml', 'asft_services');
+ExtensionManagementUtility::addTcaSelectItemGroup(
+    'tt_content',
+    'CType',
+    'freelancer',
+    'as_freelancer_theme.backend:tt_content.group.freelancer',
+    'before:default'
+);
+ExtensionManagementUtility::addTcaSelectItemGroup(
+    'tt_content',
+    'CType',
+    'freelancer_container',
+    'as_freelancer_theme.backend:tt_content.group.freelancer_container',
+    'after:freelancer'
+);
 
-ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', ['label' => 'Freelancer: Projects', 'value' => 'asft_projects', 'group' => 'freelancer', 'icon' => 'content-text']);
-$GLOBALS['TCA']['tt_content']['types']['asft_projects'] = [
-    'showitem' => '--div--;General, CType, header, subheader, bodytext, pi_flexform, --div--;Appearance, layout, space_before_class, space_after_class, --div--;Access, hidden, starttime, endtime',
+// ---------------------------------------------------------------- containers
+// Plain-core containers: children are tt_content records linked by
+// tx_asft_container_parent/column and edited as inline (IRRE) relations.
+// No b13/container or gridelements needed (b13 is only suggested).
+$containerColumns = [
+    'tx_asft_container_parent' => [
+        'label' => 'as_freelancer_theme.backend:tt_content.tx_asft_container_parent',
+        'config' => ['type' => 'passthrough'],
+    ],
+    'tx_asft_container_column' => [
+        'label' => 'as_freelancer_theme.backend:tt_content.tx_asft_container_column',
+        'config' => ['type' => 'passthrough'],
+    ],
 ];
-ExtensionManagementUtility::addPiFlexFormValue('*', 'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/Projects.xml', 'asft_projects');
+foreach ([1, 2, 3] as $column) {
+    $containerColumns['tx_asft_children_' . $column] = [
+        'label' => 'as_freelancer_theme.backend:tt_content.tx_asft_children_' . $column,
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tt_content',
+            'foreign_field' => 'tx_asft_container_parent',
+            'foreign_match_fields' => ['tx_asft_container_column' => $column],
+            'foreign_sortby' => 'sorting',
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'showPossibleLocalizationRecords' => true,
+                'showAllLocalizationLink' => true,
+                'showSynchronizationLink' => false,
+                'enabledControls' => [
+                    'info' => true,
+                    'new' => true,
+                    'dragdrop' => true,
+                    'sort' => true,
+                    'hide' => true,
+                    'delete' => true,
+                    'localize' => true,
+                ],
+            ],
+            'behaviour' => [
+                'allowLanguageSynchronization' => true,
+            ],
+            'overrideChildTca' => [
+                'columns' => [
+                    'colPos' => [
+                        'config' => ['default' => 200 + $column],
+                    ],
+                    'tx_asft_container_column' => [
+                        'config' => ['default' => $column],
+                    ],
+                ],
+            ],
+        ],
+    ];
+}
+ExtensionManagementUtility::addTCAcolumns('tt_content', $containerColumns);
 
-ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', ['label' => 'Freelancer: Stats', 'value' => 'asft_stats', 'group' => 'freelancer', 'icon' => 'content-text']);
-$GLOBALS['TCA']['tt_content']['types']['asft_stats'] = [
-    'showitem' => '--div--;General, CType, header, subheader, bodytext, pi_flexform, --div--;Appearance, layout, space_before_class, space_after_class, --div--;Access, hidden, starttime, endtime',
+// ------------------------------------------------------------- element types
+$appearance = '--div--;core.form.tabs:appearance, --palette--;;frames, --palette--;;appearanceLinks';
+$access = '--div--;core.form.tabs:access, hidden, --palette--;;access';
+
+$flexElements = [
+    'asft_hero' => 'Hero',
+    'asft_services' => 'Services',
+    'asft_projects' => 'Projects',
+    'asft_stats' => 'Stats',
+    'asft_testimonials' => 'Testimonials',
+    'asft_pricing' => 'Pricing',
+    'asft_faq' => 'Faq',
+    'asft_cta' => 'Cta',
 ];
-ExtensionManagementUtility::addPiFlexFormValue('*', 'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/Stats.xml', 'asft_stats');
+foreach ($flexElements as $cType => $flexForm) {
+    ExtensionManagementUtility::addRecordType(
+        [
+            'label' => 'as_freelancer_theme.backend:tt_content.CType.' . $cType . '.label',
+            'description' => 'as_freelancer_theme.backend:tt_content.CType.' . $cType . '.description',
+            'value' => $cType,
+            'icon' => 'content-text',
+            'group' => 'freelancer',
+        ],
+        '--palette--;;headers, bodytext, pi_flexform, ' . $appearance . ', ' . $access
+    );
+    ExtensionManagementUtility::addPiFlexFormValue(
+        '*',
+        'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/' . $flexForm . '.xml',
+        $cType
+    );
+}
 
-ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', ['label' => 'Freelancer: Testimonials', 'value' => 'asft_testimonials', 'group' => 'freelancer', 'icon' => 'content-text']);
-$GLOBALS['TCA']['tt_content']['types']['asft_testimonials'] = [
-    'showitem' => '--div--;General, CType, header, subheader, bodytext, pi_flexform, --div--;Appearance, layout, space_before_class, space_after_class, --div--;Access, hidden, starttime, endtime',
+$containers = [
+    'asft_section' => [1],
+    'asft_grid2' => [1, 2],
+    'asft_grid3' => [1, 2, 3],
 ];
-ExtensionManagementUtility::addPiFlexFormValue('*', 'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/Testimonials.xml', 'asft_testimonials');
-
-ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', ['label' => 'Freelancer: Pricing', 'value' => 'asft_pricing', 'group' => 'freelancer', 'icon' => 'content-text']);
-$GLOBALS['TCA']['tt_content']['types']['asft_pricing'] = [
-    'showitem' => '--div--;General, CType, header, subheader, bodytext, pi_flexform, --div--;Appearance, layout, space_before_class, space_after_class, --div--;Access, hidden, starttime, endtime',
-];
-ExtensionManagementUtility::addPiFlexFormValue('*', 'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/Pricing.xml', 'asft_pricing');
-
-ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', ['label' => 'Freelancer: FAQ', 'value' => 'asft_faq', 'group' => 'freelancer', 'icon' => 'content-text']);
-$GLOBALS['TCA']['tt_content']['types']['asft_faq'] = [
-    'showitem' => '--div--;General, CType, header, subheader, bodytext, pi_flexform, --div--;Appearance, layout, space_before_class, space_after_class, --div--;Access, hidden, starttime, endtime',
-];
-ExtensionManagementUtility::addPiFlexFormValue('*', 'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/FAQ.xml', 'asft_faq');
-
-ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', ['label' => 'Freelancer: Call to action', 'value' => 'asft_cta', 'group' => 'freelancer', 'icon' => 'content-text']);
-$GLOBALS['TCA']['tt_content']['types']['asft_cta'] = [
-    'showitem' => '--div--;General, CType, header, subheader, bodytext, pi_flexform, --div--;Appearance, layout, space_before_class, space_after_class, --div--;Access, hidden, starttime, endtime',
-];
-ExtensionManagementUtility::addPiFlexFormValue('*', 'FILE:EXT:as_freelancer_theme/Configuration/FlexForms/Call to action.xml', 'asft_cta');
-
-$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['freelancer'] = 'Freelancer Theme';
+foreach ($containers as $cType => $columns) {
+    $childFields = implode(', ', array_map(
+        static fn (int $column): string => 'tx_asft_children_' . $column,
+        $columns
+    ));
+    ExtensionManagementUtility::addRecordType(
+        [
+            'label' => 'as_freelancer_theme.backend:tt_content.CType.' . $cType . '.label',
+            'description' => 'as_freelancer_theme.backend:tt_content.CType.' . $cType . '.description',
+            'value' => $cType,
+            'icon' => 'content-header',
+            'group' => 'freelancer_container',
+        ],
+        '--palette--;;headers, bodytext, ' . $childFields . ', ' . $appearance . ', ' . $access
+    );
+}

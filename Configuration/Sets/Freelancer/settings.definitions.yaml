@@ -1,53 +1,65 @@
+# Labels/descriptions live in labels.xlf (+ de.labels.xlf) next to this file,
+# following the TYPO3 v14 site-set convention (settings.<key>).
+categories:
+  freelancer: ~
+  freelancerSocial: ~
+  freelancerSeo: ~
+  freelancerTheme: ~
+
 settings:
   freelancer.name:
     type: string
-    label: 'Freelancer: Name'
+    category: freelancer
     default: 'Alex Carter'
   freelancer.role:
     type: string
-    label: 'Freelancer: Role / headline'
+    category: freelancer
     default: 'Web designer & TYPO3 developer'
   freelancer.tagline:
     type: string
-    label: 'Freelancer: Tagline'
+    category: freelancer
     default: 'I build fast, accessible websites that win clients.'
   freelancer.email:
     type: string
-    label: 'Freelancer: Contact email'
+    category: freelancer
     default: 'hello@example.com'
   freelancer.location:
     type: string
-    label: 'Freelancer: Location'
+    category: freelancer
     default: 'Berlin, Germany'
   freelancer.available:
     type: bool
-    label: 'Freelancer: Available for new projects'
+    category: freelancer
     default: true
+  freelancer.portrait:
+    type: string
+    category: freelancer
+    default: ''
   freelancer.social.linkedin:
     type: string
-    label: 'Social: LinkedIn URL'
+    category: freelancerSocial
     default: ''
   freelancer.social.github:
     type: string
-    label: 'Social: GitHub URL'
+    category: freelancerSocial
     default: ''
   freelancer.social.instagram:
     type: string
-    label: 'Social: Instagram URL'
+    category: freelancerSocial
     default: ''
   freelancer.seo.description:
     type: string
-    label: 'SEO: Default meta description'
+    category: freelancerSeo
     default: 'Freelancer portfolio: web design, TYPO3 development, branding and SEO.'
   freelancer.seo.ogImage:
     type: string
-    label: 'SEO: Default Open Graph image (EXT: or fileadmin path)'
+    category: freelancerSeo
     default: ''
   freelancer.theme.darkModeDefault:
     type: bool
-    label: 'Theme: Dark mode by default'
+    category: freelancerTheme
     default: false
   freelancer.theme.animations:
     type: bool
-    label: 'Theme: Enable GSAP animations'
+    category: freelancerTheme
     default: true

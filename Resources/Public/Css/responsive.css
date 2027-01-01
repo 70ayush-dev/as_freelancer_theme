@@ -1,0 +1,123 @@
+/* Responsive breakpoints, reduced motion, print */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    gap: 32px;
+  }
+
+  .site-header nav a {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .avail-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 14px;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+  }
+
+  .site-header nav.open {
+    display: flex;
+  }
+
+  #burger {
+    display: block;
+    margin-left: auto;
+  }
+
+  .avail-badge {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .profile-card {
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .grid,
+  .work,
+  .asft-grid-2,
+  .asft-grid-3,
+  .with-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 24px;
+  }
+
+  .frame-type-form_formframework form {
+    grid-template-columns: 1fr;
+  }
+
+  .ce-intext .ce-gallery {
+    float: none;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+
+  .frame-indent,
+  .frame-indent-left,
+  .frame-indent-right {
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mtrack {
+    animation: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .blob,
+  .marquee,
+  .filters,
+  .tnav {
+    display: none;
+  }
+
+  main {
+    padding-top: 0;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+}

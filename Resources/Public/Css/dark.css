@@ -1,0 +1,33 @@
+/* Dark mode: variable overrides only (plus two image-ish surfaces).
+   Toggled by theme.js via [data-theme="dark"] on <html>, persisted in
+   localStorage; Site Setting "dark mode by default" sets the start value. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #100e18;
+  --surface: #171422;
+  --card: #1b172b;
+  --ink: #f4f1ff;
+  --muted: #aaa3c2;
+  --line: #2b2542;
+  --violet-text: #b79cff;
+  --grad-2: #ffb37a;
+  --tint: #1d1830;
+  --footer-bg: #0b0912;
+  --footer-ink: #f4f1ff;
+  --footer-muted: #aaa3c2;
+  --focus: #b79cff;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .blob {
+  opacity: 0.22;
+}
+
+[data-theme="dark"] .profile-photo {
+  background: linear-gradient(160deg, #262038, #1d1830);
+}
+
+[data-theme="dark"] .marquee {
+  background: var(--lime);
+  color: #16131f;
+}

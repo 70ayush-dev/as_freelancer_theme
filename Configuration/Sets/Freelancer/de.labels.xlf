@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:as_freelancer_theme/Configuration/Sets/Freelancer/labels.xlf" product-name="as_freelancer_theme" target-language="de">
+    <header />
+    <body>
+      <trans-unit id="label">
+        <source>AS Freelancer Theme</source>
+        <target>AS Freelancer Theme</target>
+      </trans-unit>
+      <trans-unit id="categories.freelancer">
+        <source>Freelancer</source>
+        <target>Freelancer</target>
+      </trans-unit>
+      <trans-unit id="categories.freelancerSocial">
+        <source>Social profiles</source>
+        <target>Social-Profile</target>
+      </trans-unit>
+      <trans-unit id="categories.freelancerSeo">
+        <source>SEO</source>
+        <target>SEO</target>
+      </trans-unit>
+      <trans-unit id="categories.freelancerTheme">
+        <source>Theme</source>
+        <target>Theme</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.name">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.role">
+        <source>Role / headline</source>
+        <target>Rolle / Überschrift</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.tagline">
+        <source>Tagline</source>
+        <target>Slogan</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.email">
+        <source>Contact email</source>
+        <target>Kontakt-E-Mail</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.location">
+        <source>Location</source>
+        <target>Standort</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.available">
+        <source>Available for new projects</source>
+        <target>Verfügbar für neue Projekte</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.portrait">
+        <source>Portrait image (EXT: or /fileadmin/ path, optional)</source>
+        <target>Porträtbild (EXT:- oder /fileadmin/-Pfad, optional)</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.social.linkedin">
+        <source>LinkedIn URL</source>
+        <target>LinkedIn-URL</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.social.github">
+        <source>GitHub URL</source>
+        <target>GitHub-URL</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.social.instagram">
+        <source>Instagram URL</source>
+        <target>Instagram-URL</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.seo.description">
+        <source>Default meta description</source>
+        <target>Standard-Meta-Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.seo.ogImage">
+        <source>Default Open Graph image (EXT: or /fileadmin/ path)</source>
+        <target>Standard-Open-Graph-Bild (EXT:- oder /fileadmin/-Pfad)</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.theme.darkModeDefault">
+        <source>Dark mode by default</source>
+        <target>Dunkelmodus als Standard</target>
+      </trans-unit>
+      <trans-unit id="settings.freelancer.theme.animations">
+        <source>Enable GSAP animations</source>
+        <target>GSAP-Animationen aktivieren</target>
+      </trans-unit>
+      <trans-unit id="settings.description.freelancer.name">
+        <source>Shown in header, hero profile card, footer and schema.</source>
+        <target>Wird in Kopfzeile, Hero-Profilkarte, Fußzeile und Schema gezeigt.</target>
+      </trans-unit>
+      <trans-unit id="settings.description.freelancer.portrait">
+        <source>Leave empty to show initials in the profile card.</source>
+        <target>Leer lassen, um Initialen in der Profilkarte zu zeigen.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

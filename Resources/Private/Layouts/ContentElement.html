@@ -1,4 +1,38 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<section class="section" id="c{data.uid}" aria-labelledby="c{data.uid}-h">
-<f:render section="Main"/>
-</section></html>
+<f:comment>
+  Frame layout for theme content elements (layout "ContentElement").
+  Theme templates render their own SectionHead inside Main, so no
+  Header/All fallback here - core elements use layout "Default", which
+  keeps fluid_styled_content's Header/Footer/DropIn fallbacks.
+  Outputs TYPO3 core classes: frame-{frame_class}, frame-type-{CType},
+  frame-layout-{layout}, frame-space-before-*/frame-space-after-*
+  (extra-small|small|medium|large|extra-large), styled in
+  Resources/Public/Css/content-elements.css.
+</f:comment>
+<f:if condition="{data.frame_class} != 'none'">
+    <f:then>
+        <div id="c{data.uid}" class="frame frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}">
+            <f:if condition="{data._LOCALIZED_UID}"><a id="c{data._LOCALIZED_UID}"></a></f:if>
+            <div class="container">
+                <f:render section="Before" optional="true" />
+                <f:render section="Header" optional="true" />
+                <f:render section="Main" optional="true" />
+                <f:render section="Footer" optional="true" />
+                <f:render section="After" optional="true" />
+            </div>
+        </div>
+    </f:then>
+    <f:else>
+        <a id="c{data.uid}"></a>
+        <f:if condition="{data.space_before_class}"><div class="frame-space-before-{data.space_before_class}"></div></f:if>
+        <div class="container">
+            <f:render section="Before" optional="true" />
+            <f:render section="Header" optional="true" />
+            <f:render section="Main" optional="true" />
+            <f:render section="Footer" optional="true" />
+            <f:render section="After" optional="true" />
+        </div>
+        <f:if condition="{data.space_after_class}"><div class="frame-space-after-{data.space_after_class}"></div></f:if>
+    </f:else>
+</f:if>
+</html>

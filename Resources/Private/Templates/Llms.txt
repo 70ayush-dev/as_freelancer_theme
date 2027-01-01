@@ -1,4 +1,4 @@
 # {site.settings.freelancer.name}
 > {site.settings.freelancer.role} - {site.settings.freelancer.tagline}
-Location: {site.settings.freelancer.location}
-Contact: {site.settings.freelancer.email}
+{f:translate(key: 'llms.location', domain: 'as_freelancer_theme.messages')}: {site.settings.freelancer.location}
+{f:translate(key: 'llms.contact', domain: 'as_freelancer_theme.messages')}: {site.settings.freelancer.email}

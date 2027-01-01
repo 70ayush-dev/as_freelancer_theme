@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:as_freelancer_theme/Resources/Private/Language/locallang.xlf" product-name="as_freelancer_theme">
+    <header />
+    <body>
+      <trans-unit id="nav.skipToContent">
+        <source>Skip to main content</source>
+      </trans-unit>
+      <trans-unit id="nav.home">
+        <source>Home</source>
+      </trans-unit>
+      <trans-unit id="nav.main">
+        <source>Main navigation</source>
+      </trans-unit>
+      <trans-unit id="nav.footer">
+        <source>Footer navigation</source>
+      </trans-unit>
+      <trans-unit id="nav.toggle">
+        <source>Toggle navigation</source>
+      </trans-unit>
+      <trans-unit id="nav.menu">
+        <source>Menu</source>
+      </trans-unit>
+      <trans-unit id="nav.breadcrumb">
+        <source>Breadcrumb</source>
+      </trans-unit>
+      <trans-unit id="theme.toggleDarkMode">
+        <source>Toggle dark mode</source>
+      </trans-unit>
+      <trans-unit id="header.available">
+        <source>Available for projects</source>
+      </trans-unit>
+      <trans-unit id="header.homeAria">
+        <source>%s — home</source>
+      </trans-unit>
+      <trans-unit id="footer.ctaQuestion">
+        <source>Have a project in mind?</source>
+      </trans-unit>
+      <trans-unit id="footer.ctaLink">
+        <source>Let's talk</source>
+      </trans-unit>
+      <trans-unit id="footer.rights">
+        <source>All rights reserved.</source>
+      </trans-unit>
+      <trans-unit id="hero.available">
+        <source>Available</source>
+      </trans-unit>
+      <trans-unit id="hero.profilePhotoAlt">
+        <source>Portrait of %s</source>
+      </trans-unit>
+      <trans-unit id="projects.filter">
+        <source>Filter projects</source>
+      </trans-unit>
+      <trans-unit id="projects.filterAll">
+        <source>All</source>
+      </trans-unit>
+      <trans-unit id="testimonials.previous">
+        <source>Previous testimonial</source>
+      </trans-unit>
+      <trans-unit id="testimonials.next">
+        <source>Next testimonial</source>
+      </trans-unit>
+      <trans-unit id="testimonials.label">
+        <source>Testimonials</source>
+      </trans-unit>
+      <trans-unit id="pricing.featured">
+        <source>Most popular</source>
+      </trans-unit>
+      <trans-unit id="contact.emailLabel">
+        <source>Email</source>
+      </trans-unit>
+      <trans-unit id="social.linkedin">
+        <source>LinkedIn</source>
+      </trans-unit>
+      <trans-unit id="social.github">
+        <source>GitHub</source>
+      </trans-unit>
+      <trans-unit id="social.instagram">
+        <source>Instagram</source>
+      </trans-unit>
+      <trans-unit id="social.profileOf">
+        <source>%1$s on %2$s</source>
+      </trans-unit>
+      <trans-unit id="llms.location">
+        <source>Location</source>
+      </trans-unit>
+      <trans-unit id="llms.contact">
+        <source>Contact</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

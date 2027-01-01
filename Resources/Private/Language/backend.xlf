@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:as_freelancer_theme/Resources/Private/Language/backend.xlf" product-name="as_freelancer_theme">
+    <header />
+    <body>
+      <trans-unit id="tt_content.group.freelancer">
+        <source>Freelancer Theme</source>
+      </trans-unit>
+      <trans-unit id="tt_content.group.freelancer_container">
+        <source>Freelancer Theme: Containers</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_asft_container_parent">
+        <source>Container parent</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_asft_container_column">
+        <source>Container column</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_asft_children_1">
+        <source>Column 1 content</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_asft_children_2">
+        <source>Column 2 content</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_asft_children_3">
+        <source>Column 3 content</source>
+      </trans-unit>
+      <trans-unit id="flexform.items">
+        <source>Items — one per line: Title | Text | Extra | Category/featured</source>
+      </trans-unit>
+      <trans-unit id="flexform.items.description">
+        <source>Extra may contain a ; separated list (tags or pricing features). The 4th field is the project category, or the word featured for pricing.</source>
+      </trans-unit>
+      <trans-unit id="flexform.buttonText">
+        <source>Button text</source>
+      </trans-unit>
+      <trans-unit id="flexform.buttonLink">
+        <source>Button link (page or URL)</source>
+      </trans-unit>
+      <trans-unit id="flexform.secondaryButtonText">
+        <source>Secondary button text</source>
+      </trans-unit>
+      <trans-unit id="flexform.secondaryButtonLink">
+        <source>Secondary button link (page or URL)</source>
+      </trans-unit>
+      <trans-unit id="flexform.marquee">
+        <source>Marquee keywords (comma separated)</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.freelancer_home">
+        <source>Freelancer: Home</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.freelancer_about">
+        <source>Freelancer: About</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.freelancer_services">
+        <source>Freelancer: Services</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.freelancer_portfolio">
+        <source>Freelancer: Portfolio</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.freelancer_pricing">
+        <source>Freelancer: Pricing</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.freelancer_blog">
+        <source>Freelancer: Blog</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.freelancer_contact">
+        <source>Freelancer: Contact</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.freelancer_default">
+        <source>Freelancer: Default (with sidebar)</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.colPos.0">
+        <source>Main content</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.colPos.1">
+        <source>Sidebar</source>
+      </trans-unit>
+      <trans-unit id="backend_layout.colPos.2">
+        <source>Hero area</source>
+      </trans-unit>
+      <trans-unit id="frame_class.asft-surface">
+        <source>Freelancer: Card surface</source>
+      </trans-unit>
+      <trans-unit id="frame_class.asft-tint">
+        <source>Freelancer: Tinted band</source>
+      </trans-unit>
+      <trans-unit id="frame_class.asft-dark">
+        <source>Freelancer: Dark band</source>
+      </trans-unit>
+      <trans-unit id="wizard.freelancer">
+        <source>Freelancer Theme</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_hero.label">
+        <source>Freelancer: Hero with profile card</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_hero.description">
+        <source>Hero with headline, buttons, marquee and profile card (name/role from Site Settings). Items = profile stats.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_services.label">
+        <source>Freelancer: Services</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_services.description">
+        <source>Service cards. Items: Title | Text | Tags (; separated).</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_projects.label">
+        <source>Freelancer: Projects</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_projects.description">
+        <source>Project cards with category filter. Items: Title | Text | Year | Category.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_stats.label">
+        <source>Freelancer: Stats</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_stats.description">
+        <source>Animated counters. Items: Value | Label | Note.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_testimonials.label">
+        <source>Freelancer: Testimonials</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_testimonials.description">
+        <source>Testimonial slider. Items: Quote | Name | Role/company.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_pricing.label">
+        <source>Freelancer: Pricing</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_pricing.description">
+        <source>Pricing packages. Items: Name | Price | Features (; separated) | featured.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_faq.label">
+        <source>Freelancer: FAQ</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_faq.description">
+        <source>Accessible FAQ accordion with FAQPage schema. Items: Question | Answer.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_cta.label">
+        <source>Freelancer: Call to action</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_cta.description">
+        <source>Call-to-action band with button.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_section.label">
+        <source>Freelancer: Section (1 column)</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_section.description">
+        <source>Container: group any elements in a styled section.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_grid2.label">
+        <source>Freelancer: Grid (2 columns)</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_grid2.description">
+        <source>Container: two columns, any elements per column.</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_grid3.label">
+        <source>Freelancer: Grid (3 columns)</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.asft_grid3.description">
+        <source>Container: three columns, any elements per column.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

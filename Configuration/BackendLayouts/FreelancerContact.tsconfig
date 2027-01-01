@@ -1,0 +1,20 @@
+mod.web_layout.BackendLayouts.freelancer_contact {
+  title = LLL:as_freelancer_theme.backend:backend_layout.freelancer_contact
+  config {
+    backend_layout {
+      colCount = 1
+      rowCount = 1
+      rows {
+            1 {
+              columns {
+                1 {
+                  name = LLL:as_freelancer_theme.backend:backend_layout.colPos.0
+                  colPos = 0
+                  colspan = 1
+                }
+              }
+            }
+      }
+    }
+  }
+}
