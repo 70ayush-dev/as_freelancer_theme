@@ -1,0 +1,6 @@
+imports:
+  - { resource: "EXT:rte_ckeditor/Configuration/RTE/Editor/Base.yaml" }
+editor:
+  config:
+    toolbar:
+      items: [heading, '|', bold, italic, link, bulletedList, numberedList, blockQuote, '|', undo, redo]

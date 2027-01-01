@@ -1,0 +1,2 @@
+# Site-specific overrides belong in config/sites/<site>/settings.yaml
+settings: {}

@@ -1,0 +1,6 @@
+name: as/as-freelancer-theme
+label: 'AS Freelancer Theme'
+dependencies: []
+optionalDependencies:
+  - typo3/seo
+  - typo3/form

@@ -1,0 +1,68 @@
+mod.wizards.newContentElement.wizardItems.freelancer {
+ header = Freelancer Theme
+ show = *
+}
+mod.web_layout.BackendLayouts.freelancer_home {
+  title = Freelancer: Home
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 { name = Main content; colPos = 0 }
+  }
+}
+mod.web_layout.BackendLayouts.freelancer_about {
+  title = Freelancer: About
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 { name = Main content; colPos = 0 }
+  }
+}
+mod.web_layout.BackendLayouts.freelancer_services {
+  title = Freelancer: Services
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 { name = Main content; colPos = 0 }
+  }
+}
+mod.web_layout.BackendLayouts.freelancer_portfolio {
+  title = Freelancer: Portfolio
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 { name = Main content; colPos = 0 }
+  }
+}
+mod.web_layout.BackendLayouts.freelancer_pricing {
+  title = Freelancer: Pricing
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 { name = Main content; colPos = 0 }
+  }
+}
+mod.web_layout.BackendLayouts.freelancer_blog {
+  title = Freelancer: Blog
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 { name = Main content; colPos = 0 }
+  }
+}
+mod.web_layout.BackendLayouts.freelancer_contact {
+  title = Freelancer: Contact
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 { name = Main content; colPos = 0 }
+  }
+}
+mod.web_layout.BackendLayouts.freelancer_default {
+  title = Freelancer: Default
+  config.backend_layout {
+    colCount = 1
+    rowCount = 1
+    rows.1.columns.1 { name = Main content; colPos = 0 }
+  }
+}

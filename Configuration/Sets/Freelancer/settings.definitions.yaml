@@ -1,0 +1,53 @@
+settings:
+  freelancer.name:
+    type: string
+    label: 'Freelancer: Name'
+    default: 'Alex Carter'
+  freelancer.role:
+    type: string
+    label: 'Freelancer: Role / headline'
+    default: 'Web designer & TYPO3 developer'
+  freelancer.tagline:
+    type: string
+    label: 'Freelancer: Tagline'
+    default: 'I build fast, accessible websites that win clients.'
+  freelancer.email:
+    type: string
+    label: 'Freelancer: Contact email'
+    default: 'hello@example.com'
+  freelancer.location:
+    type: string
+    label: 'Freelancer: Location'
+    default: 'Berlin, Germany'
+  freelancer.available:
+    type: bool
+    label: 'Freelancer: Available for new projects'
+    default: true
+  freelancer.social.linkedin:
+    type: string
+    label: 'Social: LinkedIn URL'
+    default: ''
+  freelancer.social.github:
+    type: string
+    label: 'Social: GitHub URL'
+    default: ''
+  freelancer.social.instagram:
+    type: string
+    label: 'Social: Instagram URL'
+    default: ''
+  freelancer.seo.description:
+    type: string
+    label: 'SEO: Default meta description'
+    default: 'Freelancer portfolio: web design, TYPO3 development, branding and SEO.'
+  freelancer.seo.ogImage:
+    type: string
+    label: 'SEO: Default Open Graph image (EXT: or fileadmin path)'
+    default: ''
+  freelancer.theme.darkModeDefault:
+    type: bool
+    label: 'Theme: Dark mode by default'
+    default: false
+  freelancer.theme.animations:
+    type: bool
+    label: 'Theme: Enable GSAP animations'
+    default: true

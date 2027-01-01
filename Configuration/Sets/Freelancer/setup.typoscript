@@ -1,0 +1,109 @@
+# AS Freelancer Theme - TypoScript setup (site set)
+config {
+    doctype = html5
+    metaCharset = utf-8
+    absRefPrefix = auto
+    tx_realurl_enable = 0
+    spamProtectEmailAddresses = 2
+    spamProtectEmailAddresses_atSubst = (at)
+}
+page = PAGE
+page {
+    meta {
+        viewport = width=device-width, initial-scale=1
+        description.field = description
+        description.ifEmpty = {$settings.freelancer.seo.description}
+        robots = index,follow
+        theme-color = #16131f
+    }
+    includeCSS.theme = EXT:as_freelancer_theme/Resources/Public/Css/theme.css
+    includeCSS.theme.media = all
+    includeJSFooterlibs {
+        gsap = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/gsap.min.js
+        scrolltrigger = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/ScrollTrigger.min.js
+        lenis = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/lenis.min.js
+    }
+    includeJSFooter.theme = EXT:as_freelancer_theme/Resources/Public/JavaScript/theme.js
+    10 = FLUIDTEMPLATE
+    10 {
+        templateRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Templates/Page/
+        partialRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Partials/
+        layoutRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Layouts/
+        templateName = Default
+        templateName.stdWrap.cObject = CASE
+        templateName.stdWrap.cObject {
+            key.data = levelfield:-1,backend_layout_next_level,slide
+            key.override.field = backend_layout
+            default = TEXT
+            default.value = Default
+            pagets__freelancer_home = TEXT
+            pagets__freelancer_home.value = Home
+            pagets__freelancer_about = TEXT
+            pagets__freelancer_about.value = About
+            pagets__freelancer_services = TEXT
+            pagets__freelancer_services.value = Services
+            pagets__freelancer_portfolio = TEXT
+            pagets__freelancer_portfolio.value = Portfolio
+            pagets__freelancer_pricing = TEXT
+            pagets__freelancer_pricing.value = Pricing
+            pagets__freelancer_blog = TEXT
+            pagets__freelancer_blog.value = Blog
+            pagets__freelancer_contact = TEXT
+            pagets__freelancer_contact.value = Contact
+        }
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\SiteProcessor
+            20 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            20 { levels = 1; includeSpacer = 0; as = mainMenu }
+            30 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            30 { special = rootline; special.range = 0|-1; as = breadcrumb }
+            40 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
+            40 {
+                table = tt_content
+                pidInList.field = uid
+                where = colPos = 0
+                orderBy = sorting
+                as = contentMain
+            }
+        }
+        variables {
+            freelancerName = TEXT
+            freelancerName.value = {$settings.freelancer.name}
+        }
+    }
+}
+# Content element rendering (CType -> Fluid)
+tt_content {
+    asft_hero =< lib.contentElement
+    asft_hero.templateName = Hero
+    asft_services =< lib.contentElement
+    asft_services.templateName = Services
+    asft_projects =< lib.contentElement
+    asft_projects.templateName = Projects
+    asft_stats =< lib.contentElement
+    asft_stats.templateName = Stats
+    asft_testimonials =< lib.contentElement
+    asft_testimonials.templateName = Testimonials
+    asft_pricing =< lib.contentElement
+    asft_pricing.templateName = Pricing
+    asft_faq =< lib.contentElement
+    asft_faq.templateName = Faq
+    asft_cta =< lib.contentElement
+    asft_cta.templateName = Cta
+}
+lib.contentElement {
+    templateRootPaths.20 = EXT:as_freelancer_theme/Resources/Private/Templates/ContentElements/
+    partialRootPaths.20 = EXT:as_freelancer_theme/Resources/Private/Partials/
+    layoutRootPaths.20 = EXT:as_freelancer_theme/Resources/Private/Layouts/
+    dataProcessing.1500 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+    dataProcessing.1500 { fieldName = pi_flexform; as = flex }
+}
+# llms.txt for AI search engines (GEO): /?type=2026 or route enhancer to /llms.txt
+llms = PAGE
+llms {
+    typeNum = 2026
+    config { disableAllHeaderCode = 1; additionalHeaders.10.header = Content-Type: text/plain; charset=utf-8; xhtml_cleaning = 0; admPanel = 0 }
+    10 = FLUIDTEMPLATE
+    10 { template = EXT:as_freelancer_theme/Resources/Private/Templates/Llms.txt
+         dataProcessing.10 = TYPO3\CMS\Frontend\DataProcessing\SiteProcessor }
+}
