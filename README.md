@@ -4,6 +4,7 @@
 
 Modern animated freelancer portfolio theme for TYPO3 v14 — Site Set, classic content elements, portfolio records, and multilingual demo import.
 
+[![CI](https://github.com/70ayush-dev/as_freelancer_theme/actions/workflows/ci.yml/badge.svg)](https://github.com/70ayush-dev/as_freelancer_theme/actions/workflows/ci.yml)
 [![TYPO3 v14](https://img.shields.io/badge/TYPO3-v14-FF8700?logo=typo3&logoColor=white)](https://get.typo3.org/)
 [![PHP](https://img.shields.io/badge/PHP-8.2--8.5-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![License](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](LICENSE)
@@ -106,6 +107,15 @@ Editor workflow: **[Documentation/Editors](Documentation/Editors/Index.rst)**.
 ## Documentation
 
 Rendered TYPO3 documentation ships in **[Documentation/](Documentation/Index.rst)** (introduction, installation, configuration, editors, accessibility, SEO, changelog).
+
+## Releasing
+
+1. Bump the version in `ext_emconf.php`, `composer.json`, and `Documentation/guides.xml` (and note the release in `CHANGELOG.md` / `Documentation/Changelog/Index.rst`).
+2. Commit the version bump on `main`.
+3. Create an annotated tag: `git tag -a 1.0.0 -m "Release notes for TER"` (or `v1.0.0` — the publish workflow accepts both).
+4. Push the tag: `git push origin 1.0.0`
+
+Pushing a semver tag runs **Publish to TER** (GitHub Actions + `TYPO3_API_TOKEN` secret) via [Tailor](https://github.com/TYPO3/tailor).
 
 ## Support / Issues
 
