@@ -1,0 +1,33 @@
+{
+  "name": "as/as-freelancer-theme",
+  "type": "typo3-cms-extension",
+  "description": "Modern accessible freelancer portfolio theme for TYPO3 v14: site set, content elements, dark mode, GSAP animation, SEO/AEO/GEO schema, WCAG 2.2 AA.",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Ayush Singh",
+      "homepage": "https://ayush404.in/"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "typo3/cms-core": "^14.0",
+    "typo3/cms-fluid": "^14.0",
+    "typo3/cms-frontend": "^14.0"
+  },
+  "suggest": {
+    "typo3/cms-seo": "Sitemap, hreflang and meta handling",
+    "typo3/cms-form": "Contact form",
+    "friendsoftypo3/content-blocks": "Optional content blocks"
+  },
+  "autoload": {
+    "psr-4": {
+      "AS\\AsFreelancerTheme\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "as_freelancer_theme"
+    }
+  }
+}
