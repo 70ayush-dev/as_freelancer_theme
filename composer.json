@@ -42,9 +42,33 @@
       "AS\\AsFreelancerTheme\\": "Classes/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "AS\\AsFreelancerTheme\\Tests\\": "Tests/"
+    }
+  },
   "extra": {
     "typo3/cms": {
       "extension-key": "as_freelancer_theme"
     }
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true
+    }
+  },
+  "scripts": {
+    "test": [
+      "@test:unit",
+      "@test:functional"
+    ],
+    "test:unit": "php vendor/bin/phpunit -c Build/phpunit/UnitTests.xml",
+    "test:functional": "php vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml"
+  },
+  "require-dev": {
+    "typo3/cms-backend": "^14.0",
+    "typo3/testing-framework": "^9.0",
+    "phpunit/phpunit": "^11"
   }
 }

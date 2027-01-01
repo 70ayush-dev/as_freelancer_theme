@@ -108,6 +108,19 @@ Editor workflow: **[Documentation/Editors](Documentation/Editors/Index.rst)**.
 
 Rendered TYPO3 documentation ships in **[Documentation/](Documentation/Index.rst)** (introduction, installation, configuration, editors, accessibility, SEO, changelog).
 
+## Development / testing
+
+From the extension root, install dev dependencies and run the PHPUnit suites (SQLite for functional tests):
+
+```bash
+composer install
+composer test              # unit + functional
+composer test:unit         # Build/phpunit/UnitTests.xml
+composer test:functional   # Build/phpunit/FunctionalTests.xml (requires pdo_sqlite)
+```
+
+`Tests/` and `Build/` are excluded from TER export (see `.gitattributes`). CI runs the same checks on PHP 8.2–8.5.
+
 ## Releasing
 
 1. Bump the version in `ext_emconf.php`, `composer.json`, and `Documentation/guides.xml` (and note the release in `CHANGELOG.md` / `Documentation/Changelog/Index.rst`).

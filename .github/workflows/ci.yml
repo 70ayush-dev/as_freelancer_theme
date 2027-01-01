@@ -22,9 +22,12 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, xml, mbstring, zip, intl, curl
+          extensions: dom, xml, mbstring, zip, intl, curl, pdo_sqlite
           tools: composer:v2
           coverage: none
+
+      - name: Composer install (dev)
+        run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: Install XML utilities
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
@@ -69,6 +72,12 @@ jobs:
                   yaml.safe_load(path.read_text(encoding='utf-8'))
           print(f'OK: {len(files)} YAML/JSON files parsed')
           PY
+
+      - name: PHPUnit unit tests
+        run: composer test:unit
+
+      - name: PHPUnit functional tests (SQLite)
+        run: php Build/Testing/ensure-public-webroot.php && composer test:functional
 
       - name: Resolve in minimal TYPO3 v14 project
         run: |

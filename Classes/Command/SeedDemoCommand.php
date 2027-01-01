@@ -11,6 +11,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use TYPO3\CMS\Core\Configuration\SiteWriter;
+use TYPO3\CMS\Core\Authentication\CommandLineUserAuthentication;
 use TYPO3\CMS\Core\Core\Bootstrap;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
@@ -44,7 +45,10 @@ final class SeedDemoCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        Bootstrap::initializeBackendAuthentication();
+        if (!($GLOBALS['BE_USER'] ?? null) instanceof CommandLineUserAuthentication) {
+            Bootstrap::initializeBackendUser(CommandLineUserAuthentication::class);
+        }
+        $GLOBALS['BE_USER']->backendCheckLogin();
         $io = new SymfonyStyle($input, $output);
 
         $extPath = ExtensionManagementUtility::extPath('as_freelancer_theme');
@@ -106,6 +110,8 @@ final class SeedDemoCommand extends Command
             'doktype' => 254,
             'title' => 'Projects',
             'slug' => '/projects-folder',
+            'backend_layout' => '',
+            'backend_layout_next_level' => '',
             'nav_hide' => 1,
         ], 1100);
 
@@ -113,6 +119,8 @@ final class SeedDemoCommand extends Command
             'doktype' => 254,
             'title' => 'News',
             'slug' => '/news-folder',
+            'backend_layout' => '',
+            'backend_layout_next_level' => '',
             'nav_hide' => 1,
         ], 1200);
 
@@ -135,6 +143,9 @@ final class SeedDemoCommand extends Command
             }
             $origUid = $pageUids[$key];
             $origRow = $pageConn->select(['*'], 'pages', ['uid' => $origUid])->fetchAssociative();
+            if (!is_array($origRow)) {
+                continue;
+            }
             foreach ($langs as $langId => [$trTitle, $trSlug]) {
                 $pageConn->insert('pages', [
                     'pid' => (int)$origRow['pid'],
@@ -144,11 +155,11 @@ final class SeedDemoCommand extends Command
                     'hidden' => 0,
                     'title' => $trTitle,
                     'slug' => $trSlug,
-                    'description' => $origRow['description'],
-                    'backend_layout' => $origRow['backend_layout'],
-                    'backend_layout_next_level' => $origRow['backend_layout_next_level'],
-                    'nav_hide' => (int)$origRow['nav_hide'],
-                    'sorting' => (int)$origRow['sorting'],
+                    'description' => (string)($origRow['description'] ?? ''),
+                    'backend_layout' => (string)($origRow['backend_layout'] ?? ''),
+                    'backend_layout_next_level' => (string)($origRow['backend_layout_next_level'] ?? ''),
+                    'nav_hide' => (int)($origRow['nav_hide'] ?? 0),
+                    'sorting' => (int)($origRow['sorting'] ?? 0),
                     'sys_language_uid' => $langId,
                     'l10n_parent' => $origUid,
                     'l10n_source' => $origUid,
@@ -566,7 +577,12 @@ final class SeedDemoCommand extends Command
     {
         $key = 'NEW_PG_' . $sorting;
         $dh = GeneralUtility::makeInstance(DataHandler::class);
-        $dh->start(['pages' => [$key => array_merge(['pid' => $pid, 'hidden' => 0], $fields)]], []);
+        $dh->start(['pages' => [$key => array_merge([
+            'pid' => $pid,
+            'hidden' => 0,
+            'backend_layout' => '',
+            'backend_layout_next_level' => '',
+        ], $fields)]], []);
         $dh->process_datamap();
         $uid = (int)($dh->substNEWwithIDs[$key] ?? 0);
         $this->connectionPool->getConnectionForTable('pages')->update('pages', ['sorting' => $sorting], ['uid' => $uid]);

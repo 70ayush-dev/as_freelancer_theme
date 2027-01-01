@@ -1,0 +1,8 @@
+pages
+,uid,pid,doktype,title,deleted,hidden
+,2,0,1,Container test page,0,0
+tt_content
+,uid,pid,CType,header,tx_asft_container_parent,tx_asft_container_column,colPos,deleted,hidden,sorting
+,100,2,asft_grid2,Grid,,,0,0,0,10
+,101,2,text,Column 1 child,100,1,201,0,0,10
+,102,2,text,Column 2 child,100,2,202,0,0,20
