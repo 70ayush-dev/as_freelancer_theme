@@ -1,2 +1,16 @@
+/vendor/
+/public/
+/var/
+/.Build/
+/node_modules/
+composer.lock
+.phpunit.cache
+.php-cs-fixer.cache
+*.log
 .DS_Store
+.idea/
+.vscode/
 *.zip
+tailor-version-artefact/
+.env
+.env.*

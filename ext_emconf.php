@@ -6,6 +6,7 @@ $EM_CONF[$_EXTKEY] = [
     'category' => 'templates',
     'author' => 'Ayush Singh',
     'author_email' => '70ayush@gmail.com',
+    'author_company' => 'Ayush Singh',
     'state' => 'stable',
     'version' => '1.0.0',
     'constraints' => [

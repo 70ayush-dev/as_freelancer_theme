@@ -206,18 +206,17 @@ if set_labels != set_labels_de:
     fail("site-set labels EN/DE mismatch")
 ok(f"site-set setting labels: {len(setting_keys)} settings labelled EN+DE")
 
-# 8) CSS bundle
+# 8) CSS bundle (Tools/build-css.py: fonts.css + fonts-extra.css + theme.css -> theme.min.css)
 css_dir = ROOT / "Resources/Public/Css"
-sources = [css_dir / n for n in ["variables.css", "base.css", "layout.css", "components.css",
-                                 "content-elements.css", "forms.css", "dark.css", "responsive.css"]]
+sources = [css_dir / n for n in ["fonts.css", "fonts-extra.css", "theme.css"]]
 bundle = css_dir / "theme.min.css"
 if not bundle.exists():
     fail("theme.min.css missing - run Tools/build-css.py")
 else:
-    source_size = sum(p.stat().st_size for p in sources)
+    source_size = sum(p.stat().st_size for p in sources if p.exists())
     bundle_text = bundle.read_text(encoding="utf-8")
     if bundle.stat().st_size >= source_size:
-        fail("theme.min.css is not smaller than sources")
+        fail("theme.min.css is not smaller than bundle sources")
     for needle in ["frame-space-before-extra-small", "frame-space-after-extra-large",
                    "frame-asft-dark", "asft-grid-3", "data-theme", "--violet"]:
         if needle not in bundle_text:
