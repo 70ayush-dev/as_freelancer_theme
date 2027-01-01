@@ -1,17 +1,38 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="ContentElement" />
 <f:section name="Main">
-<f:render partial="Content/SectionHead" arguments="{data: data}" />
-<div class="grid">
-    <f:for each="{items}" as="item">
-        <article class="card price reveal{f:if(condition: item.featured, then: ' featured')}">
-            <f:if condition="{item.featured}"><p class="badge">{f:translate(key: 'pricing.featured', domain: 'as_freelancer_theme.messages')}</p></f:if>
-            <h3>{item.title}</h3>
-            <p class="amt">{item.text}</p>
-            <f:if condition="{item.extraList}"><ul><f:for each="{item.extraList}" as="feature"><li>{feature}</li></f:for></ul></f:if>
-        </article>
-    </f:for>
-</div>
-<f:if condition="{flex.settings.buttonText}"><p class="actions"><f:render partial="Content/Button" arguments="{text: flex.settings.buttonText, link: flex.settings.buttonLink, class: 'primary'}" /></p></f:if>
+    <f:render partial="Content/SectionHead" arguments="{data: data}" />
+    <f:if condition="{items}">
+        <div class="grid">
+            <f:for each="{items}" as="plan">
+                <article class="card price reveal{f:if(condition: plan.featured, then: ' featured', else: ' spot')}">
+                    <f:if condition="{plan.featured} && {plan.badge}">
+                        <span class="badge price-badge">{plan.badge}</span>
+                    </f:if>
+                    <h3{f:if(condition: '!{plan.featured}', then: ' class="no-top"')}>
+                        {plan.title}
+                    </h3>
+                    <f:if condition="{plan.subtitle}"><p>{plan.subtitle}</p></f:if>
+                    <f:if condition="{plan.category}"><div class="amt">{plan.category}</div></f:if>
+                    <f:if condition="{plan.categoryLabel}"><p>{plan.categoryLabel}</p></f:if>
+                    <f:if condition="{plan.lines}">
+                        <ul>
+                            <f:for each="{plan.lines}" as="feature"><li>{feature}</li></f:for>
+                        </ul>
+                    </f:if>
+                    <f:if condition="{plan.linkLabel}">
+                        <f:if condition="{plan.link}">
+                            <f:then>
+                                <f:link.typolink parameter="{plan.link}" class="btn {f:if(condition: plan.featured, then: 'primary price-featured-btn', else: 'ghost')} magnetic">{plan.linkLabel}</f:link.typolink>
+                            </f:then>
+                            <f:else>
+                                <a class="btn {f:if(condition: plan.featured, then: 'primary price-featured-btn', else: 'ghost')} magnetic" href="{f:uri.page(pageUid: site.rootPageId)}contact/">{plan.linkLabel}</a>
+                            </f:else>
+                        </f:if>
+                    </f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
 </f:section>
 </html>

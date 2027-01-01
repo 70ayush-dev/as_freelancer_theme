@@ -1,17 +1,27 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="ContentElement" />
 <f:section name="Main">
-<f:render partial="Content/SectionHead" arguments="{data: data}" />
-<div class="grid">
-    <f:for each="{items}" as="item" iteration="i">
-        <article class="card reveal">
-            <p class="num" aria-hidden="true">{i.cycle -> f:format.padding(padLength: 2, padString: '0', padType: 'left')}</p>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            <f:if condition="{item.extraList}"><ul class="tags"><f:for each="{item.extraList}" as="tag"><li>{tag}</li></f:for></ul></f:if>
-        </article>
-    </f:for>
-</div>
-<f:if condition="{flex.settings.buttonText}"><p class="actions"><f:render partial="Content/Button" arguments="{text: flex.settings.buttonText, link: flex.settings.buttonLink, class: 'primary'}" /></p></f:if>
+    <f:render partial="Content/SectionHead" arguments="{data: data}" />
+    <f:if condition="{items}">
+        <div class="grid">
+            <f:for each="{items}" as="item">
+                <article class="card reveal spot">
+                    <div class="num">{item.indexPadded}</div>
+                    <h3>{item.title}</h3>
+                    <f:if condition="{item.bodytext}"><p>{item.bodytext}</p></f:if>
+                    <f:if condition="{item.tags}">
+                        <div class="tags">
+                            <f:for each="{item.tags}" as="tag"><span>{tag}</span></f:for>
+                        </div>
+                    </f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+    <f:if condition="{data.tx_asft_link_label}">
+        <div class="actions">
+            <f:link.typolink parameter="{data.tx_asft_link}" class="btn ghost magnetic">{data.tx_asft_link_label}</f:link.typolink>
+        </div>
+    </f:if>
 </f:section>
 </html>

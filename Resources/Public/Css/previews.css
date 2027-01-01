@@ -1,0 +1,6 @@
+.asft-preview { font-size: 12px; line-height: 1.45; }
+.asft-preview__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.asft-preview__pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(108,61,244,.12); color: #5b2ee5; font-weight: 600; font-size: 11px; }
+.asft-preview__list { margin: 6px 0 0; padding-left: 16px; }
+.asft-preview__list li { margin-bottom: 2px; }
+.asft-preview__muted { opacity: .7; }

@@ -1,20 +1,26 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <footer class="site-footer">
-    <div class="container">
-        <p class="eyebrow">{f:translate(key: 'footer.ctaQuestion', domain: 'as_freelancer_theme.messages')}</p>
-        <p class="big"><a href="mailto:{site.settings.freelancer.email}">{f:translate(key: 'footer.ctaLink', domain: 'as_freelancer_theme.messages')}</a></p>
+    <div class="wrap">
+        <p class="big">
+            {site.settings.freelancer.footer.headline}<br />
+            <f:if condition="{site.settings.freelancer.footer.ctaLink}">
+                <f:then>
+                    <f:link.typolink parameter="{site.settings.freelancer.footer.ctaLink}">{site.settings.freelancer.footer.ctaLabel}</f:link.typolink>
+                </f:then>
+                <f:else>
+                    <a href="{f:uri.page(pageUid: site.rootPageId)}contact/">{site.settings.freelancer.footer.ctaLabel}</a>
+                </f:else>
+            </f:if>
+        </p>
         <div class="foot">
-            <p>&copy; {f:format.date(date: 'now', format: 'Y')} {site.settings.freelancer.name} &middot; {site.settings.freelancer.location} &middot; {f:translate(key: 'footer.rights', domain: 'as_freelancer_theme.messages')}</p>
-            <nav aria-label="{f:translate(key: 'nav.footer', domain: 'as_freelancer_theme.messages')}">
+            <span>{site.settings.freelancer.footer.copyright}</span>
+            <span aria-label="{f:translate(key: 'nav.footer', domain: 'as_freelancer_theme.messages')}">
                 <a href="{f:uri.page(pageUid: site.rootPageId)}">{f:translate(key: 'nav.home', domain: 'as_freelancer_theme.messages')}</a>
-                <f:for each="{mainMenu}" as="item"><a href="{item.link}">{item.title}</a></f:for>
-            </nav>
-            <ul class="socials">
-                <f:if condition="{site.settings.freelancer.social.linkedin}"><li><a href="{site.settings.freelancer.social.linkedin}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.linkedin', domain: 'as_freelancer_theme.messages')}">in</a></li></f:if>
-                <f:if condition="{site.settings.freelancer.social.github}"><li><a href="{site.settings.freelancer.social.github}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.github', domain: 'as_freelancer_theme.messages')}">gh</a></li></f:if>
-                <f:if condition="{site.settings.freelancer.social.instagram}"><li><a href="{site.settings.freelancer.social.instagram}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.instagram', domain: 'as_freelancer_theme.messages')}">ig</a></li></f:if>
-                
-            </ul>
+                <f:for each="{footerMenu}" as="item">
+                    &middot; <a href="{item.link}">{item.title}</a>
+                </f:for>
+            </span>
+            <span>{site.settings.freelancer.footer.credit}</span>
         </div>
     </div>
 </footer>

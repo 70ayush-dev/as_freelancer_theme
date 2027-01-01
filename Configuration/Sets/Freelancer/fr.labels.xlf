@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" target-language="fr" datatype="plaintext" original="EXT:as_freelancer_theme/Configuration/Sets/Freelancer/labels.xlf" product-name="as_freelancer_theme">
+    <header/>
+    <body>
+      <trans-unit id="label"><source>AS Freelancer Theme</source><target>AS Freelancer Theme</target></trans-unit>
+      <trans-unit id="categories.freelancer"><source>Freelancer Profile</source><target>Profil Freelance</target></trans-unit>
+      <trans-unit id="categories.freelancerHeaderFooter"><source>Header &amp; Footer</source><target>En-tête &amp; Pied de page</target></trans-unit>
+      <trans-unit id="categories.freelancerSocial"><source>Social Profiles</source><target>Réseaux sociaux</target></trans-unit>
+      <trans-unit id="categories.freelancerSeo"><source>SEO &amp; Open Graph</source><target>SEO &amp; Open Graph</target></trans-unit>
+      <trans-unit id="categories.freelancerTheme"><source>Appearance &amp; Motion</source><target>Apparence &amp; Animation</target></trans-unit>
+      <trans-unit id="settings.freelancer.name"><source>Your name</source><target>Votre nom</target></trans-unit>
+      <trans-unit id="settings.freelancer.role"><source>Role / job title</source><target>Rôle / Poste</target></trans-unit>
+      <trans-unit id="settings.freelancer.tagline"><source>Tagline</source><target>Slogan</target></trans-unit>
+      <trans-unit id="settings.freelancer.email"><source>Contact email (recipient for contact form)</source><target>E-mail de contact (destinataire du formulaire)</target></trans-unit>
+      <trans-unit id="settings.freelancer.location"><source>Location line</source><target>Localisation</target></trans-unit>
+      <trans-unit id="settings.freelancer.available"><source>Available for new projects</source><target>Disponible pour de nouveaux projets</target></trans-unit>
+      <trans-unit id="settings.freelancer.availabilityLabel"><source>Availability pill label</source><target>Libellé de disponibilité</target></trans-unit>
+      <trans-unit id="settings.freelancer.portrait"><source>Default portrait path (optional)</source><target>Chemin du portrait par défaut (optionnel)</target></trans-unit>
+      <trans-unit id="settings.freelancer.logo"><source>Header logo image path (optional)</source><target>Chemin de l'image du logo (optionnel)</target></trans-unit>
+      <trans-unit id="settings.freelancer.logoMode"><source>Header logo mode</source><target>Mode du logo d'en-tête</target></trans-unit>
+      <trans-unit id="settings.freelancer.privacyPageUid"><source>Privacy policy page UID (GDPR link)</source><target>UID de la page Confidentialité (lien RGPD)</target></trans-unit>
+      <trans-unit id="settings.freelancer.profile.rating"><source>Profile card rating</source><target>Note de la carte profil</target></trans-unit>
+      <trans-unit id="settings.freelancer.profile.ratingLabel"><source>Profile card rating label</source><target>Libellé de note de la carte profil</target></trans-unit>
+      <trans-unit id="settings.freelancer.profile.ctaLabel"><source>Profile card button label</source><target>Libellé du bouton de la carte profil</target></trans-unit>
+      <trans-unit id="settings.freelancer.profile.ctaLink"><source>Profile card button link</source><target>Lien du bouton de la carte profil</target></trans-unit>
+      <trans-unit id="settings.freelancer.header.ctaLabel"><source>Header CTA button label</source><target>Libellé du bouton CTA d'en-tête</target></trans-unit>
+      <trans-unit id="settings.freelancer.header.ctaLink"><source>Header CTA button link</source><target>Lien du bouton CTA d'en-tête</target></trans-unit>
+      <trans-unit id="settings.freelancer.footer.headline"><source>Footer headline</source><target>Titre du pied de page</target></trans-unit>
+      <trans-unit id="settings.freelancer.footer.ctaLabel"><source>Footer CTA link text</source><target>Texte du CTA de pied de page</target></trans-unit>
+      <trans-unit id="settings.freelancer.footer.ctaLink"><source>Footer CTA link</source><target>Lien du CTA de pied de page</target></trans-unit>
+      <trans-unit id="settings.freelancer.footer.copyright"><source>Footer copyright text</source><target>Texte de copyright</target></trans-unit>
+      <trans-unit id="settings.freelancer.footer.credit"><source>Footer credit text</source><target>Texte de crédit du pied de page</target></trans-unit>
+      <trans-unit id="settings.freelancer.social.linkedin"><source>LinkedIn URL</source><target>URL LinkedIn</target></trans-unit>
+      <trans-unit id="settings.freelancer.social.github"><source>GitHub URL</source><target>URL GitHub</target></trans-unit>
+      <trans-unit id="settings.freelancer.social.dribbble"><source>Dribbble URL</source><target>URL Dribbble</target></trans-unit>
+      <trans-unit id="settings.freelancer.social.instagram"><source>Instagram URL</source><target>URL Instagram</target></trans-unit>
+      <trans-unit id="settings.freelancer.seo.description"><source>Default meta description</source><target>Méta-description par défaut</target></trans-unit>
+      <trans-unit id="settings.freelancer.seo.ogImage"><source>Default Open Graph image URL</source><target>URL d'image Open Graph par défaut</target></trans-unit>
+      <trans-unit id="settings.freelancer.theme.accentColor"><source>Accent colour</source><target>Couleur d'accentuation</target></trans-unit>
+      <trans-unit id="settings.freelancer.theme.fontPair"><source>Font pair preset (self-hosted)</source><target>Paire de polices (auto-hébergée)</target></trans-unit>
+      <trans-unit id="settings.freelancer.theme.darkModeDefault"><source>Start in dark mode by default</source><target>Démarrer en mode sombre par défaut</target></trans-unit>
+      <trans-unit id="settings.freelancer.theme.animations"><source>Enable GSAP &amp; Lenis animations</source><target>Activer les animations GSAP &amp; Lenis</target></trans-unit>
+    </body>
+  </file>
+</xliff>

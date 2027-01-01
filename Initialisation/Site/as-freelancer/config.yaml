@@ -1,0 +1,90 @@
+base: /
+dependencies:
+  - as/as-freelancer-theme
+  - georgringer/news
+  - typo3/seo-sitemap
+  - typo3/form
+languages:
+  -
+    title: English
+    enabled: true
+    languageId: 0
+    base: /
+    locale: en_US.UTF-8
+    hreflang: en-US
+    navigationTitle: EN
+    flag: us
+  -
+    title: Deutsch
+    enabled: true
+    languageId: 1
+    base: /de/
+    locale: de_DE.UTF-8
+    hreflang: de-DE
+    navigationTitle: DE
+    fallbackType: fallback
+    fallbacks: '0'
+    flag: de
+  -
+    title: Français
+    enabled: true
+    languageId: 2
+    base: /fr/
+    locale: fr_FR.UTF-8
+    hreflang: fr-FR
+    navigationTitle: FR
+    fallbackType: fallback
+    fallbacks: '0'
+    flag: fr
+rootPageId: 1
+websiteTitle: 'Alex Carter — Freelancer Portfolio'
+settings:
+  freelancer:
+    privacyPageUid: 9
+    logoMode: text
+    header:
+      ctaLink: 't3://page?uid=7'
+    profile:
+      ctaLink: 't3://page?uid=7'
+    footer:
+      ctaLink: 't3://page?uid=7'
+    theme:
+      accentColor: '#e85d04'
+      fontPair: fraunces-inter
+routeEnhancers:
+  PortfolioProject:
+    type: Extbase
+    limitToPages:
+      - 4
+    extension: AsFreelancerTheme
+    plugin: ProjectList
+    routes:
+      -
+        routePath: '/{project_slug}'
+        _controller: 'Project::show'
+        _arguments:
+          project_slug: project
+    defaultController: 'Project::list'
+    aspects:
+      project_slug:
+        type: PersistedAliasMapper
+        tableName: tx_asft_project
+        routeFieldName: slug
+  NewsBlog:
+    type: Extbase
+    limitToPages:
+      - 10
+    extension: News
+    plugin: Pi1
+    routes:
+      -
+        routePath: '/{news_title}'
+        _controller: 'News::detail'
+        _arguments:
+          news_title: news
+    defaultController: 'News::list'
+    aspects:
+      news_title:
+        type: PersistedAliasMapper
+        tableName: tx_news_domain_model_news
+        routeFieldName: path_segment

@@ -1,5 +1,20 @@
 <?php
+
+declare(strict_types=1);
+
+use AS\AsFreelancerTheme\Controller\ProjectController;
+use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
+
 defined('TYPO3') or die();
-// Page TSconfig is provided by the site set (Configuration/Sets/Freelancer/page.tsconfig).
-// RTE preset registration:
+
+ExtensionUtility::configurePlugin(
+    'AsFreelancerTheme',
+    'ProjectList',
+    [
+        ProjectController::class => 'list, show',
+    ],
+    [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+);
+
 $GLOBALS['TYPO3_CONF_VARS']['RTE']['Presets']['as_freelancer_theme'] = 'EXT:as_freelancer_theme/Configuration/RTE/Default.yaml';

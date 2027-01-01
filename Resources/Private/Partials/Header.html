@@ -1,6 +1,14 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <header class="site-header">
-    <a class="logo" href="{f:uri.page(pageUid: site.rootPageId)}" aria-label="{f:translate(key: 'header.homeAria', domain: 'as_freelancer_theme.messages', arguments: {0: site.settings.freelancer.name})}"><i aria-hidden="true">{site.settings.freelancer.name -> f:format.crop(maxCharacters: 1, append: '')}</i> {site.settings.freelancer.name}</a>
+    <a class="logo" href="{f:uri.page(pageUid: site.rootPageId)}" aria-label="{f:translate(key: 'header.homeAria', domain: 'as_freelancer_theme.messages', arguments: {0: site.settings.freelancer.name})}">
+        <f:if condition="{site.settings.freelancer.logoMode} == 'image' && {site.settings.freelancer.logo}">
+            <f:then><img class="logo-img" src="{site.settings.freelancer.logo}" alt="{site.settings.freelancer.name}" /></f:then>
+            <f:else>
+                <i aria-hidden="true">{site.settings.freelancer.name -> f:format.crop(maxCharacters: 1, append: '')}</i>
+                <span>{site.settings.freelancer.name}</span>
+            </f:else>
+        </f:if>
+    </a>
     <button type="button" id="burger" class="iconbtn" data-menu-toggle aria-expanded="false" aria-controls="main-nav" aria-label="{f:translate(key: 'nav.toggle', domain: 'as_freelancer_theme.messages')}">&#9776;</button>
     <nav id="main-nav" data-main-nav aria-label="{f:translate(key: 'nav.main', domain: 'as_freelancer_theme.messages')}">
         <a href="{f:uri.page(pageUid: site.rootPageId)}"<f:if condition="{data.uid} == {site.rootPageId}"> class="active" aria-current="page"</f:if>>{f:translate(key: 'nav.home', domain: 'as_freelancer_theme.messages')}</a>
@@ -8,7 +16,25 @@
             <a href="{item.link}"<f:if condition="{item.active}"> class="active" aria-current="page"</f:if>>{item.title}</a>
         </f:for>
     </nav>
-    <f:if condition="{site.settings.freelancer.available}"><span class="badge avail-badge"><span class="dot" aria-hidden="true"></span>{f:translate(key: 'header.available', domain: 'as_freelancer_theme.messages')}</span></f:if>
-    <button type="button" class="iconbtn" data-theme-toggle aria-pressed="false" aria-label="{f:translate(key: 'theme.toggleDarkMode', domain: 'as_freelancer_theme.messages')}">&#9790;</button>
+    <f:if condition="{languages -> f:count()} > 1">
+        <nav class="lang-switch" aria-label="{f:translate(key: 'nav.language', domain: 'as_freelancer_theme.messages')}">
+            <f:for each="{languages}" as="lang">
+                <f:if condition="{lang.available}">
+                    <a href="{lang.link}" hreflang="{lang.hreflang}" class="lang-link{f:if(condition: lang.active, then: ' active')}"<f:if condition="{lang.active}"> aria-current="true"</f:if>>{lang.navigationTitle}</a>
+                </f:if>
+            </f:for>
+        </nav>
+    </f:if>
+    <button type="button" id="theme" class="iconbtn" data-theme-toggle aria-pressed="false" aria-label="{f:translate(key: 'theme.toggleDarkMode', domain: 'as_freelancer_theme.messages')}">&#9790;</button>
+    <f:if condition="{site.settings.freelancer.header.ctaLabel}">
+        <f:if condition="{site.settings.freelancer.header.ctaLink}">
+            <f:then>
+                <f:link.typolink parameter="{site.settings.freelancer.header.ctaLink}" class="cta magnetic">{site.settings.freelancer.header.ctaLabel}</f:link.typolink>
+            </f:then>
+            <f:else>
+                <a class="cta magnetic" href="{f:uri.page(pageUid: site.rootPageId)}contact/">{site.settings.freelancer.header.ctaLabel}</a>
+            </f:else>
+        </f:if>
+    </f:if>
 </header>
 </html>

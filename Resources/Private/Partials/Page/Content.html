@@ -1,30 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Renders stage (colPos 2), main (colPos 0) and sidebar (colPos 1)
-content through each element's tt_content.CType TypoScript object, so core
-and theme elements mix freely. Container children are not in these lists
-(see the TypoScript where clause).</f:comment>
-<f:for each="{contentStage}" as="element">
-    <f:cObject typoscriptObjectPath="tt_content.{element.data.CType}" data="{element.data}" table="tt_content" />
-</f:for>
-<f:if condition="{contentSidebar}">
-    <f:then>
-        <div class="container with-sidebar">
-            <div class="content-main">
-                <f:for each="{contentMain}" as="element">
-                    <f:cObject typoscriptObjectPath="tt_content.{element.data.CType}" data="{element.data}" table="tt_content" />
-                </f:for>
-            </div>
-            <aside class="content-sidebar">
-                <f:for each="{contentSidebar}" as="element">
-                    <f:cObject typoscriptObjectPath="tt_content.{element.data.CType}" data="{element.data}" table="tt_content" />
-                </f:for>
-            </aside>
-        </div>
-    </f:then>
-    <f:else>
-        <f:for each="{contentMain}" as="element">
-            <f:cObject typoscriptObjectPath="tt_content.{element.data.CType}" data="{element.data}" table="tt_content" />
-        </f:for>
-    </f:else>
+<f:if condition="{contentStage}">
+    <f:for each="{contentStage}" as="element">
+        <f:cObject typoscriptObjectPath="tt_content" data="{element.data}" table="tt_content" />
+    </f:for>
+</f:if>
+<f:if condition="{contentMain}">
+    <f:for each="{contentMain}" as="element">
+        <f:cObject typoscriptObjectPath="tt_content" data="{element.data}" table="tt_content" />
+    </f:for>
 </f:if>
 </html>

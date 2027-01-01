@@ -1,63 +1,35 @@
 .. include:: /Includes.rst.txt
 
+.. _configuration:
+
 =============
 Configuration
 =============
 
-Site Settings
-=============
+All theme options are managed through the **`as/as-freelancer-theme`** Site Set
+under **Sites → Setup → Settings** (no TypoScript editing required).
 
-Name, role, tagline, email, location, availability, portrait image, social
-URLs (LinkedIn/GitHub/Instagram), SEO description/OG image, dark-mode
-default and animations on/off. Labels are provided in English and German
-(``Configuration/Sets/Freelancer/labels.xlf`` / ``de.labels.xlf``).
+Key Site Settings
+=================
 
-Content elements
-================
+* **Freelancer Profile**
+  * `freelancer.name`, `freelancer.role`, `freelancer.tagline`, `freelancer.email`
+  * `freelancer.logoMode`: `text` (monogram + name) or `image` (uses `freelancer.logo`)
+  * `freelancer.privacyPageUid`: Page UID linked from the contact form's GDPR consent checkbox (default `9`)
+* **Appearance & Motion**
+  * `freelancer.theme.accentColor`: Colour picker applied via `--accent` CSS custom property (default `#e85d04`)
+  * `freelancer.theme.fontPair`: Select from 3 self-hosted font pairs:
+    * `fraunces-inter` — Fraunces + Inter (Editorial)
+    * `playfair-jakarta` — Playfair Display + Plus Jakarta Sans (Refined)
+    * `spacegrotesk-dmsans` — Space Grotesk + DM Sans (Geometric)
+  * `freelancer.theme.darkModeDefault`: Start in dark mode by default
+  * `freelancer.theme.animations`: Toggle GSAP & Lenis motion (`prefers-reduced-motion` always disables animations)
+* **Header, Footer, Social & SEO**
+  * Custom CTA labels/links, copyright/credit text, LinkedIn/GitHub/Dribbble/Instagram URLs (used in `Person` JSON-LD `sameAs`), default meta description and OG image.
 
-Hero, Services, Projects, Stats, Testimonials, Pricing, FAQ and Call to
-action. List items are edited one per line in the FlexForm::
+Multilingual Setup
+==================
 
-   Title | Text | Extra | Category
-
-``Extra`` may contain a ``;`` separated list (service tags, pricing
-features). The fourth field is the project category (filter buttons are
-generated from it) or the word ``featured`` for a highlighted pricing
-package. Hero items are the profile-card statistics; the hero also has a
-secondary button and a marquee keyword list.
-
-Containers
-==========
-
-Section, Grid (2 columns) and Grid (3 columns) group any elements -
-including core text/textmedia/menu/form elements. Children are edited as
-inline relations inside the container element; no extra extension is
-needed. Install ``b13/container`` only if you prefer drag-and-drop nesting
-in the page module.
-
-Core elements, frames and spacing
-=================================
-
-fluid_styled_content elements (text, textmedia, header, menu_*, bullets,
-table, uploads) and the EXT:form element are styled by the theme. The
-Appearance tab works as in TYPO3 core: ``frame_class`` (default, ruler,
-indent, none, plus theme bands *card surface*, *tinted* and *dark*),
-``layout`` variants and ``space_before_class`` / ``space_after_class``
-(extra-small, small, medium, large, extra-large).
-
-Languages
-=========
-
-All UI text is translatable: ``Resources/Private/Language/locallang.xlf``
-(frontend) and ``backend.xlf`` (TCA/FlexForm/backend layouts), each with a
-German ``de.*`` file. Copy them into your site package to override wording.
-
-CSS
-===
-
-Readable sources live in ``Resources/Public/Css/`` (``variables.css`` holds
-the design tokens as CSS custom properties; then base, layout, components,
-content-elements, forms, dark, responsive). TypoScript loads the minified
-bundle ``theme.min.css``. After editing sources rebuild it::
-
-   python3 Tools/build-css.py
+The demo site ships with **English (`/`)**, **German (`/de/`)**, and
+**French (`/fr/`)**. The header language switcher renders automatically whenever
+more than one language is enabled and hides itself on single-language sites.

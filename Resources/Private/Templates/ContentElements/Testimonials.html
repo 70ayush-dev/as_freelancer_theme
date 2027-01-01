@@ -1,21 +1,21 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="ContentElement" />
 <f:section name="Main">
-<f:render partial="Content/SectionHead" arguments="{data: data}" />
-<div class="testi" data-testimonials aria-label="{f:translate(key: 'testimonials.label', domain: 'as_freelancer_theme.messages')}">
-    <f:for each="{items}" as="item" iteration="i">
-        <figure class="testi-slide" data-slide<f:if condition="!{i.isFirst}"> hidden</f:if>>
-            <blockquote>{item.title}</blockquote>
-            <figcaption><strong>{item.text}</strong><f:if condition="{item.extra}"> &middot; {item.extra}</f:if></figcaption>
-        </figure>
-    </f:for>
-    <f:if condition="{items -> f:count()} > 1">
-        <div class="tnav">
-            <button type="button" data-testi-prev aria-label="{f:translate(key: 'testimonials.previous', domain: 'as_freelancer_theme.messages')}">&#8592;</button>
-            <button type="button" data-testi-next aria-label="{f:translate(key: 'testimonials.next', domain: 'as_freelancer_theme.messages')}">&#8594;</button>
-        </div>
-    </f:if>
-</div>
-<f:if condition="{flex.settings.buttonText}"><p class="actions"><f:render partial="Content/Button" arguments="{text: flex.settings.buttonText, link: flex.settings.buttonLink, class: 'primary'}" /></p></f:if>
+    <div class="testi reveal" data-testimonials>
+        <f:if condition="{data.subheader}"><p class="eyebrow testi-eyebrow">{data.subheader}</p></f:if>
+        <f:if condition="{data.header} && {data.header_layout} != 100"><h2 class="sr-only">{data.header}</h2></f:if>
+        <f:for each="{items}" as="item" iteration="it">
+            <div class="testi-slide" data-slide<f:if condition="!{it.isFirst}"> hidden</f:if>>
+                <blockquote>&ldquo;{item.bodytext}&rdquo;</blockquote>
+                <p class="testi-author">{item.title}<f:if condition="{item.subtitle}"> &mdash; {item.subtitle}</f:if></p>
+            </div>
+        </f:for>
+        <f:if condition="{items -> f:count()} > 1">
+            <div class="tnav">
+                <button type="button" data-testi-prev aria-label="{f:translate(key: 'testimonials.prev', domain: 'as_freelancer_theme.messages')}">&larr;</button>
+                <button type="button" data-testi-next aria-label="{f:translate(key: 'testimonials.next', domain: 'as_freelancer_theme.messages')}">&rarr;</button>
+            </div>
+        </f:if>
+    </div>
 </f:section>
 </html>

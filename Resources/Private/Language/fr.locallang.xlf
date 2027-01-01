@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" target-language="fr" datatype="plaintext" original="EXT:as_freelancer_theme/Resources/Private/Language/locallang.xlf" product-name="as_freelancer_theme">
+    <header/>
+    <body>
+      <trans-unit id="skip.toContent"><source>Skip to content</source><target>Aller au contenu</target></trans-unit>
+      <trans-unit id="header.homeAria"><source>%s — Home</source><target>%s — Accueil</target></trans-unit>
+      <trans-unit id="nav.main"><source>Main navigation</source><target>Navigation principale</target></trans-unit>
+      <trans-unit id="nav.footer"><source>Footer navigation</source><target>Navigation de pied de page</target></trans-unit>
+      <trans-unit id="nav.language"><source>Language switcher</source><target>Sélecteur de langue</target></trans-unit>
+      <trans-unit id="nav.toggle"><source>Menu</source><target>Menu</target></trans-unit>
+      <trans-unit id="nav.home"><source>Home</source><target>Accueil</target></trans-unit>
+      <trans-unit id="theme.toggleDarkMode"><source>Toggle dark mode</source><target>Activer le mode sombre</target></trans-unit>
+      <trans-unit id="profile.aria"><source>Freelancer profile card</source><target>Carte de profil freelance</target></trans-unit>
+      <trans-unit id="profile.photoNote"><source>Your photo here</source><target>Votre photo ici</target></trans-unit>
+      <trans-unit id="projects.filterAll"><source>All</source><target>Tous</target></trans-unit>
+      <trans-unit id="projects.filterAria"><source>Filter projects by category</source><target>Filtrer les projets par catégorie</target></trans-unit>
+      <trans-unit id="projects.askAbout"><source>Ask about %s</source><target>Demander des infos sur %s</target></trans-unit>
+      <trans-unit id="projects.category.websites"><source>Websites</source><target>Sites web</target></trans-unit>
+      <trans-unit id="projects.category.ecommerce"><source>E-commerce</source><target>E-commerce</target></trans-unit>
+      <trans-unit id="projects.category.branding"><source>Branding</source><target>Identité de marque</target></trans-unit>
+      <trans-unit id="projects.viewCase"><source>View case study</source><target>Voir l'étude de cas</target></trans-unit>
+      <trans-unit id="projects.backToPortfolio"><source>Back to portfolio</source><target>Retour au portfolio</target></trans-unit>
+      <trans-unit id="projects.meta.client"><source>Client</source><target>Client</target></trans-unit>
+      <trans-unit id="projects.meta.year"><source>Year</source><target>Année</target></trans-unit>
+      <trans-unit id="projects.meta.services"><source>Services</source><target>Services</target></trans-unit>
+      <trans-unit id="projects.meta.website"><source>Live website</source><target>Site en ligne</target></trans-unit>
+      <trans-unit id="projects.visitLive"><source>Visit site</source><target>Visiter le site</target></trans-unit>
+      <trans-unit id="projects.moreProjects"><source>More projects</source><target>Autres projets</target></trans-unit>
+      <trans-unit id="projects.prev"><source>Previous project</source><target>Projet précédent</target></trans-unit>
+      <trans-unit id="projects.next"><source>Next project</source><target>Projet suivant</target></trans-unit>
+      <trans-unit id="testimonials.prev"><source>Previous testimonial</source><target>Témoignage précédent</target></trans-unit>
+      <trans-unit id="testimonials.next"><source>Next testimonial</source><target>Témoignage suivant</target></trans-unit>
+      <trans-unit id="blog.readMore"><source>Read article</source><target>Lire l'article</target></trans-unit>
+      <trans-unit id="blog.backToBlog"><source>Back to blog</source><target>Retour au blog</target></trans-unit>
+      <trans-unit id="blog.empty"><source>No articles published yet.</source><target>Aucun article publié pour le moment.</target></trans-unit>
+      <trans-unit id="form.gdprPrefix"><source>I agree to the processing of my inquiry according to the </source><target>J'accepte le traitement de ma demande conformément à la </target></trans-unit>
+      <trans-unit id="form.gdprLink"><source>Privacy Policy</source><target>Politique de confidentialité</target></trans-unit>
+      <trans-unit id="form.gdprSuffix"><source>.</source><target>.</target></trans-unit>
+      <trans-unit id="social.linkedin"><source>LinkedIn</source><target>LinkedIn</target></trans-unit>
+      <trans-unit id="social.github"><source>GitHub</source><target>GitHub</target></trans-unit>
+      <trans-unit id="social.dribbble"><source>Dribbble</source><target>Dribbble</target></trans-unit>
+      <trans-unit id="social.instagram"><source>Instagram</source><target>Instagram</target></trans-unit>
+    </body>
+  </file>
+</xliff>

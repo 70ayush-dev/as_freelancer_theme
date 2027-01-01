@@ -1,12 +1,21 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="ContentElement" />
 <f:section name="Main">
-<f:render partial="Content/SectionHead" arguments="{data: data}" />
-<div class="stats">
-    <f:for each="{items}" as="item">
-        <div class="stat reveal"><b><span data-count="{item.title}">{item.title}</span></b><span>{item.text}</span><f:if condition="{item.extra}"><small>{item.extra}</small></f:if></div>
-    </f:for>
-</div>
-<f:if condition="{flex.settings.buttonText}"><p class="actions"><f:render partial="Content/Button" arguments="{text: flex.settings.buttonText, link: flex.settings.buttonLink, class: 'primary'}" /></p></f:if>
+    <f:render partial="Content/SectionHead" arguments="{data: data}" />
+    <f:if condition="{items}">
+        <div class="stats stats-standalone">
+            <f:for each="{items}" as="stat">
+                <div>
+                    <b>
+                        <f:if condition="{stat.countNumber} !== null">
+                            <f:then><span class="count" data-to="{stat.countNumber}">{stat.countNumber}</span>{stat.countSuffix}</f:then>
+                            <f:else>{stat.title}</f:else>
+                        </f:if>
+                    </b>
+                    <span>{stat.subtitle}</span>
+                </div>
+            </f:for>
+        </div>
+    </f:if>
 </f:section>
 </html>

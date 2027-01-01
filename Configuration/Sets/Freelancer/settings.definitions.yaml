@@ -1,7 +1,6 @@
-# Labels/descriptions live in labels.xlf (+ de.labels.xlf) next to this file,
-# following the TYPO3 v14 site-set convention (settings.<key>).
 categories:
   freelancer: ~
+  freelancerHeaderFooter: ~
   freelancerSocial: ~
   freelancerSeo: ~
   freelancerTheme: ~
@@ -14,47 +13,130 @@ settings:
   freelancer.role:
     type: string
     category: freelancer
-    default: 'Web designer & TYPO3 developer'
+    default: 'Freelance Designer & Developer'
   freelancer.tagline:
     type: string
     category: freelancer
-    default: 'I build fast, accessible websites that win clients.'
+    default: 'Modern animated freelancer portfolio theme for TYPO3.'
   freelancer.email:
     type: string
     category: freelancer
-    default: 'hello@example.com'
+    default: ''
   freelancer.location:
     type: string
     category: freelancer
-    default: 'Berlin, Germany'
+    default: 'Remote · Working worldwide'
   freelancer.available:
     type: bool
     category: freelancer
     default: true
+  freelancer.availabilityLabel:
+    type: string
+    category: freelancer
+    default: 'Available'
   freelancer.portrait:
     type: string
     category: freelancer
     default: ''
+  freelancer.logo:
+    type: string
+    category: freelancer
+    default: ''
+  freelancer.logoMode:
+    type: string
+    category: freelancer
+    default: 'text'
+    enum:
+      text: 'Name text + monogram'
+      image: 'Custom logo image'
+  freelancer.privacyPageUid:
+    type: int
+    category: freelancer
+    default: 9
+  freelancer.profile.rating:
+    type: string
+    category: freelancer
+    default: '★ 5.0'
+  freelancer.profile.ratingLabel:
+    type: string
+    category: freelancer
+    default: '80+ reviews'
+  freelancer.profile.ctaLabel:
+    type: string
+    category: freelancer
+    default: 'Hire me →'
+  freelancer.profile.ctaLink:
+    type: string
+    category: freelancer
+    default: ''
+
+  freelancer.header.ctaLabel:
+    type: string
+    category: freelancerHeaderFooter
+    default: 'Hire me'
+  freelancer.header.ctaLink:
+    type: string
+    category: freelancerHeaderFooter
+    default: ''
+  freelancer.footer.headline:
+    type: string
+    category: freelancerHeaderFooter
+    default: 'Have an idea?'
+  freelancer.footer.ctaLabel:
+    type: string
+    category: freelancerHeaderFooter
+    default: "Let's talk →"
+  freelancer.footer.ctaLink:
+    type: string
+    category: freelancerHeaderFooter
+    default: ''
+  freelancer.footer.copyright:
+    type: string
+    category: freelancerHeaderFooter
+    default: '© 2027 Alex Carter — demo content, replace in TYPO3 backend.'
+  freelancer.footer.credit:
+    type: string
+    category: freelancerHeaderFooter
+    default: 'Freelancer Theme for TYPO3'
+
   freelancer.social.linkedin:
     type: string
     category: freelancerSocial
-    default: ''
+    default: 'https://www.linkedin.com/'
   freelancer.social.github:
     type: string
     category: freelancerSocial
-    default: ''
+    default: 'https://github.com/'
+  freelancer.social.dribbble:
+    type: string
+    category: freelancerSocial
+    default: 'https://dribbble.com/'
   freelancer.social.instagram:
     type: string
     category: freelancerSocial
-    default: ''
+    default: 'https://www.instagram.com/'
+
   freelancer.seo.description:
     type: string
     category: freelancerSeo
-    default: 'Freelancer portfolio: web design, TYPO3 development, branding and SEO.'
+    default: 'Modern animated freelancer portfolio theme for TYPO3. Home, about, services, portfolio, pricing, blog and contact pages.'
   freelancer.seo.ogImage:
     type: string
     category: freelancerSeo
     default: ''
+
+  freelancer.theme.accentColor:
+    type: color
+    category: freelancerTheme
+    default: '#e85d04'
+  freelancer.theme.fontPair:
+    type: string
+    category: freelancerTheme
+    default: 'fraunces-inter'
+    enum:
+      fraunces-inter: 'Fraunces + Inter (Editorial)'
+      playfair-jakarta: 'Playfair Display + Plus Jakarta Sans (Refined)'
+      spacegrotesk-dmsans: 'Space Grotesk + DM Sans (Geometric)'
   freelancer.theme.darkModeDefault:
     type: bool
     category: freelancerTheme

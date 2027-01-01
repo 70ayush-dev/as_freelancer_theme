@@ -1,8 +1,4 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>SEO/AEO/GEO head data. Title/meta description/sitemap/hreflang come
-from TYPO3 core + EXT:seo; this partial adds Open Graph/Twitter, theme
-preferences for theme.js and Person + ProfessionalService + BreadcrumbList
-JSON-LD from Site Settings (editor-controlled values).</f:comment>
 <f:page.meta property="og:type">website</f:page.meta>
 <f:page.meta property="og:title">{data.title} | {site.settings.freelancer.name}</f:page.meta>
 <f:page.meta property="og:description">{f:if(condition: data.description, then: data.description, else: site.settings.freelancer.seo.description)}</f:page.meta>
@@ -10,14 +6,30 @@ JSON-LD from Site Settings (editor-controlled values).</f:comment>
 <f:if condition="{site.settings.freelancer.seo.ogImage}"><f:page.meta property="og:image">{site.settings.freelancer.seo.ogImage}</f:page.meta></f:if>
 <f:if condition="{site.settings.freelancer.theme.darkModeDefault}"><f:page.meta property="asft-theme-default">dark</f:page.meta></f:if>
 <f:if condition="!{site.settings.freelancer.theme.animations}"><f:page.meta property="asft-animations">off</f:page.meta></f:if>
+
+<f:variable name="accent" value="{f:if(condition: site.settings.freelancer.theme.accentColor, then: site.settings.freelancer.theme.accentColor, else: '#e85d04')}" />
+<f:variable name="fontPair" value="{f:if(condition: site.settings.freelancer.theme.fontPair, then: site.settings.freelancer.theme.fontPair, else: 'fraunces-inter')}" />
+<f:variable name="fontDisplay" value="'Fraunces', Georgia, serif" />
+<f:variable name="fontSans" value="'Inter', system-ui, -apple-system, sans-serif" />
+<f:if condition="{fontPair} == 'playfair-jakarta'">
+    <f:variable name="fontDisplay" value="'Playfair Display', Georgia, serif" />
+    <f:variable name="fontSans" value="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" />
+</f:if>
+<f:if condition="{fontPair} == 'spacegrotesk-dmsans'">
+    <f:variable name="fontDisplay" value="'Space Grotesk', system-ui, sans-serif" />
+    <f:variable name="fontSans" value="'DM Sans', system-ui, -apple-system, sans-serif" />
+</f:if>
+<style>:root{--accent:{accent};--font-display:{fontDisplay -> f:format.raw()};--font-sans:{fontSans -> f:format.raw()};}</style>
+
 <f:variable name="sameAs" value="" />
 <f:if condition="{site.settings.freelancer.social.linkedin}"><f:variable name="sameAs" value='"{site.settings.freelancer.social.linkedin}"' /></f:if>
 <f:if condition="{site.settings.freelancer.social.github}"><f:variable name="sameAs" value='{f:if(condition: sameAs, then: "{sameAs},")}"{site.settings.freelancer.social.github}"' /></f:if>
+<f:if condition="{site.settings.freelancer.social.dribbble}"><f:variable name="sameAs" value='{f:if(condition: sameAs, then: "{sameAs},")}"{site.settings.freelancer.social.dribbble}"' /></f:if>
 <f:if condition="{site.settings.freelancer.social.instagram}"><f:variable name="sameAs" value='{f:if(condition: sameAs, then: "{sameAs},")}"{site.settings.freelancer.social.instagram}"' /></f:if>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","name":"{site.settings.freelancer.name}","jobTitle":"{site.settings.freelancer.role}","description":"{site.settings.freelancer.tagline}","email":"mailto:{site.settings.freelancer.email}","address":{"@type":"PostalAddress","addressLocality":"{site.settings.freelancer.location}"},"sameAs":[{sameAs -> f:format.raw()}]},
-{"@type":"ProfessionalService","name":"{site.settings.freelancer.name}","description":"{site.settings.freelancer.seo.description}","areaServed":"Worldwide","provider":{"@type":"Person","name":"{site.settings.freelancer.name}"}},
+{"@type":"Person","name":"{site.settings.freelancer.name}","jobTitle":"{site.settings.freelancer.role}","description":"{site.settings.freelancer.tagline}","url":"{f:uri.page(pageUid: site.rootPageId, absolute: 1)}"<f:if condition="{site.settings.freelancer.email}">,"email":"mailto:{site.settings.freelancer.email}"</f:if>,"address":{"@type":"PostalAddress","addressLocality":"{site.settings.freelancer.location}"},"sameAs":[{sameAs -> f:format.raw()}]},
+{"@type":"WebSite","name":"{site.settings.freelancer.name}","url":"{f:uri.page(pageUid: site.rootPageId, absolute: 1)}","description":"{site.settings.freelancer.seo.description}"},
 {"@type":"BreadcrumbList","itemListElement":[<f:for each="{breadcrumb}" as="crumb" iteration="i">{"@type":"ListItem","position":{i.cycle},"name":"{crumb.title}","item":"{crumb.link}"}<f:if condition="!{i.isLast}">,</f:if></f:for>]}
 ]}
 </script>

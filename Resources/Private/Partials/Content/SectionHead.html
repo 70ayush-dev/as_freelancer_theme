@@ -1,7 +1,10 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Section heading for theme elements. Argument: data (tt_content row).
-Subheader = eyebrow, header = h2, bodytext = intro.</f:comment>
-<f:if condition="{data.subheader}"><p class="eyebrow">{data.subheader}</p></f:if>
-<f:if condition="{data.header}"><h2 id="c{data.uid}-h" class="reveal">{data.header}</h2></f:if>
-<f:if condition="{data.bodytext}"><div class="sub rte"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
+<f:if condition="{data.subheader}"><p class="eyebrow reveal">{data.subheader}</p></f:if>
+<f:if condition="{data.header} && {data.header_layout} != 100">
+    <f:if condition="{data.header_layout} == 1">
+        <f:then><h1 id="c{data.uid}-h" class="page-h1 reveal">{data.header -> f:format.nl2br()}</h1></f:then>
+        <f:else><h2 id="c{data.uid}-h" class="reveal">{data.header -> f:format.nl2br()}</h2></f:else>
+    </f:if>
+</f:if>
+<f:if condition="{data.bodytext}"><div class="sub rte">{data.bodytext -> f:format.html()}</div></f:if>
 </html>

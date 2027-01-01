@@ -1,39 +1,83 @@
 .. include:: /Includes.rst.txt
 
+.. _installation:
+
 ============
 Installation
 ============
 
-Composer: ``composer require as/as-freelancer-theme``.
-Classic: install from TER and activate in the Extension Manager.
-Requires TYPO3 v14 and PHP 8.2+; ``fluid_styled_content`` is a dependency,
-EXT:seo, EXT:form and EXT:impexp are recommended.
-
-Demo content (automatic)
-========================
-
-On first activation TYPO3 imports ``Initialisation/data.xml`` (impexp):
-a demo page tree (Home, About, Services, Portfolio, Pricing, Blog, Contact)
-with filled content elements, plus a site configuration with the
-``as/as-freelancer-theme`` set assigned. Replace the placeholder identity
-(Alex Carter) in **Site Settings** and the dummy copy in the page tree.
-If you already run a site, check the Sites module afterwards and keep only
-the site configuration you need.
-
-Demo content (CLI, repeatable)
-==============================
-
-The import runs only once. To seed later, or into an existing tree::
-
-   vendor/bin/typo3 as-freelancer:seed-demo
-   vendor/bin/typo3 as-freelancer:seed-demo --parent-page=42 --force
-
-Then point a site configuration at the new Home page, add the set
-``as/as-freelancer-theme`` as dependency and clear caches.
-
-Manual setup
+Requirements
 ============
 
-Create a root page, add a site configuration, add the set
-**AS Freelancer Theme** as dependency, pick a Freelancer backend layout per
-page and adjust Site Settings.
+* TYPO3 CMS **14.0 – 14.99**
+* PHP **8.2 – 8.4**
+* `EXT:fluid_styled_content` (core)
+* `EXT:news` (`georgringer/news` **^14.0**) — required dependency for the Blog
+* Recommended core extensions: `EXT:form`, `EXT:seo`, `EXT:impexp`
+
+Composer installation (recommended)
+===================================
+
+.. code-block:: bash
+
+   composer require as/as-freelancer-theme:^1.0
+   vendor/bin/typo3 extension:setup
+
+Composer installs `georgringer/news` automatically. On first activation with
+`EXT:impexp` enabled, TYPO3 imports the full EN/DE/FR demo site, 6 portfolio
+case studies, 3 news articles, and site configuration from
+`Initialisation/data.xml`.
+
+Classic mode (TER / ZIP upload)
+===============================
+
+.. important::
+   In classic (non-Composer) installations, install and activate **`news`**
+   (`georgringer/news` ^14.0) first before activating `as_freelancer_theme`.
+
+1. Open **Admin Tools → Extensions** and confirm Sudo Mode if prompted.
+2. Click **Upload Extension**, select `as_freelancer_theme_1.0.0.zip`, and upload.
+
+.. figure:: /Images/01-extension-manager-upload.png
+   :alt: Uploading as_freelancer_theme_1.0.0.zip in the TYPO3 v14 Extension Manager
+
+   Step 1: Uploading the TER ZIP archive in Extension Manager.
+
+3. Locate `as_freelancer_theme` under **Local** extensions and click **Activate**.
+
+.. figure:: /Images/02-extension-activated.png
+   :alt: AS Freelancer Theme activated in Extension Manager
+
+   Step 2: Extension activated alongside EXT:news.
+
+4. Open **Sites → Setup** to verify the imported `as-freelancer` site
+   configuration with the `as/as-freelancer-theme` site set and EN/DE/FR
+   languages.
+
+.. figure:: /Images/03-site-configuration.png
+   :alt: Site configuration showing as/as-freelancer-theme site set
+
+   Step 3: Site configuration with the AS Freelancer Theme site set.
+
+5. Open **Content → Layout** to inspect the imported page tree and custom
+   backend previews.
+
+.. figure:: /Images/04-page-tree-and-previews.png
+   :alt: Imported page tree and backend content previews
+
+   Step 4: Imported page tree, SysFolders, and backend preview cards.
+
+6. Click any content element (for example the Hero stage) to edit copy, badges,
+   or inline items directly.
+
+.. figure:: /Images/05-backend-edit-hero.png
+   :alt: Editing the Hero element in the TYPO3 backend
+
+   Step 5: Editing the Hero availability badge in the backend.
+
+7. Open the frontend to see your live multilingual portfolio site.
+
+.. figure:: /Images/06-frontend-live.png
+   :alt: Live AS Freelancer Theme frontend
+
+   Step 6: Live frontend with updated Hero badge, language switcher, and cookie-free assets.

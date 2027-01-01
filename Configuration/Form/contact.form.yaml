@@ -1,0 +1,74 @@
+renderingOptions:
+  submitButtonLabel: 'Send message →'
+type: Form
+identifier: asft-contact
+label: 'Freelancer Contact Form'
+prototypeName: standard
+finishers:
+  - identifier: SiteEmail
+    options:
+      subject: 'New project inquiry from {name}'
+      senderAddress: '{email}'
+      senderName: '{name}'
+      replyToAddress: '{email}'
+  - identifier: Confirmation
+    options:
+      message: 'Message sent ✓ — Thanks for reaching out. I will reply within one business day.'
+renderables:
+  - renderingOptions:
+      previousButtonLabel: 'Previous'
+      nextButtonLabel: 'Next'
+    type: Page
+    identifier: page-1
+    label: ''
+    renderables:
+      - type: Honeypot
+        identifier: website-hp
+        label: ''
+      - type: Text
+        identifier: name
+        label: 'Your name'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            placeholder: 'Jordan Patel'
+        validators:
+          - identifier: NotEmpty
+      - type: Email
+        identifier: email
+        label: 'Email'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            placeholder: 'you@company.com'
+        validators:
+          - identifier: NotEmpty
+          - identifier: EmailAddress
+      - type: SingleSelect
+        identifier: budget
+        label: 'Budget range'
+        properties:
+          options:
+            'Under €3,000': 'Under €3,000'
+            '€3,000 – €6,000': '€3,000 – €6,000'
+            '€6,000 – €12,000': '€6,000 – €12,000'
+            '€12,000+': '€12,000+'
+      - type: Textarea
+        identifier: message
+        label: 'Project details'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            rows: 5
+            placeholder: 'Tell me about your timeline, goals and what we are building.'
+        validators:
+          - identifier: NotEmpty
+      - type: Checkbox
+        identifier: gdpr-consent
+        label: 'gdpr'
+        properties:
+          isGdprConsent: true
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          - identifier: NotEmpty

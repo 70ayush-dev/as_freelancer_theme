@@ -1,0 +1,18 @@
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          finishersDefinition:
+            SiteEmail:
+              implementationClassName: AS\AsFreelancerTheme\Form\Finishers\SiteEmailFinisher
+          formElementsDefinition:
+            Form:
+              renderingOptions:
+                partialRootPaths:
+                  140: 'EXT:as_freelancer_theme/Resources/Private/Form/Frontend/Partials/'
+      persistenceManager:
+        allowedExtensionPaths:
+          140: 'EXT:as_freelancer_theme/Configuration/Form/'
+        allowSaveToExtensionPaths: false
+        allowDeleteFromExtensionPaths: false

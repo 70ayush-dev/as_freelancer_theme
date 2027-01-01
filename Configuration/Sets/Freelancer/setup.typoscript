@@ -1,82 +1,69 @@
 # AS Freelancer Theme — TypoScript setup (site set)
-# Requires the typo3/fluid-styled-content set (declared as dependency in
-# config.yaml): core CTypes (text, textmedia, header, menu_*, …) render via
-# lib.contentElement from fluid_styled_content; this set only overrides the
-# layout (frame + space classes), adds its own CTypes and the theme CSS/JS.
-# EXT:form (form_formframework) and EXT:seo are optional dependencies.
 
 config {
     doctype = html5
     metaCharset = utf-8
-    absRefPrefix = auto
-    spamProtectEmailAddresses = 2
-    spamProtectEmailAddresses_atSubst = (at)
-    # Fluid templates translate via f:translate domain as_freelancer_theme.messages
-    # (TYPO3 maps locallang.xlf to the "messages" domain - verified 14.3)
+    sendCacheHeaders = 1
+    no_cache = 0
+    compressCss = 1
+    compressJs = 1
+    concatenateCss = 0
+    concatenateJs = 0
+    disablePrefixComment = 1
+    removeDefaultJS = external
 }
 
 page = PAGE
 page {
+    typeNum = 0
     meta {
         viewport = width=device-width, initial-scale=1
         description.field = description
-        description.ifEmpty = {$settings.freelancer.seo.description}
-        robots = index,follow
-        theme-color = #16131f
+        description.ifEmpty = {$freelancer.seo.description}
     }
-
-    # Minified bundle built from Resources/Public/Css/*.css sources.
-    # Rebuild after editing sources: python3 Tools/build-css.py
     includeCSS {
-        theme = EXT:as_freelancer_theme/Resources/Public/Css/theme.min.css
-        theme.media = all
-    }
-    # Local libraries only — no CDN.
-    includeJSFooterlibs {
-        gsap = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/gsap.min.js
-        scrolltrigger = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/ScrollTrigger.min.js
-        lenis = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/lenis.min.js
+        asftTheme = EXT:as_freelancer_theme/Resources/Public/Css/theme.min.css
     }
     includeJSFooter {
-        theme = EXT:as_freelancer_theme/Resources/Public/JavaScript/theme.js
-        theme.defer = 1
+        asftGsap = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/gsap.min.js
+        asftGsap.disableCompression = 1
+        asftScrollTrigger = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/ScrollTrigger.min.js
+        asftScrollTrigger.disableCompression = 1
+        asftLenis = EXT:as_freelancer_theme/Resources/Public/JavaScript/Vendor/lenis.min.js
+        asftLenis.disableCompression = 1
+        asftTheme = EXT:as_freelancer_theme/Resources/Public/JavaScript/theme.js
     }
-
     10 = FLUIDTEMPLATE
     10 {
-        templateRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Templates/Page/
-        partialRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Partials/
         layoutRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Layouts/
+        partialRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Partials/
+        templateRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Templates/Page/
+        templateName = TEXT
         templateName.stdWrap.cObject = CASE
         templateName.stdWrap.cObject {
-            key.data = levelfield:-1,backend_layout_next_level,slide
-            key.override.field = backend_layout
+            key.data = pagelayout
+            pagets__FreelancerHome = TEXT
+            pagets__FreelancerHome.value = Home
             default = TEXT
             default.value = Default
-            pagets__freelancer_home = TEXT
-            pagets__freelancer_home.value = Home
-            pagets__freelancer_about = TEXT
-            pagets__freelancer_about.value = About
-            pagets__freelancer_services = TEXT
-            pagets__freelancer_services.value = Services
-            pagets__freelancer_portfolio = TEXT
-            pagets__freelancer_portfolio.value = Portfolio
-            pagets__freelancer_pricing = TEXT
-            pagets__freelancer_pricing.value = Pricing
-            pagets__freelancer_blog = TEXT
-            pagets__freelancer_blog.value = Blog
-            pagets__freelancer_contact = TEXT
-            pagets__freelancer_contact.value = Contact
-            pagets__freelancer_default = TEXT
-            pagets__freelancer_default.value = Default
         }
         dataProcessing {
-            10 = TYPO3\CMS\Frontend\DataProcessing\SiteProcessor
-            20 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
-            20 {
+            5 = TYPO3\CMS\Frontend\DataProcessing\SiteProcessor
+            5.as = site
+            10 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            10 {
                 levels = 1
+                expandAll = 0
                 includeSpacer = 0
                 as = mainMenu
+            }
+            20 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            20 {
+                special = directory
+                special.value.data = site:rootPageId
+                includeNotInMenu = 1
+                includeSpacer = 0
+                as = footerMenu
             }
             30 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
             30 {
@@ -84,7 +71,11 @@ page {
                 special.range = 0|-1
                 as = breadcrumb
             }
-            # Hero area (Home backend layout, colPos 2)
+            35 = TYPO3\CMS\Frontend\DataProcessing\LanguageMenuProcessor
+            35 {
+                languages = auto
+                as = languages
+            }
             40 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
             40 {
                 table = tt_content
@@ -93,8 +84,6 @@ page {
                 orderBy = sorting
                 as = contentStage
             }
-            # Main content (colPos 0). Container children are excluded here;
-            # they render inside their container element only.
             50 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
             50 {
                 table = tt_content
@@ -103,23 +92,10 @@ page {
                 orderBy = sorting
                 as = contentMain
             }
-            # Sidebar (Default backend layout, colPos 1)
-            60 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
-            60 {
-                table = tt_content
-                pidInList.field = uid
-                where = colPos = 1 AND tx_asft_container_parent = 0
-                orderBy = sorting
-                as = contentSidebar
-            }
         }
     }
 }
 
-# ------------------------------------------------------------ content elements
-# Override fluid_styled_content's layout with the theme frame layout
-# (frame_class + space_before_class/space_after_class + container).
-# Core templates/partials stay untouched and are styled by theme CSS.
 lib.contentElement {
     layoutRootPaths.20 = EXT:as_freelancer_theme/Resources/Private/Layouts/
     partialRootPaths.20 = EXT:as_freelancer_theme/Resources/Private/Partials/
@@ -129,6 +105,11 @@ lib.contentElement {
         1500 {
             fieldName = pi_flexform
             as = flex
+        }
+        1505 = TYPO3\CMS\Frontend\DataProcessing\FilesProcessor
+        1505 {
+            references.fieldName = image
+            as = images
         }
         1510 = AS\AsFreelancerTheme\DataProcessing\ItemsProcessor
         1520 = AS\AsFreelancerTheme\DataProcessing\ContainerProcessor
@@ -152,6 +133,8 @@ tt_content {
     asft_pricing.templateName = Pricing
     asft_faq =< lib.contentElement
     asft_faq.templateName = Faq
+    asft_blog =< lib.contentElement
+    asft_blog.templateName = Blog
     asft_cta =< lib.contentElement
     asft_cta.templateName = Cta
     asft_section =< lib.contentElement
@@ -162,8 +145,39 @@ tt_content {
     asft_grid3.templateName = ContainerGrid3
 }
 
-# llms.txt for AI search engines (GEO): /?type=2026, or map a route
-# enhancer to /llms.txt in the site configuration.
+# Extbase Portfolio plugin view paths
+plugin.tx_asfreelancertheme_projectlist {
+    view {
+        templateRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Templates/
+        partialRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Partials/
+        layoutRootPaths.10 = EXT:as_freelancer_theme/Resources/Private/Layouts/
+    }
+}
+
+# EXT:news styled templates matching AS Freelancer Theme
+plugin.tx_news {
+    view {
+        templateRootPaths.200 = EXT:as_freelancer_theme/Resources/Private/Extensions/News/Templates/
+        partialRootPaths.200 = EXT:as_freelancer_theme/Resources/Private/Extensions/News/Partials/
+        layoutRootPaths.200 = EXT:as_freelancer_theme/Resources/Private/Extensions/News/Layouts/
+    }
+    settings {
+        list {
+            paginate.itemsPerPage = 9
+            media.image.maxWidth = 800
+            media.image.maxHeight = 520
+        }
+        detail {
+            media.image.maxWidth = 1200
+            showSocialShareButtons = 0
+        }
+    }
+}
+
+# Register EXT:form YAML configuration when EXT:form is installed
+plugin.tx_form.settings.yamlConfigurations.140 = EXT:as_freelancer_theme/Configuration/Form/setup.yaml
+module.tx_form.settings.yamlConfigurations.140 = EXT:as_freelancer_theme/Configuration/Form/setup.yaml
+
 llms = PAGE
 llms {
     typeNum = 2026
@@ -175,8 +189,6 @@ llms {
     }
     10 = FLUIDTEMPLATE
     10 {
-        # file= (not template=, which is a cObject source) + format=txt,
-        # otherwise Fluid resolves Default.html and errors (verified 14.3).
         file = EXT:as_freelancer_theme/Resources/Private/Templates/Llms.txt
         format = txt
         dataProcessing.10 = TYPO3\CMS\Frontend\DataProcessing\SiteProcessor

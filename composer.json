@@ -1,11 +1,12 @@
 {
   "name": "as/as-freelancer-theme",
   "type": "typo3-cms-extension",
-  "description": "Modern accessible freelancer portfolio theme for TYPO3 v14: site set with demo content import, container + content elements, dark mode, local GSAP animation, SEO/AEO/GEO schema, WCAG 2.2 AA, EN/DE labels.",
+  "description": "Modern animated freelancer portfolio theme for TYPO3 v14: Camino-style site set, classic TCA content elements, tx_asft_project portfolio records, EXT:news blog integration, EN/DE/FR localization, self-hosted fonts and GSAP/Lenis, dark mode, GDPR EXT:form contact form, Schema.org JSON-LD, backend previews and one-click demo import.",
   "license": "GPL-2.0-or-later",
   "authors": [
     {
       "name": "Ayush Singh",
+      "email": "70ayush@gmail.com",
       "homepage": "https://ayush404.in/"
     }
   ],
@@ -14,13 +15,13 @@
     "typo3/cms-core": "^14.0",
     "typo3/cms-fluid": "^14.0",
     "typo3/cms-frontend": "^14.0",
-    "typo3/cms-fluid-styled-content": "^14.0"
+    "typo3/cms-fluid-styled-content": "^14.0",
+    "georgringer/news": "^14.0"
   },
   "suggest": {
     "typo3/cms-seo": "Sitemap, hreflang and meta handling",
-    "typo3/cms-form": "Contact form element (styled by the theme)",
-    "typo3/cms-impexp": "Automatic demo-content import from Initialisation/data.xml on first activation",
-    "b13/container": "Optional: richer backend drag-and-drop for container elements (not required - theme containers work with plain core)"
+    "typo3/cms-form": "GDPR contact form element (styled and configured by the theme)",
+    "typo3/cms-impexp": "Automatic demo-content import from Initialisation/data.xml on first activation"
   },
   "autoload": {
     "psr-4": {
@@ -34,7 +35,6 @@
   },
   "scripts": {
     "build-css": "python3 Tools/build-css.py",
-    "generate-data-xml": "python3 Tools/generate-data-xml.py",
     "validate": "python3 Tools/validate.py"
   }
 }

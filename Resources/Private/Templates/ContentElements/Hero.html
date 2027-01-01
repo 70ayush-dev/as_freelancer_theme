@@ -1,54 +1,128 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="ContentElement" />
 <f:section name="Main">
-
-<div class="hero">
-    <div class="hero-copy">
-        <f:if condition="{site.settings.freelancer.available}"><p class="badge"><span class="dot" aria-hidden="true"></span>{f:translate(key: 'header.available', domain: 'as_freelancer_theme.messages')}</p></f:if>
-        <f:if condition="{data.subheader}"><p class="eyebrow">{data.subheader}</p></f:if>
-        <f:if condition="{data.header}"><h1 id="c{data.uid}-h" class="reveal">{data.header}</h1></f:if>
-        <f:if condition="{data.bodytext}"><div class="lead rte"><f:format.html>{data.bodytext}</f:format.html></div></f:if>
-        <div class="actions">
-            <f:render partial="Content/Button" arguments="{text: flex.settings.buttonText, link: flex.settings.buttonLink, class: 'primary'}" />
-            <f:render partial="Content/Button" arguments="{text: flex.settings.secondaryButtonText, link: flex.settings.secondaryButtonLink, class: 'ghost'}" />
-        </div>
-    </div>
-    <div class="profile-card reveal">
-        <div class="profile-photo">
-            <f:if condition="{site.settings.freelancer.portrait}">
-                <f:then><img src="{site.settings.freelancer.portrait}" alt="{f:translate(key: 'hero.profilePhotoAlt', domain: 'as_freelancer_theme.messages', arguments: {0: site.settings.freelancer.name})}" width="600" height="450" /></f:then>
-                <f:else><span class="avatar" aria-hidden="true">{site.settings.freelancer.name -> f:format.crop(maxCharacters: 1, append: '')}</span></f:else>
+    <div class="wrap hero">
+        <div class="hero-copy">
+            <f:if condition="{data.tx_asft_badge}">
+                <span class="badge"><span class="dot" aria-hidden="true"></span>{data.tx_asft_badge}</span>
             </f:if>
-        </div>
-        <div class="profile-body">
-            <div class="profile-top">
-                <div>
-                    <p class="profile-name">{site.settings.freelancer.name}</p>
-                    <p class="profile-role">{site.settings.freelancer.role}</p>
-                    <p class="profile-loc">{site.settings.freelancer.location}</p>
+            <h1>
+                <f:if condition="{data.header}"><span class="split">{data.header}</span> </f:if>
+                <f:if condition="{rotatingWords}">
+                    <span class="grad rot" id="rot" data-words="{rotatingWordsJson}">{rotatingWords.0}</span>
+                </f:if>
+                <f:if condition="{data.tx_asft_header_line2}"><br /><span class="split">{data.tx_asft_header_line2}</span></f:if>
+            </h1>
+            <f:if condition="{data.bodytext}">
+                <div class="lead rte">{data.bodytext -> f:format.html()}</div>
+            </f:if>
+            <f:if condition="{data.tx_asft_link_label} || {data.tx_asft_link2_label}">
+                <div class="actions">
+                    <f:if condition="{data.tx_asft_link_label}">
+                        <f:link.typolink parameter="{data.tx_asft_link}" class="btn primary magnetic">{data.tx_asft_link_label}</f:link.typolink>
+                    </f:if>
+                    <f:if condition="{data.tx_asft_link2_label}">
+                        <f:link.typolink parameter="{data.tx_asft_link2}" class="btn ghost magnetic">{data.tx_asft_link2_label}</f:link.typolink>
+                    </f:if>
                 </div>
-                <f:if condition="{site.settings.freelancer.available}"><span class="avail"><span class="dot" aria-hidden="true"></span>{f:translate(key: 'hero.available', domain: 'as_freelancer_theme.messages')}</span></f:if>
-            </div>
+            </f:if>
             <f:if condition="{items}">
-                <div class="profile-stats">
-                    <f:for each="{items}" as="item"><div><b>{item.title}</b><span>{item.text}</span></div></f:for>
+                <div class="stats">
+                    <f:for each="{items}" as="stat">
+                        <div>
+                            <b>
+                                <f:if condition="{stat.countNumber} !== null">
+                                    <f:then><span class="count" data-to="{stat.countNumber}">{stat.countNumber}</span>{stat.countSuffix}</f:then>
+                                    <f:else>{stat.title}</f:else>
+                                </f:if>
+                            </b>
+                            <span>{stat.subtitle}</span>
+                        </div>
+                    </f:for>
                 </div>
             </f:if>
-            <div class="profile-foot">
-                <ul class="socials">
-                    <f:if condition="{site.settings.freelancer.social.linkedin}"><li><a href="{site.settings.freelancer.social.linkedin}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.linkedin', domain: 'as_freelancer_theme.messages')}">in</a></li></f:if>
-                <f:if condition="{site.settings.freelancer.social.github}"><li><a href="{site.settings.freelancer.social.github}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.github', domain: 'as_freelancer_theme.messages')}">gh</a></li></f:if>
-                <f:if condition="{site.settings.freelancer.social.instagram}"><li><a href="{site.settings.freelancer.social.instagram}" rel="me noopener" target="_blank" aria-label="{f:translate(key: 'social.instagram', domain: 'as_freelancer_theme.messages')}">ig</a></li></f:if>
-                
-                </ul>
-                <a class="profile-cta" href="mailto:{site.settings.freelancer.email}">{site.settings.freelancer.email}</a>
+        </div>
+
+        <aside class="profile-card" aria-label="{f:translate(key: 'profile.aria', domain: 'as_freelancer_theme.messages')}">
+            <div class="profile-photo">
+                <f:if condition="{images.0}">
+                    <f:then>
+                        <f:image image="{images.0}" alt="{site.settings.freelancer.name}" loading="eager" maxWidth="800" />
+                    </f:then>
+                    <f:else>
+                        <f:if condition="{site.settings.freelancer.portrait}">
+                            <f:then>
+                                <img src="{site.settings.freelancer.portrait}" alt="{site.settings.freelancer.name}" loading="eager" />
+                            </f:then>
+                            <f:else>
+                                <div class="avatar" aria-hidden="true">{site.settings.freelancer.name -> f:format.crop(maxCharacters: 2, append: '')}</div>
+                                <span class="photo-note">{f:translate(key: 'profile.photoNote', domain: 'as_freelancer_theme.messages')}</span>
+                            </f:else>
+                        </f:if>
+                    </f:else>
+                </f:if>
+            </div>
+            <div class="profile-body">
+                <div class="profile-top">
+                    <div>
+                        <p class="profile-name">{site.settings.freelancer.name}</p>
+                        <p class="profile-role">{site.settings.freelancer.role}</p>
+                        <f:if condition="{site.settings.freelancer.location}">
+                            <p class="profile-loc">{site.settings.freelancer.location}</p>
+                        </f:if>
+                    </div>
+                    <f:if condition="{site.settings.freelancer.available}">
+                        <span class="avail"><span class="dot" aria-hidden="true"></span>{site.settings.freelancer.availabilityLabel}</span>
+                    </f:if>
+                </div>
+                <div class="profile-stats">
+                    <f:for each="{items}" as="stat" iteration="it">
+                        <f:if condition="{it.cycle} <= 2">
+                            <div><b>{stat.title}</b><span>{stat.subtitle}</span></div>
+                        </f:if>
+                    </f:for>
+                    <f:if condition="{site.settings.freelancer.profile.rating}">
+                        <div><b>{site.settings.freelancer.profile.rating}</b><span>{site.settings.freelancer.profile.ratingLabel}</span></div>
+                    </f:if>
+                </div>
+                <div class="profile-foot">
+                    <div class="socials">
+                        <f:if condition="{site.settings.freelancer.social.linkedin}">
+                            <a href="{site.settings.freelancer.social.linkedin}" target="_blank" rel="noopener" aria-label="{f:translate(key: 'social.linkedin', domain: 'as_freelancer_theme.messages')}">in</a>
+                        </f:if>
+                        <f:if condition="{site.settings.freelancer.social.github}">
+                            <a href="{site.settings.freelancer.social.github}" target="_blank" rel="noopener" aria-label="{f:translate(key: 'social.github', domain: 'as_freelancer_theme.messages')}">GH</a>
+                        </f:if>
+                        <f:if condition="{site.settings.freelancer.social.dribbble}">
+                            <a href="{site.settings.freelancer.social.dribbble}" target="_blank" rel="noopener" aria-label="{f:translate(key: 'social.dribbble', domain: 'as_freelancer_theme.messages')}">Dr</a>
+                        </f:if>
+                        <f:if condition="{site.settings.freelancer.social.instagram}">
+                            <a href="{site.settings.freelancer.social.instagram}" target="_blank" rel="noopener" aria-label="{f:translate(key: 'social.instagram', domain: 'as_freelancer_theme.messages')}">IG</a>
+                        </f:if>
+                    </div>
+                    <f:if condition="{site.settings.freelancer.profile.ctaLabel}">
+                        <f:if condition="{site.settings.freelancer.profile.ctaLink}">
+                            <f:then>
+                                <f:link.typolink parameter="{site.settings.freelancer.profile.ctaLink}" class="profile-cta magnetic">{site.settings.freelancer.profile.ctaLabel}</f:link.typolink>
+                            </f:then>
+                            <f:else>
+                                <a class="profile-cta magnetic" href="{f:uri.page(pageUid: site.rootPageId)}contact/">{site.settings.freelancer.profile.ctaLabel}</a>
+                            </f:else>
+                        </f:if>
+                    </f:if>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <f:if condition="{marquee}">
+        <div class="marquee" aria-hidden="true">
+            <div class="mtrack">
+                <f:for each="{0: 1, 1: 2, 2: 3, 3: 4}" as="repeat">
+                    <f:for each="{marquee}" as="word"><span>{word} &#10022;</span></f:for>
+                </f:for>
             </div>
         </div>
-    </div>
-</div>
-<f:if condition="{marqueeItems}">
-    <div class="marquee" aria-hidden="true"><div class="mtrack"><f:for each="{marqueeItems}" as="word"><span>{word}</span></f:for><f:for each="{marqueeItems}" as="word"><span>{word}</span></f:for></div></div>
-</f:if>
-
+    </f:if>
 </f:section>
 </html>

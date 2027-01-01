@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="ContentElement" />
+<f:section name="Main">
+    <f:render partial="Content/SectionHead" arguments="{data: data}" />
+    <f:if condition="{items}">
+        <div class="grid">
+            <f:for each="{items}" as="post">
+                <article class="card blogcard reveal spot">
+                    <f:if condition="{post.image}">
+                        <f:image image="{post.image}" alt="{post.title}" loading="lazy" maxWidth="800" />
+                    </f:if>
+                    <f:if condition="{post.subtitle}">
+                        <p class="eyebrow blog-cat">{post.subtitle}</p>
+                    </f:if>
+                    <h3>{post.title}</h3>
+                    <f:if condition="{post.bodytext}"><p>{post.bodytext}</p></f:if>
+                    <f:if condition="{post.link} || {post.linkLabel}">
+                        <p class="blog-more">
+                            <f:if condition="{post.link}">
+                                <f:then>
+                                    <f:link.typolink parameter="{post.link}">{f:if(condition: post.linkLabel, then: post.linkLabel, else: '{f:translate(key: 'blog.readMore', domain: 'as_freelancer_theme.messages')}')}</f:link.typolink>
+                                </f:then>
+                                <f:else>
+                                    <span>{post.linkLabel}</span>
+                                </f:else>
+                            </f:if>
+                        </p>
+                    </f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+</f:section>
+</html>

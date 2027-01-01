@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="asft-preview">
+    <div class="asft-preview-head">
+        <span class="asft-badge">Portfolio Records (tx_asft_project)</span>
+        <f:if condition="{tx_asft_category}"><span class="asft-meta">Category: {tx_asft_category}</span></f:if>
+        <f:if condition="{tx_asft_item_limit}"><span class="asft-meta">Limit: {tx_asft_item_limit}</span></f:if>
+        <f:if condition="{pages}"><span class="asft-meta">Folder UID: {pages}</span></f:if>
+    </div>
+    <f:if condition="{header}"><strong>{header}</strong></f:if>
+    <f:if condition="{subheader}"><div class="asft-sub">{subheader}</div></f:if>
+</div>
+</html>

@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<formvh:renderRenderable renderable="{element}">
+    <f:render partial="Field/Field" arguments="{element: element, doNotShowLabel: 1}" contentAs="elementContent">
+        <div class="form-check asft-gdpr-check">
+            <label class="form-check-label" for="{element.uniqueIdentifier}">
+                <f:form.checkbox
+                    property="{element.identifier}"
+                    id="{element.uniqueIdentifier}"
+                    class="{element.properties.elementClassAttribute}"
+                    value="{element.properties.value}"
+                    errorClass="{element.properties.elementErrorClassAttribute}"
+                    additionalAttributes="{formvh:translateElementProperty(element: element, property: 'fluidAdditionalAttributes')}"
+                />
+                <span>
+                    <f:if condition="{element.properties.isGdprConsent}">
+                        <f:then>
+                            {f:translate(key: 'form.gdprPrefix', domain: 'as_freelancer_theme.messages')}
+                            <f:link.page pageUid="{f:if(condition: site.settings.freelancer.privacyPageUid, then: site.settings.freelancer.privacyPageUid, else: 9)}" target="_blank">{f:translate(key: 'form.gdprLink', domain: 'as_freelancer_theme.messages')}</f:link.page>{f:translate(key: 'form.gdprSuffix', domain: 'as_freelancer_theme.messages')}
+                        </f:then>
+                        <f:else>
+                            {formvh:translateElementProperty(element: element, property: 'label')}
+                        </f:else>
+                    </f:if>
+                    <f:if condition="{element.required}"><span class="required" aria-hidden="true"> *</span></f:if>
+                </span>
+            </label>
+        </div>
+    </f:render>
+</formvh:renderRenderable>
+</html>

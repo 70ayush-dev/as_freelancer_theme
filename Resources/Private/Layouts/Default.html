@@ -1,40 +1,17 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>
-  Frame layout for core fluid_styled_content elements (text, textmedia,
-  header, menu_*, ...), which use layout "Default". Theme elements use
-  layout "ContentElement" and render their own SectionHead, so the two
-  layouts are intentionally NOT identical: this one must keep
-  fluid_styled_content's Header/Footer/DropIn partial fallbacks or core
-  element headers/subheaders silently disappear (verified TYPO3 14.3).
-  Outputs TYPO3 core classes: frame-{frame_class}, frame-type-{CType},
-  frame-layout-{layout}, frame-space-before-*/frame-space-after-*
-  (extra-small|small|medium|large|extra-large), styled in
-  Resources/Public/Css/content-elements.css.
-</f:comment>
-<f:if condition="{data.frame_class} != 'none'">
-    <f:then>
-        <div id="c{data.uid}" class="frame frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}">
-            <f:if condition="{data._LOCALIZED_UID}"><a id="c{data._LOCALIZED_UID}"></a></f:if>
-            <div class="container">
-                <f:render section="Before" optional="true"><f:render partial="DropIn/Before/All" arguments="{_all}" /></f:render>
-                <f:render section="Header" optional="true"><f:render partial="Header/All" arguments="{_all}" /></f:render>
-                <f:render section="Main" optional="true" />
-                <f:render section="Footer" optional="true"><f:render partial="Footer/All" arguments="{_all}" /></f:render>
-                <f:render section="After" optional="true"><f:render partial="DropIn/After/All" arguments="{_all}" /></f:render>
-            </div>
-        </div>
-    </f:then>
-    <f:else>
-        <a id="c{data.uid}"></a>
-        <f:if condition="{data.space_before_class}"><div class="frame-space-before-{data.space_before_class}"></div></f:if>
-        <div class="container">
-            <f:render section="Before" optional="true"><f:render partial="DropIn/Before/All" arguments="{_all}" /></f:render>
-            <f:render section="Header" optional="true"><f:render partial="Header/All" arguments="{_all}" /></f:render>
-            <f:render section="Main" optional="true" />
-            <f:render section="Footer" optional="true"><f:render partial="Footer/All" arguments="{_all}" /></f:render>
-            <f:render section="After" optional="true"><f:render partial="DropIn/After/All" arguments="{_all}" /></f:render>
-        </div>
-        <f:if condition="{data.space_after_class}"><div class="frame-space-after-{data.space_after_class}"></div></f:if>
-    </f:else>
-</f:if>
+<f:spaceless>
+<section id="c{data.uid}" class="asft-section asft-core frame frame-{data.frame_class} frame-type-{data.CType}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}">
+    <div class="wrap">
+        <f:render section="Header" optional="true">
+            <f:if condition="{data.subheader}"><p class="eyebrow">{data.subheader}</p></f:if>
+            <f:if condition="{data.header} && {data.header_layout} != 100">
+                <h2 class="reveal">{data.header}</h2>
+            </f:if>
+        </f:render>
+        <f:render section="Before" optional="true" />
+        <f:render section="Main" optional="true" />
+        <f:render section="After" optional="true" />
+    </div>
+</section>
+</f:spaceless>
 </html>

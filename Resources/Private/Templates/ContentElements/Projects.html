@@ -1,24 +1,49 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="ContentElement" />
 <f:section name="Main">
-<f:render partial="Content/SectionHead" arguments="{data: data}" />
-<f:if condition="{itemCategories}">
-    <div class="filters" role="group" aria-label="{f:translate(key: 'projects.filter', domain: 'as_freelancer_theme.messages')}">
-        <button type="button" data-filter="all" aria-pressed="true">{f:translate(key: 'projects.filterAll', domain: 'as_freelancer_theme.messages')}</button>
-        <f:for each="{itemCategories}" as="category"><button type="button" data-filter="{category}" aria-pressed="false">{category}</button></f:for>
-    </div>
-</f:if>
-<div class="work">
-    <f:for each="{items}" as="item" iteration="i">
-        <article class="proj reveal" data-cat="{item.category}">
-            <div class="thumb thumb-{i.cycle}" aria-hidden="true"></div>
-            <div class="meta">
-                <div><h3>{item.title}</h3><p>{item.text}</p></div>
-                <f:if condition="{item.extra}"><p class="proj-year">{item.extra}</p></f:if>
+    <f:render partial="Content/SectionHead" arguments="{data: data}" />
+    <div data-projects>
+        <f:if condition="{data.tx_asft_show_filters} && {categories}">
+            <div class="filters" role="group" aria-label="{f:translate(key: 'projects.filterAria', domain: 'as_freelancer_theme.messages')}">
+                <button type="button" class="on" data-filter="all" aria-pressed="true">{f:translate(key: 'projects.filterAll', domain: 'as_freelancer_theme.messages')}</button>
+                <f:for each="{categories}" as="catLabel" key="catKey">
+                    <button type="button" data-filter="{catKey}" aria-pressed="false">{catLabel}</button>
+                </f:for>
             </div>
-        </article>
-    </f:for>
-</div>
-<f:if condition="{flex.settings.buttonText}"><p class="actions"><f:render partial="Content/Button" arguments="{text: flex.settings.buttonText, link: flex.settings.buttonLink, class: 'primary'}" /></p></f:if>
+        </f:if>
+        <f:if condition="{items}">
+            <div class="work">
+                <f:for each="{items}" as="item" iteration="it">
+                    <article class="proj reveal tilt" data-cat="{item.category}">
+                        <f:if condition="{item.image}">
+                            <div class="thumb">
+                                <f:image image="{item.image}" alt="{item.title}" loading="{f:if(condition: '{it.cycle} <= 2', then: 'eager', else: 'lazy')}" maxWidth="960" />
+                            </div>
+                        </f:if>
+                        <div class="meta">
+                            <div>
+                                <h3>{item.title}</h3>
+                                <f:if condition="{item.subtitle}"><p>{item.subtitle}</p></f:if>
+                            </div>
+                            <f:variable name="askAria">{f:translate(key: 'projects.askAbout', domain: 'as_freelancer_theme.messages', arguments: {0: item.title})}</f:variable>
+                            <f:if condition="{item.link}">
+                                <f:then>
+                                    <f:link.typolink parameter="{item.link}" class="proj-arrow" additionalAttributes="{'aria-label': askAria}">&#8599;</f:link.typolink>
+                                </f:then>
+                                <f:else>
+                                    <a class="proj-arrow" href="{f:uri.page(pageUid: site.rootPageId)}contact/" aria-label="{askAria}">&#8599;</a>
+                                </f:else>
+                            </f:if>
+                        </div>
+                    </article>
+                </f:for>
+            </div>
+        </f:if>
+    </div>
+    <f:if condition="{data.tx_asft_link_label}">
+        <div class="actions">
+            <f:link.typolink parameter="{data.tx_asft_link}" class="btn ghost magnetic">{data.tx_asft_link_label}</f:link.typolink>
+        </div>
+    </f:if>
 </f:section>
 </html>

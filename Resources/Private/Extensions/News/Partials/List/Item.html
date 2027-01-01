@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers" data-namespace-typo3-fluid="true">
+<article class="blog-card reveal">
+    <n:link newsItem="{newsItem}" settings="{settings}" class="blog-card-link">
+        <div class="blog-thumb">
+            <f:if condition="{newsItem.mediaPreviews}">
+                <f:then>
+                    <f:media file="{newsItem.mediaPreviews.0}" width="800c" height="500c" alt="{newsItem.title}" loading="lazy" />
+                </f:then>
+                <f:else>
+                    <div class="pthumb-placeholder" aria-hidden="true"></div>
+                </f:else>
+            </f:if>
+        </div>
+        <div class="blog-body">
+            <div class="blog-meta">
+                <f:if condition="{newsItem.firstCategory}">
+                    <span class="eyebrow">{newsItem.firstCategory.title}</span>
+                </f:if>
+                <time datetime="{f:format.date(date: newsItem.datetime, format: 'Y-m-d')}">{f:format.date(date: newsItem.datetime, format: 'M j, Y')}</time>
+            </div>
+            <h3>{newsItem.title}</h3>
+            <f:if condition="{newsItem.teaser}">
+                <p>{newsItem.teaser}</p>
+            </f:if>
+            <span class="blog-more">{f:translate(key: 'blog.readMore', domain: 'as_freelancer_theme.messages')} &rarr;</span>
+        </div>
+    </n:link>
+</article>
+</html>
