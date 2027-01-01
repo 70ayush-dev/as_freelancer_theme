@@ -26,6 +26,8 @@ Key Site Settings
   * `freelancer.theme.animations`: Toggle GSAP & Lenis motion (`prefers-reduced-motion` always disables animations)
 * **Header, Footer, Social & SEO**
   * Custom CTA labels/links, copyright/credit text, LinkedIn/GitHub/Dribbble/Instagram URLs (used in `Person` JSON-LD `sameAs`), default meta description and OG image.
+* **XML sitemap**
+  * With `EXT:seo` active (included in the site set), TYPO3 exposes `/sitemap.xml`. On multilingual sites each language base has its own sitemap index URL.
 
 Multilingual Setup
 ==================

@@ -2,7 +2,7 @@ name: as/as-freelancer-theme
 label: 'AS Freelancer Theme'
 dependencies:
   - typo3/fluid-styled-content
+  - typo3/seo-sitemap
   - georgringer/news
 optionalDependencies:
-  - typo3/seo-sitemap
   - typo3/form

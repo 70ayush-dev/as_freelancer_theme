@@ -16,10 +16,10 @@
     "typo3/cms-fluid": "^14.0",
     "typo3/cms-frontend": "^14.0",
     "typo3/cms-fluid-styled-content": "^14.0",
+    "typo3/cms-seo": "^14.0",
     "georgringer/news": "^14.0"
   },
   "suggest": {
-    "typo3/cms-seo": "Sitemap, hreflang and meta handling",
     "typo3/cms-form": "GDPR contact form element (styled and configured by the theme)",
     "typo3/cms-impexp": "Automatic demo-content import from Initialisation/data.xml on first activation"
   },

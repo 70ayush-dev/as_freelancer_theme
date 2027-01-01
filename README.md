@@ -12,6 +12,7 @@ A production-ready, TER-ready **TYPO3 v14** portfolio theme for independent desi
 - **GDPR & Cookie-Free** — Zero external CDN requests, zero frontend cookies, self-hosted `.woff2` fonts and GSAP/Lenis, plus a contact form with honeypot spam protection and required Privacy Policy consent checkbox.
 - **Editor Polish** — Custom SVG wizard icons for every element, backend preview templates, clean wizard group ordering, and hidden noisy core CTypes.
 - **Schema.org JSON-LD** — `Person`, `WebSite`, `BreadcrumbList`, and `CreativeWork` on portfolio case studies.
+- **XML sitemap (`EXT:seo`)** — With core `EXT:seo` enabled, TYPO3 serves language-aware sitemaps at `/sitemap.xml` (and per-site-language variants when using multiple languages).
 
 ## Installation
 
@@ -22,11 +23,11 @@ composer require as/as-freelancer-theme:^1.0
 vendor/bin/typo3 extension:setup
 ```
 
-`georgringer/news` (`^14.0`) is installed automatically as a Composer dependency. On first activation, TYPO3 imports the complete 3-language demo site from `Initialisation/data.xml`.
+`georgringer/news` (`^14.0`) and `typo3/cms-seo` (`^14.0`) are installed automatically as Composer dependencies. On first activation, TYPO3 imports the complete 3-language demo site from `Initialisation/data.xml`.
 
 ### Classic Mode / TER
 
-1. Install and activate **`news`** (`georgringer/news` `^14.0`) in the Extension Manager first.
+1. Install and activate **`news`** (`georgringer/news` `^14.0`) and **`seo`** (core) in the Extension Manager first.
 2. Upload `as_freelancer_theme_1.0.0.zip` in **Admin Tools → Extensions → Upload Extension**.
 3. Activate `as_freelancer_theme`. TYPO3 automatically imports the demo pages, portfolio projects, news articles, and site configuration.
 

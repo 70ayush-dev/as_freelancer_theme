@@ -13,7 +13,8 @@ Requirements
 * PHP **8.2 – 8.4**
 * `EXT:fluid_styled_content` (core)
 * `EXT:news` (`georgringer/news` **^14.0**) — required dependency for the Blog
-* Recommended core extensions: `EXT:form`, `EXT:seo`, `EXT:impexp`
+* `EXT:seo` (core) — required for XML sitemaps (`/sitemap.xml`, per language on multilingual sites)
+* Recommended core extensions: `EXT:form`, `EXT:impexp`
 
 Composer installation (recommended)
 ===================================
@@ -23,7 +24,7 @@ Composer installation (recommended)
    composer require as/as-freelancer-theme:^1.0
    vendor/bin/typo3 extension:setup
 
-Composer installs `georgringer/news` automatically. On first activation with
+Composer installs `georgringer/news` and `EXT:seo` automatically. On first activation with
 `EXT:impexp` enabled, TYPO3 imports the full EN/DE/FR demo site, 6 portfolio
 case studies, 3 news articles, and site configuration from
 `Initialisation/data.xml`.
@@ -33,7 +34,8 @@ Classic mode (TER / ZIP upload)
 
 .. important::
    In classic (non-Composer) installations, install and activate **`news`**
-   (`georgringer/news` ^14.0) first before activating `as_freelancer_theme`.
+   (`georgringer/news` ^14.0) and **`seo`** (core) first before activating
+   `as_freelancer_theme`.
 
 1. Open **Admin Tools → Extensions** and confirm Sudo Mode if prompted.
 2. Click **Upload Extension**, select `as_freelancer_theme_1.0.0.zip`, and upload.
