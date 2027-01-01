@@ -1,38 +1,121 @@
-# AS Freelancer Theme (`as_freelancer_theme`)
+<div align="center">
 
-A production-ready, TER-ready **TYPO3 v14** portfolio theme for independent designers, developers, and consultants. Built on TYPO3 v14 Site Sets, classic TCA content elements with inline child records, structured portfolio records (`tx_asft_project`), full `EXT:news` blog integration, EN/DE/FR localization, GDPR-ready `EXT:form` contact form, Schema.org JSON-LD, self-hosted typography and animations, and one-click demo import.
+# AS Freelancer Theme
 
-## Highlights
+Modern animated freelancer portfolio theme for TYPO3 v14 — Site Set, classic content elements, portfolio records, and multilingual demo import.
 
-- **TYPO3 v14 Site Set (`as/as-freelancer-theme`)** — Accent colour picker, 3 self-hosted font pair presets (`Fraunces + Inter`, `Playfair Display + Plus Jakarta Sans`, `Space Grotesk + DM Sans`), header logo mode (name text or logo image), dark mode default, animation toggle, privacy page UID, and social links.
-- **Portfolio Records (`tx_asft_project`)** — Stored in a SysFolder with title, speaking slug (`/portfolio/<slug>`), client, year, services/tags, category filter, results/metrics, RTE case study, main image, gallery, and SEO fields — plus the existing inline `asft_projects` element.
-- **EXT:news Blog Integration** — Required dependency (`georgringer/news: ^14.0`) with styled editorial list + detail templates, 3 multilingual demo articles, and speaking URLs (`/blog/article/<slug>`). Optional `asft_blog` manual teaser element remains available.
-- **Layout Containers** — Section (`asft_section`), 2-Column Grid (`asft_grid2`), and 3-Column Grid (`asft_grid3`), demonstrated live on the **About** page.
-- **EN / DE / FR Multilingual** — Full XLIFF translations for frontend, backend TCA, and site settings, plus localized demo content and an automatic header language switcher (hidden on single-language sites).
-- **GDPR & Cookie-Free** — Zero external CDN requests, zero frontend cookies, self-hosted `.woff2` fonts and GSAP/Lenis, plus a contact form with honeypot spam protection and required Privacy Policy consent checkbox.
-- **Editor Polish** — Custom SVG wizard icons for every element, backend preview templates, clean wizard group ordering, and hidden noisy core CTypes.
-- **Schema.org JSON-LD** — `Person`, `WebSite`, `BreadcrumbList`, and `CreativeWork` on portfolio case studies.
-- **XML sitemap (`EXT:seo`)** — With core `EXT:seo` enabled, TYPO3 serves language-aware sitemaps at `/sitemap.xml` (and per-site-language variants when using multiple languages).
+[![TYPO3 v14](https://img.shields.io/badge/TYPO3-v14-FF8700?logo=typo3&logoColor=white)](https://get.typo3.org/)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.2-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![License](https://img.shields.io/badge/License-GPL--2.0--or--later-blue)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-informational)](CHANGELOG.md)
+[![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20DE%20%7C%20FR-lightgrey)](#features)
+
+![AS Freelancer Theme frontend](Documentation/Images/06-frontend-live.png)
+
+</div>
+
+Production-ready portfolio theme for independent designers, developers, and consultants. Extension key **`as_freelancer_theme`**, Composer package **`as/as-freelancer-theme`**.
+
+## Features
+
+- **Custom content elements** — Hero, Services, Projects (inline grid), Testimonials, Stats, Pricing, FAQ, Blog teaser cards, and CTA banner; each with SVG wizard icon and backend preview.
+- **Layout containers** — Section band (`asft_section`), 2-column grid (`asft_grid2`), and 3-column grid (`asft_grid3`) for nesting page content.
+- **Portfolio records** — Structured `tx_asft_project` records with list/detail plugin (`asfreelancertheme_projectlist`), speaking URLs (`/portfolio/<slug>`), and `CreativeWork` JSON-LD on case studies.
+- **`EXT:news` blog** — Required dependency with themed list/detail Fluid templates and speaking article URLs (`/blog/article/<slug>`); optional manual `asft_blog` teaser element.
+- **GDPR contact form** — `EXT:form` contact prototype with honeypot spam protection and required privacy-policy consent (`freelancer.privacyPageUid`); styled theme CSS.
+- **Site settings** — TYPO3 v14 Site Set (`as/as-freelancer-theme`): accent colour, three self-hosted font pairs, logo mode (text or image), dark mode default, animation toggle, profile, header/footer CTAs, social links, and SEO defaults.
+- **EN / DE / FR** — Frontend, backend TCA, and site-set labels translated; demo ships all three languages with automatic header language switcher (hidden on single-language sites).
+- **XML sitemap** — `EXT:seo` (Composer dependency and site-set dependency) serves language-aware sitemaps at `/sitemap.xml`.
+- **Schema.org** — `Person`, `WebSite`, and `BreadcrumbList` in page head; `CreativeWork` on portfolio detail pages.
+- **Privacy-first frontend** — Self-hosted `.woff2` fonts and bundled GSAP/Lenis; zero third-party CDN requests and zero frontend cookies.
+- **Performance** — Demo copy targets Lighthouse mobile scores **above 95** out of the box; WCAG 2.2 AA–oriented markup (skip link, focus states, `prefers-reduced-motion`).
+
+## Requirements
+
+| Component | Version |
+|-----------|---------|
+| TYPO3 CMS | 14.0 – 14.99 |
+| PHP | 8.2 – 8.4 |
+| `fluid_styled_content` | 14.x (core) |
+| [`EXT:news`](https://extensions.typo3.org/extension/news) (`georgringer/news`) | ^14.0 (required) |
+| `EXT:seo` | 14.x (core, required) |
+| `EXT:form` | 14.x (recommended — contact form) |
+| `EXT:impexp` | 14.x (recommended — automatic demo import) |
 
 ## Installation
 
-### Composer (Recommended)
+### Composer (recommended)
 
 ```bash
-composer require as/as-freelancer-theme:^1.0
+composer require as/as-freelancer-theme
 vendor/bin/typo3 extension:setup
 ```
 
-`georgringer/news` (`^14.0`) and `typo3/cms-seo` (`^14.0`) are installed automatically as Composer dependencies. On first activation, TYPO3 imports the complete 3-language demo site from `Initialisation/data.xml`.
+Composer installs `georgringer/news` and `typo3/cms-seo` automatically.
 
-### Classic Mode / TER
+### Classic / TER
 
-1. Install and activate **`news`** (`georgringer/news` `^14.0`) and **`seo`** (core) in the Extension Manager first.
-2. Upload `as_freelancer_theme_1.0.0.zip` in **Admin Tools → Extensions → Upload Extension**.
-3. Activate `as_freelancer_theme`. TYPO3 automatically imports the demo pages, portfolio projects, news articles, and site configuration.
+1. Install and activate **`news`** and **`seo`** in the Extension Manager first.
+2. Upload and activate **`as_freelancer_theme`** (for example `as_freelancer_theme_1.0.0.zip` from the [TYPO3 Extension Repository](https://extensions.typo3.org/extension/as_freelancer_theme)).
+3. Enable **`form`** and **`impexp`** if you want the themed contact form and one-click demo import.
 
-See `Documentation/` for full installation screenshots, site settings reference, and editor guide.
+### Site set and demo content
+
+On first activation (with `EXT:impexp` available), TYPO3 imports the multilingual demo site from `Initialisation/data.xml`. Verify **Sites → Setup**: site identifier `as-freelancer`, site set **`as/as-freelancer-theme`**, and EN/DE/FR languages.
+
+Step-by-step screenshots and troubleshooting: **[Documentation/Installation](Documentation/Installation/Index.rst)**.
+
+## Configuration
+
+All theme options live under **Sites → Setup → Settings** for the **`as/as-freelancer-theme`** site set (no TypoScript editing required).
+
+| Setting | Purpose |
+|---------|---------|
+| `freelancer.name`, `freelancer.role`, `freelancer.tagline`, `freelancer.email` | Profile shown in header, footer, and JSON-LD |
+| `freelancer.logoMode`, `freelancer.logo` | Header branding: monogram + name text, or custom logo image |
+| `freelancer.privacyPageUid` | Page linked from GDPR consent on the contact form (default `9`) |
+| `freelancer.theme.accentColor` | Accent colour (`--accent` CSS variable) |
+| `freelancer.theme.fontPair` | `fraunces-inter`, `playfair-jakarta`, or `spacegrotesk-dmsans` |
+| `freelancer.theme.darkModeDefault` | Initial colour scheme |
+| `freelancer.theme.animations` | GSAP / Lenis motion (`prefers-reduced-motion` always respected) |
+| `freelancer.header.*`, `freelancer.footer.*` | CTA labels, links, copyright, credit line |
+| `freelancer.social.*` | LinkedIn, GitHub, Dribbble, Instagram (`sameAs` in JSON-LD) |
+| `freelancer.seo.description`, `freelancer.seo.ogImage` | Default meta description and Open Graph image |
+
+Full reference: **[Documentation/Configuration](Documentation/Configuration/Index.rst)**.
+
+## Content elements
+
+| CType | Backend label | Description |
+|-------|---------------|-------------|
+| `asft_hero` | Hero & Profile Card | Badge, rotating headline, CTAs, stats strip, marquee, portrait |
+| `asft_services` | Services / Skills Grid | Inline service cards with tags |
+| `asft_projects` | Projects Grid (inline) | Filterable inline portfolio cards |
+| `asfreelancertheme_projectlist` | Projects List & Detail | Reads `tx_asft_project` from a SysFolder |
+| `asft_stats` | Stats / KPI Strip | Animated metric counters |
+| `asft_testimonials` | Testimonials Slider | Client quote carousel |
+| `asft_pricing` | Pricing Tiers | Pricing cards with featured plan |
+| `asft_faq` | FAQ Accordion | Expandable Q&A list |
+| `asft_blog` | Latest Articles Teaser | Manual article cards (blog page uses `EXT:news`) |
+| `asft_cta` | CTA Banner | Call-to-action band |
+| `asft_section` | Section Container | Single-column nested content |
+| `asft_grid2` | 2-Column Grid | Two responsive columns |
+| `asft_grid3` | 3-Column Grid | Three responsive columns |
+
+Editor workflow: **[Documentation/Editors](Documentation/Editors/Index.rst)**.
+
+## Documentation
+
+Rendered TYPO3 documentation ships in **[Documentation/](Documentation/Index.rst)** (introduction, installation, configuration, editors, accessibility, SEO, changelog).
+
+## Support / Issues
+
+Questions and bug reports: [GitHub Issues](https://github.com/70ayush-dev/as_freelancer_theme/issues).
 
 ## License
 
-GPL-2.0-or-later. See [LICENSE](LICENSE).
+This extension is licensed under the **GNU General Public License v2.0 or later**. See [LICENSE](LICENSE).
+
+## Author
+
+**Ayush Singh** — [github.com/70ayush-dev](https://github.com/70ayush-dev) · [70ayush@gmail.com](mailto:70ayush@gmail.com) · [ayush404.in](https://ayush404.in/)
