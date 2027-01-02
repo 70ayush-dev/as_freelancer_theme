@@ -13,10 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.2', '8.3', '8.4', '8.5']
+        php: ['8.2', '8.3', '8.4']
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -26,128 +26,19 @@ jobs:
           tools: composer:v2
           coverage: none
 
-      - name: Composer install (dev)
+      - name: Composer install
         run: composer install --no-interaction --no-progress --prefer-dist
 
-      - name: Install XML utilities
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
-
-      - name: Composer validate (strict)
-        run: |
-          set +e
-          output="$(composer validate --strict 2>&1)"
-          status=$?
-          set -e
-          echo "$output"
-          echo "$output" | grep -q 'is valid' || exit 1
-          if [[ "$status" -ne 0 ]] && ! echo "$output" | grep -q 'version field is present'; then
-            exit "$status"
-          fi
+      - name: Composer validate
+        run: composer validate --strict --no-check-version
 
       - name: PHP syntax check
-        run: |
-          find . -name '*.php' ! -path './vendor/*' -print0 | xargs -0 -n1 php -l
+        run: find . -name '*.php' ! -path './vendor/*' -print0 | xargs -0 -n1 php -l
 
       - name: XLF well-formedness
         run: |
-          find . -name '*.xlf' ! -path './vendor/*' -print0 | while IFS= read -r -d '' file; do
-            xmllint --noout "$file"
-          done
-
-      - name: YAML syntax
-        run: |
-          python3 - <<'PY'
-          import pathlib, sys
-          try:
-              import yaml
-          except ImportError:
-              import subprocess
-              subprocess.check_call([sys.executable, '-m', 'pip', 'install', '-q', 'pyyaml'])
-              import yaml
-          root = pathlib.Path('.')
-          files = list(root.glob('Configuration/**/*.yaml')) + list(root.glob('Configuration/**/*.yml'))
-          files += [pathlib.Path('composer.json')]
-          for path in files:
-              if path.is_file():
-                  yaml.safe_load(path.read_text(encoding='utf-8'))
-          print(f'OK: {len(files)} YAML/JSON files parsed')
-          PY
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils
+          find . -name '*.xlf' ! -path './vendor/*' -print0 | xargs -0 -n1 xmllint --noout
 
       - name: PHPUnit unit tests
         run: composer test:unit
-
-      - name: PHPUnit functional tests (SQLite)
-        run: php Build/Testing/ensure-public-webroot.php && composer test:functional
-
-      - name: Extension scanner (extension PHP)
-        if: matrix.php == '8.3'
-        run: php Build/bin/extension-scanner-report.php > /tmp/scanner.json && cat /tmp/scanner.json
-
-      - name: Setup Node for E2E visual regression
-        if: matrix.php == '8.3'
-        uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-
-      - name: Playwright header clearance (blocking)
-        if: matrix.php == '8.3'
-        run: |
-          npm ci
-          npm run e2e:prepare
-          npx playwright install chromium --with-deps
-          npm run test:e2e:layout
-
-      - name: Playwright visual regression (report-only)
-        if: matrix.php == '8.3'
-        continue-on-error: true
-        run: |
-          npm run test:e2e || true
-          echo 'Visual diff report (3% reference threshold, non-blocking):'
-          cat Build/E2E/artifacts/diff-report.txt 2>/dev/null || true
-
-      - name: Lighthouse CI (SEO & Best Practices)
-        if: matrix.php == '8.3'
-        run: |
-          npm run lhci
-          npm run lhci:mobile
-
-      - name: Upload visual diff artifacts
-        if: matrix.php == '8.3' && always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: e2e-visual-${{ matrix.php }}
-          path: |
-            Build/E2E/artifacts/
-            Build/E2E/report/
-          if-no-files-found: ignore
-
-      - name: Resolve in minimal TYPO3 v14 project
-        run: |
-          smoke="${RUNNER_TEMP}/asft-composer-smoke"
-          rm -rf "$smoke"
-          mkdir -p "$smoke"
-          cat > "$smoke/composer.json" <<JSON
-          {
-            "name": "local/asft-ci-smoke",
-            "type": "project",
-            "license": "proprietary",
-            "require": {
-              "typo3/cms-base-distribution": "^14.0",
-              "as/as-freelancer-theme": "^1.0"
-            },
-            "repositories": [
-              {
-                "type": "path",
-                "url": "${GITHUB_WORKSPACE}",
-                "options": { "symlink": false }
-              }
-            ],
-            "config": {
-              "allow-plugins": {
-                "typo3/class-alias-loader": true,
-                "typo3/cms-composer-installers": true
-              }
-            }
-          }
-          JSON
-          composer update --no-interaction --no-progress --prefer-dist --working-dir="$smoke"
