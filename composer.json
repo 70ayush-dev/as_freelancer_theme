@@ -1,5 +1,5 @@
 {
-  "name": "as/as-freelancer-theme",
+  "name": "as-labs/as-freelancer-theme",
   "type": "typo3-cms-extension",
   "description": "AS Freelancer Theme - Modern animated freelancer portfolio theme for TYPO3 v14: Camino-style site set, classic TCA content elements, tx_asft_project portfolio records, EXT:news blog integration, EN/DE/FR localization, self-hosted fonts and GSAP motion, dark mode, GDPR EXT:form contact form, Schema.org JSON-LD, backend previews and one-click demo import.",
   "license": "GPL-2.0-or-later",
