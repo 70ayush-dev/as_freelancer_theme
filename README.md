@@ -149,3 +149,9 @@ This extension is licensed under the **GNU General Public License v2.0 or later*
 ## Author
 
 **Ayush Singh** — [github.com/70ayush-dev](https://github.com/70ayush-dev) · [70ayush@gmail.com](mailto:70ayush@gmail.com) · [ayush404.in](https://ayush404.in/)
+
+## Support
+
+If you find this theme useful, consider supporting its development:
+
+- [Buy Me a Coffee](https://buymeacoffee.com/ayush404)
