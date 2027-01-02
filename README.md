@@ -17,7 +17,10 @@ Modern animated freelancer portfolio theme for TYPO3 v14 — Site Set, classic c
 
 </div>
 
-Production-ready portfolio theme for independent designers, developers, and consultants. Extension key **`as_freelancer_theme`**, Composer package **`as/as-freelancer-theme`**.
+Production-ready portfolio theme for independent designers, developers, and consultants. Extension key **`as_freelancer_theme`**, Composer package **`as-labs/as-freelancer-theme`** ([Packagist](https://packagist.org/packages/as-labs/as-freelancer-theme)).
+
+
+**Links:** [TYPO3 Extension Repository (TER)](https://extensions.typo3.org/extension/as_freelancer_theme) · [Packagist](https://packagist.org/packages/as-labs/as-freelancer-theme) · [Blog post: AS Freelancer Theme for TYPO3 v14 (EN)](https://ayush404.in/lab/as-freelancer-theme-typo3/) · [Blogbeitrag auf Deutsch](https://ayush404.in/de/as-freelancer-theme-typo3/)
 
 ## Features
 
@@ -50,7 +53,7 @@ Production-ready portfolio theme for independent designers, developers, and cons
 ### Composer (recommended)
 
 ```bash
-composer require as/as-freelancer-theme
+composer require as-labs/as-freelancer-theme
 vendor/bin/typo3 extension:setup
 ```
 
