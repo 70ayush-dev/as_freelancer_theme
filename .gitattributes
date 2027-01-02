@@ -8,3 +8,5 @@ phpstan.neon export-ignore
 Tests/ export-ignore
 Build/ export-ignore
 Tools/ export-ignore
+package.json export-ignore
+package-lock.json export-ignore
