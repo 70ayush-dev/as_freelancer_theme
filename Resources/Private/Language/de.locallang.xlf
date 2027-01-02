@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" target-language="de" datatype="plaintext" original="EXT:as_freelancer_theme/Resources/Private/Language/locallang.xlf" product-name="as_freelancer_theme">
+    <header/>
+    <body>
+      <trans-unit id="skip.toContent"><source>Skip to content</source><target>Zum Inhalt springen</target></trans-unit>
+      <trans-unit id="header.homeAria"><source>%s — Home</source><target>%s — Startseite</target></trans-unit>
+      <trans-unit id="header.ctaLabel"><source>Hire me</source><target>Anfragen</target></trans-unit>
+      <trans-unit id="nav.main"><source>Main navigation</source><target>Hauptnavigation</target></trans-unit>
+      <trans-unit id="nav.footer"><source>Footer navigation</source><target>Fußnavigation</target></trans-unit>
+      <trans-unit id="nav.language"><source>Language switcher</source><target>Sprachauswahl</target></trans-unit>
+      <trans-unit id="nav.toggle"><source>Menu</source><target>Menü</target></trans-unit>
+      <trans-unit id="nav.home"><source>Home</source><target>Start</target></trans-unit>
+      <trans-unit id="theme.toggleDarkMode"><source>Toggle dark mode</source><target>Dunkelmodus umschalten</target></trans-unit>
+      <trans-unit id="profile.aria"><source>Freelancer profile card</source><target>Freelancer-Profilkarte</target></trans-unit>
+      <trans-unit id="profile.photoNote"><source>Your photo here</source><target>Ihr Foto hier</target></trans-unit>
+      <trans-unit id="profile.stats.projects"><source>Projects</source><target>Projekte</target></trans-unit>
+      <trans-unit id="profile.stats.experience"><source>Experience</source><target>Erfahrung</target></trans-unit>
+      <trans-unit id="projects.filterAll"><source>All</source><target>Alle</target></trans-unit>
+      <trans-unit id="projects.filterAria"><source>Filter projects by category</source><target>Projekte nach Kategorie filtern</target></trans-unit>
+      <trans-unit id="projects.askAbout"><source>Ask about %s</source><target>Anfragen zu %s</target></trans-unit>
+      <trans-unit id="projects.category.websites"><source>Websites</source><target>Websites</target></trans-unit>
+      <trans-unit id="projects.category.ecommerce"><source>E-commerce</source><target>E-Commerce</target></trans-unit>
+      <trans-unit id="projects.category.branding"><source>Branding</source><target>Branding</target></trans-unit>
+      <trans-unit id="projects.viewCase"><source>View case study</source><target>Fallstudie ansehen</target></trans-unit>
+      <trans-unit id="projects.backToPortfolio"><source>Back to portfolio</source><target>Zurück zum Portfolio</target></trans-unit>
+      <trans-unit id="projects.meta.client"><source>Client</source><target>Kunde</target></trans-unit>
+      <trans-unit id="projects.meta.year"><source>Year</source><target>Jahr</target></trans-unit>
+      <trans-unit id="projects.meta.services"><source>Services</source><target>Leistungen</target></trans-unit>
+      <trans-unit id="projects.meta.website"><source>Live website</source><target>Live-Website</target></trans-unit>
+      <trans-unit id="projects.visitLive"><source>Visit site</source><target>Website öffnen</target></trans-unit>
+      <trans-unit id="projects.moreProjects"><source>More projects</source><target>Weitere Projekte</target></trans-unit>
+      <trans-unit id="projects.prev"><source>Previous project</source><target>Vorheriges Projekt</target></trans-unit>
+      <trans-unit id="projects.next"><source>Next project</source><target>Nächstes Projekt</target></trans-unit>
+      <trans-unit id="testimonials.prev"><source>Previous testimonial</source><target>Vorherige Bewertung</target></trans-unit>
+      <trans-unit id="testimonials.next"><source>Next testimonial</source><target>Nächste Bewertung</target></trans-unit>
+      <trans-unit id="blog.readMore"><source>Read article</source><target>Artikel lesen</target></trans-unit>
+      <trans-unit id="blog.backToBlog"><source>Back to blog</source><target>Zurück zum Blog</target></trans-unit>
+      <trans-unit id="blog.empty"><source>No articles published yet.</source><target>Noch keine Artikel veröffentlicht.</target></trans-unit>
+      <trans-unit id="form.gdprPrefix"><source>I agree to the processing of my inquiry according to the </source><target>Ich stimme der Verarbeitung meiner Anfrage gemäß der </target></trans-unit>
+      <trans-unit id="form.gdprLink"><source>Privacy Policy</source><target>Datenschutzerklärung</target></trans-unit>
+      <trans-unit id="form.gdprSuffix"><source>.</source><target> zu.</target></trans-unit>
+      <trans-unit id="footer.headline"><source>Have an idea?</source><target>Idee im Kopf?</target></trans-unit>
+      <trans-unit id="footer.ctaLabel"><source>Let's talk →</source><target>Schreiben Sie mir →</target></trans-unit>
+      <trans-unit id="social.linkedin"><source>LinkedIn</source><target>LinkedIn</target></trans-unit>
+      <trans-unit id="social.github"><source>GitHub</source><target>GitHub</target></trans-unit>
+      <trans-unit id="social.dribbble"><source>Dribbble</source><target>Dribbble</target></trans-unit>
+      <trans-unit id="social.instagram"><source>Instagram</source><target>Instagram</target></trans-unit>
+    </body>
+  </file>
+</xliff>

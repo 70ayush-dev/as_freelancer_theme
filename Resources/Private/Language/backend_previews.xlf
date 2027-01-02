@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="backend_previews.xlf">
+    <body>
+      <trans-unit id="items.count"><source>%d item(s)</source></trans-unit>
+      <trans-unit id="items.empty"><source>No items yet — click edit to add items.</source></trans-unit>
+      <trans-unit id="hero.rotating"><source>Rotating words</source></trans-unit>
+      <trans-unit id="hero.marquee"><source>Marquee</source></trans-unit>
+      <trans-unit id="projects.filtersOn"><source>Category filters enabled</source></trans-unit>
+      <trans-unit id="projects.limit"><source>Limit: %d</source></trans-unit>
+      <trans-unit id="pricing.featured"><source>Featured</source></trans-unit>
+      <trans-unit id="container.children"><source>Column %d: %d element(s)</source></trans-unit>
+    </body>
+  </file>
+</xliff>

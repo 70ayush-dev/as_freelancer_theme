@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:as_freelancer_theme/Configuration/Sets/Freelancer/labels.xlf" product-name="as_freelancer_theme">
+    <header/>
+    <body>
+      <trans-unit id="label"><source>AS Freelancer Theme</source></trans-unit>
+      <trans-unit id="categories.freelancer"><source>Freelancer Profile</source></trans-unit>
+      <trans-unit id="categories.freelancerHeaderFooter"><source>Header &amp; Footer</source></trans-unit>
+      <trans-unit id="categories.freelancerSocial"><source>Social Profiles</source></trans-unit>
+      <trans-unit id="categories.freelancerSeo"><source>SEO &amp; Open Graph</source></trans-unit>
+      <trans-unit id="categories.freelancerTheme"><source>Appearance &amp; Motion</source></trans-unit>
+      <trans-unit id="settings.freelancer.name"><source>Your name</source></trans-unit>
+      <trans-unit id="settings.freelancer.role"><source>Role / job title</source></trans-unit>
+      <trans-unit id="settings.freelancer.tagline"><source>Tagline</source></trans-unit>
+      <trans-unit id="settings.freelancer.email"><source>Contact email (recipient for contact form)</source></trans-unit>
+      <trans-unit id="settings.freelancer.phone"><source>Phone number (optional)</source></trans-unit>
+      <trans-unit id="settings.freelancer.location"><source>Location line</source></trans-unit>
+      <trans-unit id="settings.freelancer.available"><source>Available for new projects</source></trans-unit>
+      <trans-unit id="settings.freelancer.availabilityLabel"><source>Availability pill label</source></trans-unit>
+      <trans-unit id="settings.freelancer.portrait"><source>Default portrait path (optional)</source></trans-unit>
+      <trans-unit id="settings.freelancer.logo"><source>Header logo image path (optional)</source></trans-unit>
+      <trans-unit id="settings.freelancer.logoMode"><source>Header logo mode</source></trans-unit>
+      <trans-unit id="settings.freelancer.privacyPageUid"><source>Privacy policy page UID (GDPR link)</source></trans-unit>
+      <trans-unit id="settings.freelancer.profile.rating"><source>Profile card rating</source></trans-unit>
+      <trans-unit id="settings.freelancer.profile.ratingLabel"><source>Profile card rating label</source></trans-unit>
+      <trans-unit id="settings.freelancer.profile.ctaLabel"><source>Profile card button label</source></trans-unit>
+      <trans-unit id="settings.freelancer.profile.ctaLink"><source>Profile card button link</source></trans-unit>
+      <trans-unit id="settings.freelancer.header.ctaLabel"><source>Header CTA button label</source></trans-unit>
+      <trans-unit id="settings.freelancer.header.ctaLink"><source>Header CTA button link</source></trans-unit>
+      <trans-unit id="settings.freelancer.footer.headline"><source>Footer headline</source></trans-unit>
+      <trans-unit id="settings.freelancer.footer.ctaLabel"><source>Footer CTA link text</source></trans-unit>
+      <trans-unit id="settings.freelancer.footer.ctaLink"><source>Footer CTA link</source></trans-unit>
+      <trans-unit id="settings.freelancer.footer.copyrightHolder"><source>Copyright holder name</source></trans-unit>
+      <trans-unit id="settings.freelancer.footer.copyright"><source>Footer copyright text</source></trans-unit>
+      <trans-unit id="settings.freelancer.footer.credit"><source>Footer credit text</source></trans-unit>
+      <trans-unit id="settings.freelancer.social.linkedin"><source>LinkedIn URL</source></trans-unit>
+      <trans-unit id="settings.freelancer.social.github"><source>GitHub URL</source></trans-unit>
+      <trans-unit id="settings.freelancer.social.dribbble"><source>Dribbble URL</source></trans-unit>
+      <trans-unit id="settings.freelancer.social.instagram"><source>Instagram URL</source></trans-unit>
+      <trans-unit id="settings.freelancer.seo.description"><source>Default meta description</source></trans-unit>
+      <trans-unit id="settings.freelancer.seo.ogImage"><source>Default Open Graph image URL</source></trans-unit>
+      <trans-unit id="settings.freelancer.theme.accentColor"><source>Accent colour</source></trans-unit>
+      <trans-unit id="settings.freelancer.theme.fontPair"><source>Font pair preset (self-hosted)</source></trans-unit>
+      <trans-unit id="settings.freelancer.theme.darkModeDefault"><source>Start in dark mode by default</source></trans-unit>
+      <trans-unit id="settings.freelancer.theme.animations"><source>Enable GSAP motion effects</source></trans-unit>
+    </body>
+  </file>
+</xliff>

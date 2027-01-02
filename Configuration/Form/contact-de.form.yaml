@@ -1,0 +1,89 @@
+renderingOptions:
+  submitButtonLabel: 'Nachricht senden →'
+  privacyPageUid: 0
+type: Form
+identifier: asft-contact-de
+label: 'Freelancer Kontaktformular'
+prototypeName: standard
+finishers:
+  - identifier: SiteEmail
+    options:
+      subject: 'Neue Projektanfrage von {name}'
+      senderAddress: '{email}'
+      senderName: '{name}'
+      replyToAddress: '{email}'
+  - identifier: SiteConfirmation
+    options:
+      templateName: Confirmation
+      message: 'Nachricht gesendet ✓ — Danke für Ihre Anfrage. Ich melde mich innerhalb eines Werktags.'
+renderables:
+  - renderingOptions:
+      previousButtonLabel: 'Zurück'
+      nextButtonLabel: 'Weiter'
+    type: Page
+    identifier: page-1
+    label: ''
+    renderables:
+      - type: Honeypot
+        identifier: website-hp
+        label: ''
+      - type: Text
+        identifier: name
+        label: 'Ihr Name'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            autocomplete: name
+            placeholder: 'Ihr Name'
+        validators:
+          - identifier: NotEmpty
+      - type: Email
+        identifier: email
+        label: 'E-Mail-Adresse'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            autocomplete: email
+            placeholder: 'E-Mail-Adresse'
+        validators:
+          - identifier: NotEmpty
+          - identifier: EmailAddress
+      - type: SingleSelect
+        identifier: project-type
+        label: 'Projektart'
+        properties:
+          prependOptionLabel: ''
+          options:
+            'Neue Website': 'Neue Website'
+            'Redesign': 'Redesign'
+            'E-Commerce': 'E-Commerce'
+            'Branding': 'Branding'
+            'Sonstiges': 'Sonstiges'
+      - type: SingleSelect
+        identifier: budget
+        label: 'Budget'
+        properties:
+          prependOptionLabel: ''
+          options:
+            'Budget: 500–1.000 €': 'Budget: 500–1.000 €'
+            '1.000–3.000 €': '1.000–3.000 €'
+            '3.000–10.000 €': '3.000–10.000 €'
+            '10.000 €+': '10.000 €+'
+      - type: Textarea
+        identifier: message
+        label: 'Nachricht'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            placeholder: 'Beschreiben Sie Ihr Projekt…'
+        validators:
+          - identifier: NotEmpty
+      - type: Checkbox
+        identifier: gdpr-consent
+        label: ''
+        properties:
+          isGdprConsent: true
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          - identifier: NotEmpty

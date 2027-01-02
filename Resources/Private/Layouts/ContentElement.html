@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{data.CType} == 'asft_hero'">
+    <f:then><div id="c{data.uid}" class="asft-hero-wrap"><f:render section="Main" /></div></f:then>
+    <f:else>
+        <f:switch expression="{data.frame_class}">
+            <f:case value="asft-contact-piece"><f:render section="Main" /></f:case>
+            <f:case value="asft-blog-piece"><f:render section="Main" /></f:case>
+            <f:defaultCase>
+                <f:spaceless>
+                    <section id="c{data.uid}" class="asft-section asft-core frame-type-{data.CType}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}"><div class="wrap"><f:render section="Main" /></div></section>
+                </f:spaceless>
+            </f:defaultCase>
+        </f:switch>
+    </f:else>
+</f:if>
+</html>

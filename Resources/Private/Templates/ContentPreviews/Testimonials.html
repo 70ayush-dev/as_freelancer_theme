@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:asset.css identifier="asft_backend_previews" href="EXT:as_freelancer_theme/Resources/Public/Css/previews.css"/>
+<div class="asft-preview">
+    <f:if condition="{record.tx_asft_items}">
+        <f:then>
+            <div class="asft-preview__meta"><span class="asft-preview__pill">{f:translate(key: 'items.count', domain: 'as_freelancer_theme.backend_previews', arguments: {0: '{record.tx_asft_items -> f:count()}'})}</span></div>
+            <ul class="asft-preview__list"><f:for each="{record.tx_asft_items}" as="it"><li>“{it.bodytext -> f:format.crop(maxCharacters: 70)}” — <strong>{it.title}</strong></li></f:for></ul>
+        </f:then>
+        <f:else><span class="asft-preview__muted">{f:translate(key: 'items.empty', domain: 'as_freelancer_theme.backend_previews')}</span></f:else>
+    </f:if>
+</div>
+</html>

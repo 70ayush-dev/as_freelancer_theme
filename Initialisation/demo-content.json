@@ -1,0 +1,505 @@
+{
+  "comment": "Demo content for AS Freelancer Theme v1.0.0 matching design/demo/index.html. Seeded via as-freelancer:seed-demo and exported to Initialisation/data.xml.",
+  "site": {
+    "identifier": "as-freelancer",
+    "base": "/",
+    "websiteTitle": "Alex Carter — Freelancer Portfolio",
+    "dependencies": [
+      "as/as-freelancer-theme",
+      "typo3/seo-sitemap",
+      "typo3/form"
+    ]
+  },
+  "pages": [
+    {
+      "key": "home",
+      "title": "Home",
+      "slug": "/",
+      "backend_layout": "pagets__freelancer_home",
+      "backend_layout_next_level": "pagets__freelancer_default",
+      "is_siteroot": 1,
+      "nav_hide": 0,
+      "description": "Modern animated freelancer portfolio theme for TYPO3. Home, about, services, portfolio, pricing, blog and contact pages.",
+      "elements": [
+        {
+          "CType": "asft_hero",
+          "colPos": 2,
+          "tx_asft_badge": "Available for new projects",
+          "header": "I build",
+          "tx_asft_rotating_words": "websites, brands, online shops, experiences",
+          "tx_asft_header_line2": "people remember.",
+          "bodytext": "<p>I'm Alex Carter — a freelance designer &amp; developer helping brands launch fast, beautiful, conversion-focused websites. Demo content: any freelancer replaces name, photo and text in the TYPO3 backend.</p>",
+          "tx_asft_link_label": "See my work →",
+          "tx_asft_link": "@page:portfolio",
+          "tx_asft_link2_label": "View pricing",
+          "tx_asft_link2": "@page:pricing",
+          "tx_asft_marquee": "Web Design, TYPO3 Development, Branding, E-commerce, SEO, UI / UX",
+          "items": [
+            {
+              "title": "120+",
+              "subtitle": "Projects delivered"
+            },
+            {
+              "title": "8 yrs",
+              "subtitle": "Experience"
+            },
+            {
+              "title": "98%",
+              "subtitle": "Happy clients"
+            }
+          ]
+        },
+        {
+          "CType": "asft_services",
+          "colPos": 0,
+          "subheader": "What I do",
+          "header": "Services that move\nyour business forward",
+          "items": [
+            {
+              "title": "Web Design",
+              "bodytext": "Modern, conversion-focused websites designed around your brand and your customers.",
+              "tags": "UI/UX, Figma, Responsive"
+            },
+            {
+              "title": "TYPO3 Development",
+              "bodytext": "Fast, secure TYPO3 builds — custom extensions, content blocks and clean Fluid templates.",
+              "tags": "TYPO3 v12–v14, PHP, Extbase"
+            },
+            {
+              "title": "E-commerce",
+              "bodytext": "Shops that sell: product pages, checkout and payments tuned for conversion.",
+              "tags": "Shop, Payments, CRO"
+            },
+            {
+              "title": "Branding",
+              "bodytext": "Logos and visual identities that make small businesses look established.",
+              "tags": "Logo, Identity, Guidelines"
+            },
+            {
+              "title": "SEO & Speed",
+              "bodytext": "Technical SEO, Core Web Vitals and accessibility so Google — and people — love your site.",
+              "tags": "SEO, CWV, A11y"
+            },
+            {
+              "title": "Care & Support",
+              "bodytext": "Updates, backups, monitoring and small improvements, handled for you monthly.",
+              "tags": "Maintenance, Security, Support"
+            }
+          ]
+        },
+        {
+          "CType": "asft_projects",
+          "colPos": 0,
+          "subheader": "Selected work",
+          "header": "Recent projects",
+          "tx_asft_show_filters": 0,
+          "tx_asft_item_limit": 4,
+          "items": [
+            {
+              "title": "Lumen Studio",
+              "subtitle": "Brand site for a photography studio",
+              "category": "web",
+              "category_label": "Websites",
+              "image": "proj1.jpg",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Northwind Coffee",
+              "subtitle": "E-commerce shop, +64% online sales",
+              "category": "shop",
+              "category_label": "E-commerce",
+              "image": "proj2.jpg",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Atlas Legal",
+              "subtitle": "Corporate site with client portal",
+              "category": "web",
+              "category_label": "Websites",
+              "image": "proj3.jpg",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Bloom Cosmetics",
+              "subtitle": "Identity & packaging refresh",
+              "category": "brand",
+              "category_label": "Branding",
+              "image": "proj4.jpg",
+              "link": "@page:contact"
+            }
+          ]
+        },
+        {
+          "CType": "asft_testimonials",
+          "colPos": 0,
+          "subheader": "Client love",
+          "header": "Client testimonials",
+          "header_layout": 100,
+          "items": [
+            {
+              "bodytext": "Alex rebuilt our site and enquiries doubled in the first month. Fast, honest, brilliant.",
+              "title": "Sarah Miller",
+              "subtitle": "Lumen Studio"
+            },
+            {
+              "bodytext": "The rare freelancer who designs beautifully and ships clean code. Our shop finally converts.",
+              "title": "Jonas Weber",
+              "subtitle": "Northwind Coffee"
+            },
+            {
+              "bodytext": "Clear communication, on time, and the site is lightning fast. Highly recommended.",
+              "title": "Emma Laurent",
+              "subtitle": "Maison Hotel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "title": "About",
+      "slug": "/about",
+      "backend_layout": "pagets__freelancer_default",
+      "nav_hide": 0,
+      "description": "About Alex Carter — freelance web designer and TYPO3 developer.",
+      "elements": [
+        {
+          "CType": "asft_services",
+          "colPos": 0,
+          "subheader": "About me",
+          "header": "Designer by eye,\ndeveloper by craft.",
+          "header_layout": 1,
+          "bodytext": "<p>Eight years helping startups, agencies and creators turn ideas into websites that load fast, rank well and convert visitors into customers. Every block on this page is editable theme content.</p>",
+          "items": [
+            {
+              "title": "Design",
+              "bodytext": "Brand identity, UI/UX, design systems and prototypes that feel effortless.",
+              "tags": "Figma, Branding, UX"
+            },
+            {
+              "title": "Development",
+              "bodytext": "TYPO3, PHP and modern front-end builds with clean, maintainable code.",
+              "tags": "TYPO3, PHP, JavaScript"
+            },
+            {
+              "title": "Growth",
+              "bodytext": "SEO, performance and accessibility baked in from day one — not bolted on.",
+              "tags": "SEO, Speed, A11y"
+            }
+          ]
+        },
+        {
+          "CType": "asft_stats",
+          "colPos": 0,
+          "header_layout": 100,
+          "items": [
+            {
+              "title": "120+",
+              "subtitle": "Projects"
+            },
+            {
+              "title": "40+",
+              "subtitle": "Clients"
+            },
+            {
+              "title": "12",
+              "subtitle": "Countries"
+            },
+            {
+              "title": "15",
+              "subtitle": "Awards"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "title": "Services",
+      "slug": "/services",
+      "backend_layout": "pagets__freelancer_default",
+      "nav_hide": 0,
+      "description": "Web design, TYPO3 development, e-commerce, branding, SEO and ongoing support.",
+      "elements": [
+        {
+          "CType": "asft_services",
+          "colPos": 0,
+          "subheader": "Services",
+          "header": "Everything your website\nneeds to grow",
+          "header_layout": 1,
+          "items": [
+            {
+              "title": "Web Design",
+              "bodytext": "Modern, conversion-focused websites designed around your brand and your customers.",
+              "tags": "UI/UX, Figma, Responsive"
+            },
+            {
+              "title": "TYPO3 Development",
+              "bodytext": "Fast, secure TYPO3 builds — custom extensions, content blocks and clean Fluid templates.",
+              "tags": "TYPO3 v12–v14, PHP, Extbase"
+            },
+            {
+              "title": "E-commerce",
+              "bodytext": "Shops that sell: product pages, checkout and payments tuned for conversion.",
+              "tags": "Shop, Payments, CRO"
+            },
+            {
+              "title": "Branding",
+              "bodytext": "Logos and visual identities that make small businesses look established.",
+              "tags": "Logo, Identity, Guidelines"
+            },
+            {
+              "title": "SEO & Speed",
+              "bodytext": "Technical SEO, Core Web Vitals and accessibility so Google — and people — love your site.",
+              "tags": "SEO, CWV, A11y"
+            },
+            {
+              "title": "Care & Support",
+              "bodytext": "Updates, backups, monitoring and small improvements, handled for you monthly.",
+              "tags": "Maintenance, Security, Support"
+            }
+          ]
+        },
+        {
+          "CType": "asft_faq",
+          "colPos": 0,
+          "header": "Questions, answered",
+          "items": [
+            {
+              "title": "How long does a website take?",
+              "bodytext": "Most business sites launch in 2–4 weeks. Shops and custom builds take 4–8 weeks depending on scope."
+            },
+            {
+              "title": "Do you work remotely?",
+              "bodytext": "Yes — clients across Europe and beyond, with video calls in English or German."
+            },
+            {
+              "title": "Can I edit the site myself?",
+              "bodytext": "Absolutely. You get a CMS training session and simple editing blocks for every section."
+            },
+            {
+              "title": "What do you need to start?",
+              "bodytext": "A short call, your logo/content if you have it, and 50% deposit. I handle the rest."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "portfolio",
+      "title": "Portfolio",
+      "slug": "/portfolio",
+      "backend_layout": "pagets__freelancer_default",
+      "nav_hide": 0,
+      "description": "Selected websites, branding and e-commerce projects.",
+      "elements": [
+        {
+          "CType": "asft_projects",
+          "colPos": 0,
+          "subheader": "Portfolio",
+          "header": "Work I'm proud of",
+          "header_layout": 1,
+          "tx_asft_show_filters": 1,
+          "tx_asft_item_limit": 0,
+          "items": [
+            {
+              "title": "Lumen Studio",
+              "subtitle": "Brand site for a photography studio",
+              "category": "web",
+              "category_label": "Websites",
+              "image": "proj1.jpg",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Northwind Coffee",
+              "subtitle": "E-commerce shop, +64% online sales",
+              "category": "shop",
+              "category_label": "E-commerce",
+              "image": "proj2.jpg",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Atlas Legal",
+              "subtitle": "Corporate site with client portal",
+              "category": "web",
+              "category_label": "Websites",
+              "image": "proj3.jpg",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Bloom Cosmetics",
+              "subtitle": "Identity & packaging refresh",
+              "category": "brand",
+              "category_label": "Branding",
+              "image": "proj4.jpg",
+              "link": "@page:contact"
+            },
+            {
+              "title": "FitTrack App",
+              "subtitle": "Landing page, 40k signups",
+              "category": "web",
+              "category_label": "Websites",
+              "image": "proj5.jpg",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Maison Hotel",
+              "subtitle": "Booking site, multilingual",
+              "category": "shop",
+              "category_label": "E-commerce",
+              "image": "proj6.jpg",
+              "link": "@page:contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pricing",
+      "title": "Pricing",
+      "slug": "/pricing",
+      "backend_layout": "pagets__freelancer_default",
+      "nav_hide": 0,
+      "description": "Simple, honest packages with transparent pricing.",
+      "elements": [
+        {
+          "CType": "asft_pricing",
+          "colPos": 0,
+          "subheader": "Pricing",
+          "header": "Simple, honest packages",
+          "header_layout": 1,
+          "bodytext": "<p>Placeholder prices — the freelancer edits these in the backend. No hidden costs, ever.</p>",
+          "items": [
+            {
+              "title": "Starter",
+              "subtitle": "For landing pages & small sites",
+              "category": "€490",
+              "category_label": "one-time",
+              "bodytext": "5-page website\nMobile-first design\nContact form\nBasic SEO setup\n2 revision rounds",
+              "featured": 0,
+              "tags": "",
+              "link_label": "Start Starter",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Business",
+              "subtitle": "For growing companies",
+              "category": "€1,490",
+              "category_label": "one-time",
+              "bodytext": "Up to 15 pages\nCustom design system\nCMS training session\nSEO + speed optimisation\nBlog & newsletter\n30 days support",
+              "featured": 1,
+              "tags": "Most popular",
+              "link_label": "Start Business",
+              "link": "@page:contact"
+            },
+            {
+              "title": "Premium",
+              "subtitle": "Shops & custom builds",
+              "category": "€2,990",
+              "category_label": "from",
+              "bodytext": "E-commerce or custom app\nPayments & integrations\nMultilingual setup\nAnalytics dashboard\n90 days priority support",
+              "featured": 0,
+              "tags": "",
+              "link_label": "Start Premium",
+              "link": "@page:contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "blog",
+      "title": "Blog",
+      "slug": "/blog",
+      "backend_layout": "pagets__freelancer_blog",
+      "nav_hide": 0,
+      "description": "Notes on design, code and growth.",
+      "elements": [
+        {
+          "CType": "news_newsliststicky",
+          "colPos": 0,
+          "subheader": "Blog",
+          "header": "Notes on design,\ncode & growth",
+          "header_layout": 1
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "title": "Contact",
+      "slug": "/contact",
+      "backend_layout": "pagets__freelancer_contact",
+      "nav_hide": 0,
+      "description": "Get in touch to start a project.",
+      "elements": [
+        {
+          "CType": "text",
+          "colPos": 0,
+          "frame_class": "asft-contact-piece",
+          "subheader": "Contact",
+          "header": "Let's build something\ngreat together",
+          "bodytext": "<p>Tell me about your project — I reply within one business day. Demo form: connect to TYPO3 Form Framework in the real theme.</p>"
+        },
+        {
+          "CType": "form_formframework",
+          "colPos": 0,
+          "frame_class": "asft-contact-piece",
+          "header": "Contact form",
+          "header_layout": 100,
+          "formPersistenceIdentifier": "EXT:as_freelancer_theme/Configuration/Form/contact.form.yaml"
+        }
+      ]
+    },
+    {
+      "key": "elements",
+      "title": "Elements",
+      "slug": "/elements",
+      "backend_layout": "pagets__freelancer_default",
+      "nav_hide": 1,
+      "description": "Showcase of theme content elements and containers for editors.",
+      "elements": [
+        {
+          "CType": "asft_hero",
+          "colPos": 0,
+          "header": "Element showcase",
+          "header_layout": 2,
+          "bodytext": "<p>Reference page for editors: hero, grids, accordion and tabs containers.</p>"
+        }
+      ]
+    },
+    {
+      "key": "imprint",
+      "title": "Imprint",
+      "slug": "/imprint",
+      "backend_layout": "pagets__freelancer_default",
+      "nav_hide": 1,
+      "description": "Legal notice and imprint.",
+      "elements": [
+        {
+          "CType": "text",
+          "colPos": 0,
+          "subheader": "Legal",
+          "header": "Imprint",
+          "bodytext": "<p><strong>Demo placeholder — replace with your own legal details in the TYPO3 backend.</strong></p><h3>Responsible for content</h3><p>Alex Carter Studio<br>Example Street 12<br>10115 Berlin, Germany</p><h3>Contact</h3><p>Email: hello@example.com</p><h3>VAT ID</h3><p>DE000000000 (placeholder)</p>"
+        }
+      ]
+    },
+    {
+      "key": "privacy",
+      "title": "Privacy",
+      "slug": "/privacy",
+      "backend_layout": "pagets__freelancer_default",
+      "nav_hide": 1,
+      "description": "Privacy policy and GDPR information.",
+      "elements": [
+        {
+          "CType": "text",
+          "colPos": 0,
+          "subheader": "Legal",
+          "header": "Privacy Policy",
+          "bodytext": "<p><strong>Demo placeholder — adapt this privacy policy to your jurisdiction and business in the TYPO3 backend.</strong></p><h3>Zero external tracking</h3><p>All fonts (Fraunces &amp; Inter), stylesheets and animation scripts (GSAP and ScrollTrigger) are self-hosted with this theme. No requests are sent to external CDNs.</p><h3>Contact form</h3><p>When you submit the contact form, your name, email address and project message are processed solely to respond to your enquiry.</p><h3>Your rights</h3><p>Under the GDPR you have the right to access, rectify or erase your personal data at any time.</p>"
+        }
+      ]
+    }
+  ]
+}

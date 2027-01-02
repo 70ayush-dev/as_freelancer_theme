@@ -1,0 +1,4 @@
+tx_asft_project
+,uid,pid,title,slug,teaser,client,year,services,category,hidden,deleted,sorting
+,1,1,Site Alpha,site-alpha,Teaser A,Client A,2025,Design,websites,0,0,10
+,2,1,Brand Beta,brand-beta,Teaser B,Client B,2024,Branding,branding,0,0,20

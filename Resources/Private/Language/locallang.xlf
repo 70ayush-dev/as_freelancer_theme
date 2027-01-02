@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="EXT:as_freelancer_theme/Resources/Private/Language/locallang.xlf" product-name="as_freelancer_theme">
+    <header/>
+    <body>
+      <trans-unit id="skip.toContent"><source>Skip to content</source></trans-unit>
+      <trans-unit id="header.homeAria"><source>%s — Home</source></trans-unit>
+      <trans-unit id="header.ctaLabel"><source>Hire me</source></trans-unit>
+      <trans-unit id="nav.main"><source>Main navigation</source></trans-unit>
+      <trans-unit id="nav.footer"><source>Footer navigation</source></trans-unit>
+      <trans-unit id="nav.language"><source>Language switcher</source></trans-unit>
+      <trans-unit id="nav.toggle"><source>Menu</source></trans-unit>
+      <trans-unit id="nav.home"><source>Home</source></trans-unit>
+      <trans-unit id="nav.breadcrumb"><source>Breadcrumb</source></trans-unit>
+      <trans-unit id="theme.toggleDarkMode"><source>Toggle dark mode</source></trans-unit>
+      <trans-unit id="profile.aria"><source>Freelancer profile card</source></trans-unit>
+      <trans-unit id="profile.photoNote"><source>Your photo here</source></trans-unit>
+      <trans-unit id="profile.stats.projects"><source>Projects</source></trans-unit>
+      <trans-unit id="profile.stats.experience"><source>Experience</source></trans-unit>
+      <trans-unit id="projects.filterAll"><source>All</source></trans-unit>
+      <trans-unit id="projects.filterAria"><source>Filter projects by category</source></trans-unit>
+      <trans-unit id="projects.askAbout"><source>Ask about %s</source></trans-unit>
+      <trans-unit id="projects.category.websites"><source>Websites</source></trans-unit>
+      <trans-unit id="projects.category.ecommerce"><source>E-commerce</source></trans-unit>
+      <trans-unit id="projects.category.branding"><source>Branding</source></trans-unit>
+      <trans-unit id="projects.viewCase"><source>View case study</source></trans-unit>
+      <trans-unit id="projects.backToPortfolio"><source>Back to portfolio</source></trans-unit>
+      <trans-unit id="projects.meta.client"><source>Client</source></trans-unit>
+      <trans-unit id="projects.meta.year"><source>Year</source></trans-unit>
+      <trans-unit id="projects.meta.services"><source>Services</source></trans-unit>
+      <trans-unit id="projects.meta.website"><source>Live website</source></trans-unit>
+      <trans-unit id="projects.visitLive"><source>Visit site</source></trans-unit>
+      <trans-unit id="projects.moreProjects"><source>More projects</source></trans-unit>
+      <trans-unit id="projects.prev"><source>Previous project</source></trans-unit>
+      <trans-unit id="projects.next"><source>Next project</source></trans-unit>
+      <trans-unit id="testimonials.prev"><source>Previous testimonial</source></trans-unit>
+      <trans-unit id="testimonials.next"><source>Next testimonial</source></trans-unit>
+      <trans-unit id="blog.readMore"><source>Read more</source></trans-unit>
+      <trans-unit id="blog.backToBlog"><source>Back to blog</source></trans-unit>
+      <trans-unit id="blog.empty"><source>No articles published yet.</source></trans-unit>
+      <trans-unit id="form.gdprPrefix"><source>I agree to the processing of my inquiry according to the </source></trans-unit>
+      <trans-unit id="form.gdprLink"><source>Privacy Policy</source></trans-unit>
+      <trans-unit id="form.gdprSuffix"><source>.</source></trans-unit>
+      <trans-unit id="footer.headline"><source>Have an idea?</source></trans-unit>
+      <trans-unit id="footer.ctaLabel"><source>Let's talk →</source></trans-unit>
+      <trans-unit id="social.linkedin"><source>LinkedIn</source></trans-unit>
+      <trans-unit id="social.github"><source>GitHub</source></trans-unit>
+      <trans-unit id="social.dribbble"><source>Dribbble</source></trans-unit>
+      <trans-unit id="social.instagram"><source>Instagram</source></trans-unit>
+    </body>
+  </file>
+</xliff>

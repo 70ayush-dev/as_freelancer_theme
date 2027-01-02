@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="ContentElement" />
+<f:section name="Main">
+    <div class="testi reveal" data-testimonials>
+        <f:if condition="{data.subheader}"><p class="eyebrow testi-eyebrow">{data.subheader}</p></f:if>
+        <f:if condition="{data.header} && {data.header_layout} != 100"><h2 class="sr-only">{data.header}</h2></f:if>
+        <f:for each="{items}" as="item" iteration="it">
+            <blockquote data-slide<f:if condition="{it.isFirst}"> id="quote"</f:if><f:if condition="!{it.isFirst}"> hidden</f:if>>&ldquo;{item.bodytext}&rdquo;</blockquote>
+            <p class="testi-author" data-slide data-testi-author<f:if condition="{it.isFirst}"> id="qauthor"</f:if><f:if condition="!{it.isFirst}"> hidden</f:if>>{item.title}<f:if condition="{item.subtitle}"> &mdash; {item.subtitle}</f:if></p>
+        </f:for>
+        <f:if condition="{items -> f:count()} > 1">
+            <div class="tnav">
+                <button type="button" data-testi-prev aria-label="{f:translate(key: 'testimonials.prev', extensionName: 'AsFreelancerTheme', default: 'Previous testimonial')}">&larr;</button>
+                <button type="button" data-testi-next aria-label="{f:translate(key: 'testimonials.next', extensionName: 'AsFreelancerTheme', default: 'Next testimonial')}">&rarr;</button>
+            </div>
+        </f:if>
+    </div>
+</f:section>
+</html>

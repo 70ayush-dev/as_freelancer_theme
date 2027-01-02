@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers" data-namespace-typo3-fluid="true">
+<article class="card blogcard reveal spot">
+    <n:link newsItem="{newsItem}" settings="{settings}" class="blog-card-link">
+        <f:if condition="{newsItem.mediaPreviews}">
+            <f:then>
+                <f:image image="{newsItem.mediaPreviews.0}" maxWidth="800" alt="{newsItem.title}" loading="eager" />
+            </f:then>
+            <f:else>
+                <f:if condition="{newsItem.media}">
+                    <f:then>
+                        <f:image image="{newsItem.media.0}" maxWidth="800" alt="{newsItem.title}" loading="eager" />
+                    </f:then>
+                    <f:else>
+                        <img src="/fileadmin/as_freelancer_theme/blog1.jpg" alt="{newsItem.title}" loading="lazy" />
+                    </f:else>
+                </f:if>
+            </f:else>
+        </f:if>
+        <f:if condition="{newsItem.firstCategory}">
+            <p class="eyebrow" style="margin-top:18px">{newsItem.firstCategory.title}</p>
+        </f:if>
+        <h3>{newsItem.title}</h3>
+    </n:link>
+    <f:if condition="{newsItem.teaser}">
+        <p>{newsItem.teaser}</p>
+    </f:if>
+    <p style="margin-top:16px">
+        <n:link newsItem="{newsItem}" settings="{settings}" class="btn ghost" aria-label="{f:translate(key: 'blog.readMore', extensionName: 'AsFreelancerTheme', default: 'Read more')}: {newsItem.title}">
+            <f:translate key="blog.readMore" extensionName="AsFreelancerTheme" default="Read more" /> &rarr;
+        </n:link>
+    </p>
+</article>
+</html>

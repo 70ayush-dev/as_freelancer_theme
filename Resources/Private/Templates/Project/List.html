@@ -1,0 +1,59 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{data.frame_class} == 'asft-routing-only'">
+    <f:then><div class="asft-routing-only" hidden aria-hidden="true"></div></f:then>
+    <f:else>
+<section class="sec asft-project-list">
+    <f:if condition="{data.header} || {data.subheader}">
+        <div class="sec-head reveal">
+            <div>
+                <f:if condition="{data.subheader} && {data.subheader} != 'asft-routing-only'"><span class="eyebrow">{data.subheader}</span></f:if>
+                <f:if condition="{data.header}"><h2>{data.header}</h2></f:if>
+                <f:if condition="{data.bodytext}"><p class="lead">{data.bodytext}</p></f:if>
+            </div>
+            <f:if condition="{data.tx_asft_link_label} && {data.tx_asft_link}">
+                <f:link.typolink parameter="{data.tx_asft_link}" class="link">{data.tx_asft_link_label}</f:link.typolink>
+            </f:if>
+        </div>
+    </f:if>
+
+    <f:if condition="{showFilters} && {categories -> f:count()} > 1">
+        <div class="filters reveal" role="tablist" aria-label="{f:translate(key: 'projects.filterAria', extensionName='as_freelancer_theme')}">
+            <button type="button" class="pill active" data-filter="all" aria-pressed="true">{f:translate(key: 'projects.filterAll', extensionName='as_freelancer_theme')}</button>
+            <f:for each="{categories}" as="cat">
+                <button type="button" class="pill" data-filter="{cat}" aria-pressed="false">{f:translate(key: 'projects.category.{cat}', extensionName='as_freelancer_theme', default: cat)}</button>
+            </f:for>
+        </div>
+    </f:if>
+
+    <div class="pgrid">
+        <f:for each="{projects}" as="project">
+            <article class="pcard reveal" data-cat="{project.category}">
+                <f:link.action action="show" arguments="{project: project}" class="pcard-link">
+                    <div class="pthumb">
+                        <f:if condition="{project.mainImage}">
+                            <f:then>
+                                <f:image image="{project.mainImage}" width="800c" height="540c" alt="{project.title}" loading="lazy" />
+                            </f:then>
+                            <f:else>
+                                <div class="pthumb-placeholder" aria-hidden="true"></div>
+                            </f:else>
+                        </f:if>
+                        <span class="pcat">{f:translate(key: 'projects.category.{project.category}', extensionName='as_freelancer_theme', default: project.category)}</span>
+                    </div>
+                    <div class="pbody">
+                        <div class="pmeta-row">
+                            <f:if condition="{project.client}"><span>{project.client}</span></f:if>
+                            <f:if condition="{project.year}"><span>{project.year}</span></f:if>
+                        </div>
+                        <h3>{project.title}</h3>
+                        <f:if condition="{project.teaser}"><p>{project.teaser}</p></f:if>
+                        <span class="pcard-more">{f:translate(key: 'projects.viewCase', extensionName='as_freelancer_theme')} &rarr;</span>
+                    </div>
+                </f:link.action>
+            </article>
+        </f:for>
+    </div>
+</section>
+    </f:else>
+</f:if>
+</html>

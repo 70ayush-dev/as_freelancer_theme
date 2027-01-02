@@ -1,0 +1,46 @@
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          finishersDefinition:
+            SiteEmail:
+              implementationClassName: AS\AsFreelancerTheme\Form\Finishers\SiteEmailFinisher
+              formEditor:
+                iconIdentifier: form-finisher
+                label: 'Site Email'
+                predefinedDefaults:
+                  options:
+                    subject: ''
+                    senderAddress: ''
+                    senderName: ''
+                    replyToAddress: ''
+            SiteConfirmation:
+              implementationClassName: AS\AsFreelancerTheme\Form\Finishers\SiteConfirmationFinisher
+              formEditor:
+                iconIdentifier: form-finisher
+                label: 'Site Confirmation'
+                predefinedDefaults:
+                  options:
+                    message: ''
+              options:
+                templateName: Confirmation
+                templateRootPaths:
+                  10: 'EXT:form/Resources/Private/Frontend/Templates/Finishers/Confirmation/'
+                layoutRootPaths:
+                  10: 'EXT:form/Resources/Private/Frontend/Layout/Finishers/Confirmation/'
+                partialRootPaths:
+                  10: 'EXT:form/Resources/Private/Frontend/Partials/Finishers/Confirmation/'
+          formElementsDefinition:
+            Form:
+              renderingOptions:
+                translation:
+                  translationFiles:
+                    140: 'EXT:as_freelancer_theme/Resources/Private/Language/locallang.xlf'
+                partialRootPaths:
+                  140: 'EXT:as_freelancer_theme/Resources/Private/Form/Frontend/Partials/'
+      persistenceManager:
+        allowedFileMounts:
+          140: '1:/form_definitions/'
+        allowSaveToExtensionPaths: false
+        allowDeleteFromExtensionPaths: false

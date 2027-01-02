@@ -1,0 +1,39 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="ContentElement" />
+<f:section name="Main">
+    <f:render partial="Content/SectionHead" arguments="{data: data}" />
+    <f:if condition="{items}">
+        <f:variable name="statGridClass" value="stat-cards reveal" />
+        <f:if condition="{data.frame_class} == 'asft-dark'">
+            <f:variable name="statGridClass" value="stat-cards stat-cards--dark reveal" />
+        </f:if>
+        <div class="{statGridClass}">
+            <f:for each="{items}" as="stat">
+                <f:variable name="cardClass" value="stat-card" />
+                <f:if condition="{stat.featured}">
+                    <f:variable name="cardClass" value="stat-card stat-card--violet" />
+                </f:if>
+                <article class="{cardClass}">
+                    <f:if condition="{stat.tags.0}">
+                        <span class="stat-card__icon" aria-hidden="true">{stat.tags.0}</span>
+                    </f:if>
+                    <p class="stat-card__value">
+                        <f:if condition="{stat.countNumber} !== null">
+                            <f:then>
+                                <span class="count stat-card__count" data-to="{stat.countNumber}">{stat.countNumber}</span><span class="stat-card__suffix">{stat.countSuffix}</span>
+                            </f:then>
+                            <f:else><span class="stat-card__plain">{stat.title}</span></f:else>
+                        </f:if>
+                    </p>
+                    <f:if condition="{stat.subtitle}">
+                        <p class="stat-card__label">{stat.subtitle}</p>
+                    </f:if>
+                    <f:if condition="{stat.bodytext}">
+                        <p class="stat-card__desc">{stat.bodytext -> f:format.stripTags()}</p>
+                    </f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+</f:section>
+</html>

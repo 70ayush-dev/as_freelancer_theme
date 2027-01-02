@@ -1,0 +1,75 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="ContentElement" />
+<f:section name="Main">
+    <f:render partial="Content/SectionHead" arguments="{data: data}" />
+    <div data-projects>
+        <f:if condition="{data.tx_asft_show_filters} && {categories}">
+            <div class="filters" role="group" aria-label="{f:translate(key: 'projects.filterAria', extensionName: 'AsFreelancerTheme', default: 'Filter projects')}">
+                <button type="button" class="on" data-filter="all" aria-pressed="true"><f:translate key="projects.filterAll" extensionName="AsFreelancerTheme" default="All" /></button>
+                <f:for each="{categories}" as="catLabel" key="catKey">
+                    <button type="button" data-filter="{catKey}" aria-pressed="false">{catLabel}</button>
+                </f:for>
+            </div>
+        </f:if>
+        <f:variable name="projectCount" value="{items -> f:count()}" />
+        <f:if condition="{items}">
+            <div class="asft-proj-deck" data-proj-deck tabindex="0" role="region" aria-label="{f:translate(key: 'projects.deckAria', extensionName: 'AsFreelancerTheme', default: 'Recent projects gallery')}">
+                <div class="proj-deck-stage" data-proj-stage>
+                    <f:for each="{items}" as="item" iteration="it">
+                        <f:variable name="resolvedLink" value="" />
+                        <f:if condition="{item.link}">
+                            <f:variable name="resolvedLink">{f:uri.typolink(parameter: item.link)}</f:variable>
+                            <f:if condition="!{resolvedLink}">
+                                <f:variable name="resolvedLink" value="{item.link}" />
+                            </f:if>
+                        </f:if>
+                        <article class="proj-deck-card"
+                                 data-proj-card
+                                 data-cat="{item.category}"
+                                 data-index="{it.index}"
+                                 data-title="{item.title}"
+                                 data-subtitle="{item.subtitle}"
+                                 data-category="{item.category}"
+                                 data-link="{resolvedLink}">
+                            <div class="proj-deck-media">
+                                <f:if condition="{item.image}">
+                                    <f:then>
+                                        <f:image image="{item.image}" alt="{item.title}" loading="{f:if(condition: '{it.cycle} <= 2', then: 'eager', else: 'lazy')}" maxWidth="960" />
+                                    </f:then>
+                                    <f:else>
+                                        <div class="proj-deck-placeholder" aria-hidden="true"><span>{it.cycle}</span></div>
+                                    </f:else>
+                                </f:if>
+                            </div>
+                        </article>
+                    </f:for>
+                </div>
+
+                <div class="proj-deck-footer">
+                    <div class="proj-deck-info" data-proj-info>
+                        <div class="proj-deck-counter" data-proj-counter>01 / {f:if(condition: '{projectCount} < 10', then: '0{projectCount}', else: '{projectCount}')}</div>
+                        <div class="proj-deck-title-row">
+                            <h3 data-proj-title>{items.0.title}</h3>
+                            <span class="proj-deck-arrow" aria-hidden="true">&#8599;</span>
+                        </div>
+                        <p class="proj-deck-sub" data-proj-sub>{items.0.subtitle}</p>
+                        <div class="proj-deck-cat" data-proj-cat>{items.0.category}</div>
+                    </div>
+                    <div class="proj-deck-controls">
+                        <a class="btn primary proj-deck-cta" data-proj-cta href="{f:if(condition: items.0.link, then: '{f:uri.typolink(parameter: items.0.link)}', else: '#')}">
+                            <f:translate key="projects.viewProject" extensionName="AsFreelancerTheme" default="View project" /> &rarr;
+                        </a>
+                        <button type="button" class="proj-deck-btn" data-proj-prev aria-label="{f:translate(key: 'projects.prev', extensionName: 'AsFreelancerTheme', default: 'Previous project')}">&larr;</button>
+                        <button type="button" class="proj-deck-btn" data-proj-next aria-label="{f:translate(key: 'projects.next', extensionName: 'AsFreelancerTheme', default: 'Next project')}">&rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </f:if>
+    </div>
+    <f:if condition="{data.tx_asft_link_label}">
+        <div class="actions">
+            <f:link.typolink parameter="{data.tx_asft_link}" class="btn ghost magnetic">{data.tx_asft_link_label}</f:link.typolink>
+        </div>
+    </f:if>
+</f:section>
+</html>

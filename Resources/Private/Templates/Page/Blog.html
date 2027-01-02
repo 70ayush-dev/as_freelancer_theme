@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Page" />
+<f:section name="Main">
+    <div class="page-inner">
+        <f:if condition="{data.slug} != '/blog/article' && {data.slug} != '/de/blog/artikel' && {data.slug} != '/fr/blog/article'">
+            <h1 class="sr-only">{data.title}</h1>
+        </f:if>
+        <f:render partial="Page/Content" arguments="{_all}" />
+    </div>
+</f:section>
+</html>

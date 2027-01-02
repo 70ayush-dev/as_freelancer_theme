@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="messages" product-name="as_freelancer_theme">
+    <header/>
+    <body>
+      <trans-unit id="llms.location"><source>Location</source></trans-unit>
+      <trans-unit id="llms.contact"><source>Contact</source></trans-unit>
+    </body>
+  </file>
+</xliff>

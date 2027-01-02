@@ -1,0 +1,11 @@
+# {site.configuration.websiteTitle}
+> {site.settings.freelancer.role -> f:format.raw()} — {site.settings.freelancer.tagline -> f:format.raw()}
+
+Location: {site.settings.freelancer.location}
+Contact: {site.settings.freelancer.email}
+
+## Pages
+{llmsPageLines}
+
+## Optional
+This file helps AI assistants summarize this freelancer portfolio. Replace demo copy in the TYPO3 backend.

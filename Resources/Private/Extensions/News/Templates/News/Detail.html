@@ -1,0 +1,45 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers" xmlns:asft="http://typo3.org/ns/AS/AsFreelancerTheme/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Detail" />
+<f:section name="content">
+    <f:if condition="{newsItem}">
+        <article class="sec case-detail news-detail">
+            <f:if condition="{settings.backPid}">
+                <div class="case-back">
+                    <f:link.page pageUid="{settings.backPid}" class="btn ghost">&larr; <f:translate key="blog.backToBlog" extensionName="AsFreelancerTheme" default="Back to blog" /></f:link.page>
+                </div>
+            </f:if>
+            <header class="case-hero reveal">
+                <div class="case-eyebrow">
+                    <f:if condition="{newsItem.firstCategory}"><span class="badge">{newsItem.firstCategory.title}</span></f:if>
+                    <time class="case-year" datetime="{f:format.date(date: newsItem.datetime, format: 'Y-m-d')}">{f:format.date(date: newsItem.datetime, format: 'M j, Y')}</time>
+                    <f:if condition="{newsItem.author}"><span class="case-year">&middot; {newsItem.author}</span></f:if>
+                </div>
+                <h1>{newsItem.title}</h1>
+                <f:if condition="{newsItem.teaser}"><p class="lead">{newsItem.teaser}</p></f:if>
+            </header>
+
+            <f:if condition="{newsItem.mediaNonPreviews}">
+                <f:then>
+                    <figure class="case-cover reveal">
+                        <f:media file="{newsItem.mediaNonPreviews.0}" width="1200" alt="{newsItem.title}" />
+                    </figure>
+                </f:then>
+                <f:else>
+                    <f:if condition="{newsItem.mediaPreviews}">
+                        <figure class="case-cover reveal">
+                            <f:media file="{newsItem.mediaPreviews.0}" width="1200" alt="{newsItem.title}" />
+                        </figure>
+                    </f:if>
+                </f:else>
+            </f:if>
+
+            <div class="case-body prose reveal">
+                <f:format.html>{newsItem.bodytext}</f:format.html>
+            </div>
+            <f:if condition="{newsItem}">
+                <script type="application/ld+json"><asft:articleJsonLd newsItem="{newsItem}" /></script>
+            </f:if>
+        </article>
+    </f:if>
+</f:section>
+</html>

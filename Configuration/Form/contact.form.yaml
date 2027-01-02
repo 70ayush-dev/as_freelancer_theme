@@ -1,0 +1,89 @@
+renderingOptions:
+  submitButtonLabel: 'Send message →'
+  privacyPageUid: 0
+type: Form
+identifier: asft-contact
+label: 'Freelancer Contact Form'
+prototypeName: standard
+finishers:
+  - identifier: SiteEmail
+    options:
+      subject: 'New project inquiry from {name}'
+      senderAddress: '{email}'
+      senderName: '{name}'
+      replyToAddress: '{email}'
+  - identifier: SiteConfirmation
+    options:
+      templateName: Confirmation
+      message: 'Message sent ✓ — Thanks for reaching out. I will reply within one business day.'
+renderables:
+  - renderingOptions:
+      previousButtonLabel: 'Previous'
+      nextButtonLabel: 'Next'
+    type: Page
+    identifier: page-1
+    label: ''
+    renderables:
+      - type: Honeypot
+        identifier: website-hp
+        label: ''
+      - type: Text
+        identifier: name
+        label: 'Your name'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            autocomplete: name
+            placeholder: 'Your name'
+        validators:
+          - identifier: NotEmpty
+      - type: Email
+        identifier: email
+        label: 'Email address'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            autocomplete: email
+            placeholder: 'Email address'
+        validators:
+          - identifier: NotEmpty
+          - identifier: EmailAddress
+      - type: SingleSelect
+        identifier: project-type
+        label: 'Project type'
+        properties:
+          prependOptionLabel: ''
+          options:
+            'New website': 'New website'
+            'Redesign': 'Redesign'
+            'E-commerce': 'E-commerce'
+            'Branding': 'Branding'
+            'Other': 'Other'
+      - type: SingleSelect
+        identifier: budget
+        label: 'Budget'
+        properties:
+          prependOptionLabel: ''
+          options:
+            'Budget: €500–1k': 'Budget: €500–1k'
+            '€1k–3k': '€1k–3k'
+            '€3k–10k': '€3k–10k'
+            '€10k+': '€10k+'
+      - type: Textarea
+        identifier: message
+        label: 'Message'
+        properties:
+          fluidAdditionalAttributes:
+            required: required
+            placeholder: 'Tell me about your project…'
+        validators:
+          - identifier: NotEmpty
+      - type: Checkbox
+        identifier: gdpr-consent
+        label: 'I agree to the privacy policy and consent to being contacted about my enquiry.'
+        properties:
+          isGdprConsent: true
+          fluidAdditionalAttributes:
+            required: required
+        validators:
+          - identifier: NotEmpty

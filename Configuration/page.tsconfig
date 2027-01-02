@@ -1,0 +1,2 @@
+# Hide theme CTypes globally; re-enabled by the as/as-freelancer-theme site set.
+TCEFORM.tt_content.CType.removeItems := addToList(asft_hero,asft_services,asft_projects,asft_stats,asft_testimonials,asft_pricing,asft_faq,asft_blog,asft_cta,asft_section,asft_grid2,asft_grid3)

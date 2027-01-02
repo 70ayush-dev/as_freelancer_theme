@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Page" />
+<f:section name="Main">
+    <div class="page-inner">
+        <f:variable name="showPageChrome" value="1" />
+        <f:if condition="{data.backend_layout} == 'pagets__freelancer_default' || {data.backend_layout} == 'pagets__freelancer_contact' || {data.backend_layout} == 'pagets__freelancer_blog' || {data.backend_layout} == 'pagets__freelancer_home'">
+            <f:variable name="showPageChrome" value="0" />
+        </f:if>
+        <f:if condition="{showPageChrome} && {data.slug} != '/elements' && {data.slug} != '/elemente' && {data.slug} != '/fr/elements'">
+            <f:then>
+                <div class="wrap"><h1 class="page-title reveal">{data.title}</h1></div>
+            </f:then>
+            <f:else>
+                <f:if condition="{data.backend_layout} != 'pagets__freelancer_home' && {data.slug} != '/blog/article' && {data.slug} != '/de/blog/artikel' && {data.slug} != '/fr/blog/article'">
+                    <h1 class="sr-only">{data.title}</h1>
+                </f:if>
+            </f:else>
+        </f:if>
+        <f:if condition="{showPageChrome} && {breadcrumb -> f:count()} > 1">
+            <nav class="breadcrumb wrap reveal" aria-label="{f:translate(key: 'nav.breadcrumb', extensionName='as_freelancer_theme')}">
+                <f:for each="{breadcrumb}" as="crumb" iteration="it">
+                    <f:if condition="{it.isLast}">
+                        <f:then><span aria-current="page">{crumb.title}</span></f:then>
+                        <f:else><a href="{crumb.link}">{crumb.title}</a><span class="bc-sep" aria-hidden="true">/</span></f:else>
+                    </f:if>
+                </f:for>
+            </nav>
+        </f:if>
+        <f:render partial="Page/Content" arguments="{_all}" />
+    </div>
+</f:section>
+</html>

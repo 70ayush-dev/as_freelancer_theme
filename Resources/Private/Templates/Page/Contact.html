@@ -1,0 +1,62 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Page" />
+<f:section name="Main">
+    <div class="page-inner page-contact">
+        <h1 class="sr-only">{data.title}</h1>
+        <section class="asft-section asft-core frame frame-default frame-type-contact_page asft-contact-shell">
+            <div class="wrap">
+                <div class="contact-grid">
+                    <div class="contact-main">
+                        <f:render partial="Page/Content" arguments="{_all}" />
+                    </div>
+                    <aside class="contact-aside">
+                        <div class="contact-card">
+                            <div class="contact-card-head">
+                                <f:if condition="{site.settings.freelancer.available}">
+                                    <span class="badge contact-badge"><span class="dot"></span>{site.settings.freelancer.availabilityLabel}</span>
+                                </f:if>
+                                <h2 class="contact-card-title">{site.settings.freelancer.name}<span class="contact-dot">.</span></h2>
+                                <f:if condition="{site.settings.freelancer.role}">
+                                    <p class="contact-card-role">{site.settings.freelancer.role}</p>
+                                </f:if>
+                            </div>
+                            <div class="contact-card-body">
+                                <f:if condition="{site.settings.freelancer.email}">
+                                    <a class="contact-card-item contact-card-email" href="mailto:{site.settings.freelancer.email}">
+                                        <span class="contact-ico" aria-hidden="true">&#9993;</span>
+                                        <span class="contact-meta">
+                                            <span class="contact-card-label">Email</span>
+                                            <strong>{site.settings.freelancer.email}</strong>
+                                        </span>
+                                        <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+                                    </a>
+                                </f:if>
+                                <div class="contact-card-sub">
+                                    <f:if condition="{site.settings.freelancer.phone}">
+                                        <a class="contact-card-item" href="tel:{site.settings.freelancer.phone}">
+                                            <span class="contact-ico" aria-hidden="true">&#9742;</span>
+                                            <span class="contact-meta">
+                                                <span class="contact-card-label">Phone</span>
+                                                <strong>{site.settings.freelancer.phone}</strong>
+                                            </span>
+                                        </a>
+                                    </f:if>
+                                    <f:if condition="{site.settings.freelancer.location}">
+                                        <div class="contact-card-item">
+                                            <span class="contact-ico" aria-hidden="true">&#127760;</span>
+                                            <span class="contact-meta">
+                                                <span class="contact-card-label">Location</span>
+                                                <strong>{site.settings.freelancer.location}</strong>
+                                            </span>
+                                        </div>
+                                    </f:if>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </div>
+</f:section>
+</html>

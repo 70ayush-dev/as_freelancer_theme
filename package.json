@@ -1,0 +1,18 @@
+{
+  "name": "as-freelancer-theme-e2e",
+  "private": true,
+  "scripts": {
+    "test:e2e": "node -e \"require('fs').mkdirSync('Build/E2E/artifacts',{recursive:true});require('fs').writeFileSync('Build/E2E/artifacts/diff-report.txt','')\" && playwright test -c Tests/E2E/playwright.config.ts --grep-invert header-nav-clearance",
+    "test:e2e:layout": "playwright test -c Tests/E2E/playwright.config.ts --grep header-nav-clearance",
+    "test:e2e:update-snapshots": "playwright test -c Tests/E2E/playwright.config.ts --update-snapshots",
+    "e2e:prepare": "php Build/Testing/ensure-public-webroot.php && php vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml --filter ExportE2eEnvironmentTest",
+    "lhci": "lhci autorun --config=.lighthouserc.cjs",
+    "lhci:mobile": "lhci autorun --config=.lighthouserc.mobile.cjs"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.49.0",
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}

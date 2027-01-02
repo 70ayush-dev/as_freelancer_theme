@@ -1,0 +1,64 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:asft="http://typo3.org/ns/AS/AsFreelancerTheme/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:variable name="pageDescription" value="{f:if(condition: data.description, then: data.description, else: site.settings.freelancer.seo.description)}" />
+<f:variable name="pageTitle" value="{f:if(condition: data.seo_title, then: data.seo_title, else: data.title)}" />
+<f:variable name="ogTitle" value="{f:if(condition: data.og_title, then: data.og_title, else: pageTitle)}" />
+<f:variable name="ogDescription" value="{f:if(condition: data.og_description, then: data.og_description, else: pageDescription)}" />
+<f:variable name="twitterTitle" value="{f:if(condition: data.twitter_title, then: data.twitter_title, else: ogTitle)}" />
+<f:variable name="twitterDescription" value="{f:if(condition: data.twitter_description, then: data.twitter_description, else: ogDescription)}" />
+<f:variable name="accent" value="{f:if(condition: site.settings.freelancer.theme.accentColor, then: site.settings.freelancer.theme.accentColor, else: '#6c3df4')}" />
+<f:variable name="absoluteUrl" value="{asft:absoluteCanonicalUrl(pageUid: data.uid)}" />
+<f:variable name="ogImage" value="{f:if(condition: data.og_image, then: data.og_image, else: site.settings.freelancer.seo.ogImage)}" />
+<f:variable name="ogImageAbsolute" value="{ogImage}" />
+<f:if condition="{ogImage}">
+    <f:variable name="ogImageAbsolute" value="{f:uri.typolink(parameter: ogImage, absolute: 1)}" />
+</f:if>
+
+<f:page.meta property="description">{pageDescription}</f:page.meta>
+<f:page.meta property="robots">index,follow</f:page.meta>
+<f:page.meta property="theme-color">{accent}</f:page.meta>
+<f:page.meta property="viewport">width=device-width, initial-scale=1</f:page.meta>
+
+<f:page.meta property="og:type">website</f:page.meta>
+<f:page.meta property="og:site_name">{site.settings.freelancer.name}</f:page.meta>
+<f:page.meta property="og:title">{ogTitle} | {site.settings.freelancer.name}</f:page.meta>
+<f:page.meta property="og:description">{ogDescription}</f:page.meta>
+<f:page.meta property="og:url">{absoluteUrl}</f:page.meta>
+<f:page.meta property="og:locale">{site.language.locale}</f:page.meta>
+<f:if condition="{ogImageAbsolute}">
+    <f:page.meta property="og:image">{ogImageAbsolute}</f:page.meta>
+</f:if>
+
+<f:page.meta property="twitter:card">summary_large_image</f:page.meta>
+<f:page.meta property="twitter:title">{twitterTitle} | {site.settings.freelancer.name}</f:page.meta>
+<f:page.meta property="twitter:description">{twitterDescription}</f:page.meta>
+<f:if condition="{ogImageAbsolute}">
+    <f:page.meta property="twitter:image">{ogImageAbsolute}</f:page.meta>
+</f:if>
+
+<f:if condition="{site.settings.freelancer.theme.darkModeDefault}">
+    <f:page.meta property="asft-theme-default">dark</f:page.meta>
+</f:if>
+<f:if condition="!{site.settings.freelancer.theme.animations}">
+    <f:page.meta property="asft-animations">off</f:page.meta>
+</f:if>
+
+<f:variable name="fontPair" value="{f:if(condition: site.settings.freelancer.theme.fontPair, then: site.settings.freelancer.theme.fontPair, else: 'fraunces-inter')}" />
+<f:variable name="fontDisplay" value="'Fraunces', Georgia, serif" />
+<f:variable name="fontSans" value="'Inter', system-ui, -apple-system, sans-serif" />
+<f:if condition="{fontPair} == 'playfair-jakarta'">
+    <f:variable name="fontDisplay" value="'Playfair Display', Georgia, serif" />
+    <f:variable name="fontSans" value="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" />
+</f:if>
+<f:if condition="{fontPair} == 'spacegrotesk-dmsans'">
+    <f:variable name="fontDisplay" value="'Space Grotesk', system-ui, sans-serif" />
+    <f:variable name="fontSans" value="'DM Sans', system-ui, -apple-system, sans-serif" />
+</f:if>
+
+<f:page.headerData>
+    <link rel="icon" href="{f:uri.resource(path: 'EXT:as_freelancer_theme/Resources/Public/Icons/Extension.svg')}" type="image/svg+xml" />
+    <style>:root{--accent:{accent};--violet:var(--accent);--violet-text:color-mix(in srgb,var(--accent) 88%,#16131f);--grad2:color-mix(in srgb,var(--accent) 40%,#d64f04);--font-display:{fontDisplay -> f:format.raw()};--font-sans:{fontSans -> f:format.raw()};}</style>
+    <f:if condition="{pageStructuredDataJson}">
+        <script type="application/ld+json">{pageStructuredDataJson -> f:format.raw()}</script>
+    </f:if>
+</f:page.headerData>
+</html>

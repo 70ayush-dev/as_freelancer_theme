@@ -1,0 +1,35 @@
+@import 'EXT:as_freelancer_theme/Configuration/BackendLayouts/*.tsconfig'
+
+RTE.default.preset = as_freelancer_theme
+
+mod.web_layout.tt_content.preview {
+  asft_hero = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Hero.html
+  asft_services = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Services.html
+  asft_projects = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Projects.html
+  asfreelancertheme_projectlist = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/ProjectList.html
+  asft_stats = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Stats.html
+  asft_testimonials = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Testimonials.html
+  asft_pricing = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Pricing.html
+  asft_faq = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Faq.html
+  asft_blog = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Blog.html
+  asft_cta = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Cta.html
+  asft_section = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Container.html
+  asft_grid2 = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Container.html
+  asft_grid3 = EXT:as_freelancer_theme/Resources/Private/Templates/ContentPreviews/Container.html
+}
+
+TCEFORM.tt_content {
+  # Hide core content elements that do not fit the theme design; keep header, text, textmedia, image, html, form_formframework, news_*, and all theme elements
+  CType.removeItems = menu_abstract,menu_categorized_content,menu_categorized_pages,menu_recently_updated,menu_related_pages,menu_section,menu_section_pages,menu_sitemap,menu_sitemap_pages,shortcut,div,textpic,list
+  frame_class.addItems.asft-surface = LLL:as_freelancer_theme.backend:frame_class.asft-surface
+  frame_class.addItems.asft-tint = LLL:as_freelancer_theme.backend:frame_class.asft-tint
+  frame_class.addItems.asft-dark = LLL:as_freelancer_theme.backend:frame_class.asft-dark
+}
+
+mod.wizards.newContentElement.wizardItems {
+  freelancer.before = freelancer_container,common,default,forms,plugins
+  freelancer_container.before = common,default,forms,plugins
+  common.show = header,text,textmedia,image,html,bullets,table,uploads,menu_subpages,menu_pages
+  special.show = html
+  menu.show =
+}

@@ -1,0 +1,76 @@
+{
+  "name": "as/as-freelancer-theme",
+  "type": "typo3-cms-extension",
+  "description": "AS Freelancer Theme - Modern animated freelancer portfolio theme for TYPO3 v14: Camino-style site set, classic TCA content elements, tx_asft_project portfolio records, EXT:news blog integration, EN/DE/FR localization, self-hosted fonts and GSAP motion, dark mode, GDPR EXT:form contact form, Schema.org JSON-LD, backend previews and one-click demo import.",
+  "license": "GPL-2.0-or-later",
+  "version": "1.0.0",
+  "keywords": [
+    "typo3",
+    "typo3-extension",
+    "theme",
+    "portfolio",
+    "freelancer",
+    "site-set",
+    "multilingual"
+  ],
+  "homepage": "https://github.com/70ayush-dev/as_freelancer_theme",
+  "support": {
+    "issues": "https://github.com/70ayush-dev/as_freelancer_theme/issues",
+    "source": "https://github.com/70ayush-dev/as_freelancer_theme"
+  },
+  "authors": [
+    {
+      "name": "Ayush Singh",
+      "email": "70ayush@gmail.com",
+      "homepage": "https://ayush404.in/",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+    "typo3/cms-core": "^14.0",
+    "typo3/cms-fluid": "^14.0",
+    "typo3/cms-frontend": "^14.0",
+    "typo3/cms-fluid-styled-content": "^14.0",
+    "typo3/cms-form": "^14.0",
+    "typo3/cms-impexp": "^14.0",
+    "typo3/cms-seo": "^14.0",
+    "georgringer/news": "^14.0",
+    "b13/container": "^3.2.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "AS\\AsFreelancerTheme\\": "Classes/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "AS\\AsFreelancerTheme\\Tests\\": "Tests/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "as_freelancer_theme"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true
+    }
+  },
+  "scripts": {
+    "test": [
+      "@test:unit",
+      "@test:functional"
+    ],
+    "test:unit": "php vendor/bin/phpunit -c Build/phpunit/UnitTests.xml",
+    "test:functional": "php vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml",
+    "test:e2e": "npm run e2e:prepare && npm run test:e2e"
+  },
+  "require-dev": {
+    "typo3/cms-backend": "^14.0",
+    "typo3/testing-framework": "^9.0",
+    "phpunit/phpunit": "^11"
+  }
+}

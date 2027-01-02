@@ -1,0 +1,41 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="ContentElement" />
+<f:section name="Main">
+    <f:render partial="Content/SectionHead" arguments="{data: data}" />
+    <f:if condition="{items}">
+        <div class="grid asft-services-grid">
+            <f:for each="{items}" as="item">
+                <article class="card srv-card reveal spot">
+                    <div class="srv-media srv-media-{item.indexPadded}">
+                        <f:if condition="{item.image}">
+                            <f:then>
+                                <f:image image="{item.image}" maxWidth="720" alt="{item.title}" loading="lazy" />
+                            </f:then>
+                            <f:else>
+                                <div class="srv-placeholder" aria-hidden="true">
+                                    <span>{item.indexPadded}</span>
+                                </div>
+                            </f:else>
+                        </f:if>
+                    </div>
+                    <div class="srv-body">
+                        <div class="num">{item.indexPadded}</div>
+                        <h3>{item.title}</h3>
+                        <f:if condition="{item.bodytext}"><p>{item.bodytext}</p></f:if>
+                        <f:if condition="{item.tags}">
+                            <div class="tags">
+                                <f:for each="{item.tags}" as="tag"><span>{tag}</span></f:for>
+                            </div>
+                        </f:if>
+                    </div>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+    <f:if condition="{data.tx_asft_link_label}">
+        <div class="actions">
+            <f:link.typolink parameter="{data.tx_asft_link}" class="btn ghost magnetic">{data.tx_asft_link_label}</f:link.typolink>
+        </div>
+    </f:if>
+</f:section>
+</html>

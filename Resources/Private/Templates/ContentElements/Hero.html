@@ -1,0 +1,84 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="ContentElement" />
+<f:section name="Main">
+    <div class="wrap hero hero-lanyard">
+        <div class="hero-copy">
+            <f:if condition="{data.tx_asft_badge}">
+                <span class="badge"><span class="dot" aria-hidden="true"></span>{data.tx_asft_badge}</span>
+            </f:if>
+            <h1>
+                <f:if condition="{data.header}">{data.header}</f:if>
+                <f:if condition="{rotatingWords}">
+                    <br /><span class="grad rot" id="rot" data-words="{rotatingWordsJson}">{rotatingWords.0}</span>
+                </f:if>
+                <f:if condition="{data.tx_asft_header_line2}"><br />{data.tx_asft_header_line2}</f:if>
+            </h1>
+            <f:if condition="{data.bodytext}">
+                <p class="lead">{data.bodytext -> f:format.stripTags()}</p>
+            </f:if>
+            <f:if condition="{data.tx_asft_link_label} || {data.tx_asft_link2_label}">
+                <div class="actions">
+                    <f:if condition="{data.tx_asft_link_label}">
+                        <f:link.typolink parameter="{data.tx_asft_link}" class="btn primary magnetic">{data.tx_asft_link_label}</f:link.typolink>
+                    </f:if>
+                    <f:if condition="{data.tx_asft_link2_label}">
+                        <f:link.typolink parameter="{data.tx_asft_link2}" class="btn ghost magnetic">{data.tx_asft_link2_label}</f:link.typolink>
+                    </f:if>
+                </div>
+            </f:if>
+            <div class="hero-stats">
+                <div><strong>120+</strong><span>Projects delivered</span></div>
+                <div><strong>8 yrs</strong><span>Experience</span></div>
+                <div><strong>98%</strong><span>Happy clients</span></div>
+            </div>
+        </div>
+
+        <div class="depth-deck" data-depth-deck role="region" aria-label="Profile highlights">
+            <article class="deck-card is-active" data-deck-card="0" tabindex="0">
+                <div class="deck-cover">
+                    <f:if condition="{image.0}">
+                        <f:then><f:image image="{image.0}" maxWidth="720" alt="{site.settings.freelancer.name}" loading="eager" /></f:then>
+                        <f:else><span class="deck-mono">{site.settings.freelancer.monogram -> f:or(alternative: 'AC')}</span></f:else>
+                    </f:if>
+                    <f:if condition="{data.tx_asft_badge}">
+                        <span class="deck-pill"><span class="dot" aria-hidden="true"></span>{data.tx_asft_badge}</span>
+                    </f:if>
+                </div>
+                <div class="deck-body">
+                    <strong>{site.settings.freelancer.name}</strong>
+                    <span class="deck-role">{site.settings.freelancer.role}</span>
+                    <p>{site.settings.freelancer.tagline}</p>
+                </div>
+                <div class="deck-foot">
+                    <span>01 / 03</span>
+                </div>
+            </article>
+
+            <article class="deck-card" data-deck-card="1" tabindex="0">
+                <div class="deck-body deck-body-pad">
+                    <span class="eyebrow">TRACK RECORD</span>
+                    <h3>8+ Years Shipping TYPO3 &amp; Web</h3>
+                    <p>120+ projects delivered with 98% client satisfaction, clean architecture, and 95+ Lighthouse scores.</p>
+                </div>
+                <div class="deck-foot">
+                    <span>02 / 03</span>
+                </div>
+            </article>
+
+            <article class="deck-card" data-deck-card="2" tabindex="0">
+                <div class="deck-body deck-body-pad">
+                    <span class="eyebrow">DIRECT CONTACT</span>
+                    <h3>{site.settings.freelancer.name}</h3>
+                    <p>{site.settings.freelancer.tagline}</p>
+                    <f:if condition="{site.settings.freelancer.email}">
+                        <a class="btn primary" href="mailto:{site.settings.freelancer.email}">{site.settings.freelancer.email}</a>
+                    </f:if>
+                </div>
+                <div class="deck-foot">
+                    <span>03 / 03</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</f:section>
+</html>

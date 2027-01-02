@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:asset.css identifier="asft_backend_previews" href="EXT:as_freelancer_theme/Resources/Public/Css/previews.css"/>
+<div class="asft-preview">
+    <f:if condition="{record.tx_asft_items}">
+        <f:then><div class="asft-preview__meta"><f:for each="{record.tx_asft_items}" as="it"><span class="asft-preview__pill">{it.title} — {it.subtitle}</span></f:for></div></f:then>
+        <f:else><span class="asft-preview__muted">{f:translate(key: 'items.empty', domain: 'as_freelancer_theme.backend_previews')}</span></f:else>
+    </f:if>
+</div>
+</html>
