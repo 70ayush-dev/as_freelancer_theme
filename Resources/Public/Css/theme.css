@@ -695,7 +695,7 @@ h1,h2,h3,.page-h1,.serif,.hero-stats strong,.deck-mono,.price .amt,.card .num,.t
 .contact-card-item{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:border-color .2s,transform .2s}
 a.contact-card-item:hover{border-color:var(--violet);transform:translateY(-2px)}
 .contact-card-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
-@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:32px}.contact-card{position:static}}
+@media(max-width:900px){#burger{margin-left:auto}.contact-grid{grid-template-columns:1fr;gap:32px}.contact-card{position:static}}
 
 .contact-card{padding:0;overflow:hidden}
 .contact-card-head{background:var(--footer-bg);color:var(--footer-ink);padding:28px;background-image:radial-gradient(circle at 90% 35%,color-mix(in srgb,var(--violet) 26%,transparent),transparent 58%)}
